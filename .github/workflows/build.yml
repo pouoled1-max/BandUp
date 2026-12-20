@@ -111,3 +111,19 @@ jobs:
         with:
           name: screenshots
           path: shots
+
+      - name: Pack screenshots
+        if: always()
+        run: cd shots && zip -q ../screenshots.zip *.png && cd .. && ls -lh screenshots.zip
+
+      - name: Publish screenshots (design review)
+        if: always()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: screenshots
+          name: Design screenshots (latest build)
+          body: Simulator screenshots of every screen from the latest build. Not an app release.
+          prerelease: true
+          make_latest: false
+          files: screenshots.zip
+          overwrite_files: true
