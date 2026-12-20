@@ -1,0 +1,115 @@
+{
+  "part1": [
+    {"id": "p1-study", "topic": "Work or studies", "questions": [
+      "Do you work or are you a student?",
+      "Why did you choose your subject?",
+      "What is the most interesting part of your studies?",
+      "Do you prefer studying alone or with other people?",
+      "What would you like to do after you graduate?"
+    ]},
+    {"id": "p1-hometown", "topic": "Your hometown", "questions": [
+      "Where is your hometown?",
+      "What do you like most about it?",
+      "How has your hometown changed in recent years?",
+      "Is it a good place for young people to live?"
+    ]},
+    {"id": "p1-freetime", "topic": "Free time", "questions": [
+      "What do you usually do in your free time?",
+      "Do you have more free time now than when you were younger?",
+      "Do you prefer spending free time indoors or outdoors?",
+      "Is there a new hobby you would like to try?"
+    ]},
+    {"id": "p1-food", "topic": "Food", "questions": [
+      "What kind of food do you like to eat?",
+      "Do you often cook at home?",
+      "Is there any food you disliked as a child but enjoy now?",
+      "Do people in your country usually eat together as a family?"
+    ]},
+    {"id": "p1-tech", "topic": "Technology", "questions": [
+      "How often do you use your phone each day?",
+      "Which app do you use the most?",
+      "Do you think you spend too much time online?",
+      "What piece of technology would you find hardest to live without?"
+    ]},
+    {"id": "p1-travel", "topic": "Travel", "questions": [
+      "Do you enjoy travelling?",
+      "Where did you go on your last trip?",
+      "Do you prefer travelling alone or with others?",
+      "Is there a country you would really like to visit?"
+    ]},
+    {"id": "p1-weather", "topic": "Weather", "questions": [
+      "What is the weather usually like where you live?",
+      "What is your favourite season, and why?",
+      "Does the weather affect your mood?",
+      "Has the weather in your country changed since you were a child?"
+    ]},
+    {"id": "p1-reading", "topic": "Reading", "questions": [
+      "Do you enjoy reading?",
+      "What kind of things do you read most often?",
+      "Do you prefer printed books or reading on a screen?",
+      "Did you read a lot when you were a child?"
+    ]}
+  ],
+  "part2": [
+    {"id": "p2-place", "topic": "A place to relax", "prompt": "Describe a place where you like to relax.", "bullets": [
+      "where it is",
+      "how often you go there",
+      "what you do there"
+    ], "closing": "and explain why this place helps you relax.", "discussion": [
+      "Why do many people find it difficult to relax nowadays?",
+      "Should employers do more to help their staff relax?",
+      "How important are public parks in cities?",
+      "Do you think people will have more leisure time in the future?"
+    ]},
+    {"id": "p2-skill", "topic": "A skill you are proud of", "prompt": "Describe a skill you learned that you are proud of.", "bullets": [
+      "what the skill is",
+      "when and how you learned it",
+      "how difficult it was to learn"
+    ], "closing": "and explain why you are proud of it.", "discussion": [
+      "Which skills are most important for young people to learn today?",
+      "Is it better to learn skills at school or by yourself?",
+      "Why do some people give up when learning something new?",
+      "Will practical skills become more or less important in the future?"
+    ]},
+    {"id": "p2-person", "topic": "A person who influenced you", "prompt": "Describe a person who has had an important influence on your life.", "bullets": [
+      "who this person is",
+      "how you know them",
+      "what they did or said"
+    ], "closing": "and explain how they influenced you.", "discussion": [
+      "Who has more influence on young people: parents or friends?",
+      "Do famous people have a responsibility to be good role models?",
+      "How has social media changed who young people look up to?",
+      "What qualities make a good teacher?"
+    ]},
+    {"id": "p2-help", "topic": "Helping someone", "prompt": "Describe a time when you helped someone.", "bullets": [
+      "who you helped",
+      "what the situation was",
+      "what you did"
+    ], "closing": "and explain how you felt about helping this person.", "discussion": [
+      "Why do some people volunteer to help others?",
+      "Should schools require students to do community service?",
+      "Are people less helpful to strangers than they used to be?",
+      "What can governments do to encourage people to help each other?"
+    ]},
+    {"id": "p2-tech", "topic": "Technology you use", "prompt": "Describe a piece of technology you use every day.", "bullets": [
+      "what it is",
+      "when you started using it",
+      "what you use it for"
+    ], "closing": "and explain how your life would be different without it.", "discussion": [
+      "Has technology made people's lives easier or more stressful?",
+      "Should children's use of technology be limited?",
+      "Which jobs might disappear because of technology?",
+      "Do older people find it hard to keep up with new technology?"
+    ]},
+    {"id": "p2-goal", "topic": "A future goal", "prompt": "Describe a goal you hope to achieve in the future.", "bullets": [
+      "what the goal is",
+      "when you decided on it",
+      "what you are doing to achieve it"
+    ], "closing": "and explain why this goal is important to you.", "discussion": [
+      "Is it better to have long-term goals or short-term goals?",
+      "Why do some people never achieve their goals?",
+      "Do young people today have different goals from their parents' generation?",
+      "Should success be measured by money?"
+    ]}
+  ]
+}

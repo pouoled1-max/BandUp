@@ -1,0 +1,229 @@
+[
+  {
+    "id": "r1",
+    "title": "The Frozen Water Trade",
+    "subtitle": "How a Boston merchant turned winter ice into a global business",
+    "topic": "History",
+    "minutes": 20,
+    "paragraphs": [
+      {"label": null, "text": "In the early nineteenth century, the idea of shipping ice to tropical countries seemed absurd to most people. Ice was something that appeared for a few months each winter and vanished long before summer ended. Yet within fifty years, ice cut from the frozen lakes of New England was being sold in the Caribbean, in the southern United States and as far away as India. The man most responsible for this unlikely business was Frederic Tudor, a Boston merchant who would later be known as the 'Ice King'."},
+      {"label": null, "text": "Tudor's first attempt was close to a disaster. In 1806 he sent a cargo of ice to the Caribbean island of Martinique. The ice survived the voyage reasonably well, but there was nowhere to store it on arrival, and local people had no idea what to do with it. Much of the cargo melted on the quayside, and Tudor lost a considerable amount of money. Over the following years his business failed several times, and at one point he was held in a prison for debtors. What kept him going, according to his own journals, was a stubborn belief that demand for cold drinks and fresh food would grow once people had experienced them."},
+      {"label": null, "text": "Two problems had to be solved before the trade could become profitable: keeping the ice frozen and cutting it efficiently. Tudor experimented with different materials for insulation, including straw and wood shavings, before settling on sawdust, which was cheap, light and plentiful in a region full of sawmills. He also built specially designed ice houses at the ports he served, with thick double walls that slowed the rate of melting. These storage buildings turned out to be just as important as the ships, because they allowed ice to be sold steadily throughout the hot season rather than all at once."},
+      {"label": null, "text": "The problem of harvesting was solved largely by one of Tudor's suppliers, Nathaniel Wyeth. In the 1820s Wyeth developed a horse-drawn cutter that scored the surface of a frozen pond with parallel grooves, creating a grid. Workers could then saw and split the ice into blocks of identical size. Uniform blocks could be packed tightly together, leaving fewer gaps for warm air, and they were easier to load, store and sell by weight. Wyeth's method reduced the cost of harvesting so dramatically that natural ice became affordable for ordinary households, not only for hotels and the wealthy."},
+      {"label": null, "text": "The most famous voyage in the history of the trade took place in 1833, when a ship called the Tuscany carried around 180 tons of ice from Boston to Calcutta, a journey of four months that included two crossings of the equator. Roughly 100 tons were still frozen when the ship arrived, and the cargo caused a sensation in the city. The British residents of Calcutta were so pleased that they raised money to build a permanent ice house, and the India route remained profitable for decades."},
+      {"label": null, "text": "At home, ice changed daily life. Butchers, fishmongers and dairies could keep their products fresh for longer, and brewers could produce beer throughout the summer. In cities, the 'iceman' delivering blocks to homes became a familiar sight, and wooden iceboxes became a standard piece of kitchen furniture. Even the writer Henry David Thoreau, who lived beside Walden Pond in the 1840s, described watching teams of labourers cut ice from the pond during the winter, and he reflected on the idea that the water he drank might end up in the glasses of people in distant countries."},
+      {"label": null, "text": "The trade did not disappear overnight, but by the early twentieth century it was in steep decline. Mechanical refrigeration, which could produce ice in any climate and in any season, steadily became cheaper and more reliable. At the same time, public health officials began to warn that ice taken from rivers and lakes could be contaminated by sewage and industrial waste, as many of the waters near growing cities were increasingly polluted. Manufactured ice, made from treated water, could be advertised as cleaner and safer. Within a few decades, the business that had once made fortunes from frozen ponds had almost entirely vanished."}
+    ],
+    "groups": [
+      {
+        "kind": "True / False / Not Given",
+        "style": "choice",
+        "instructions": "Do the following statements agree with the information given in the passage? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+        "wordLimit": null,
+        "sharedOptions": [
+          {"key": "TRUE", "text": "TRUE"},
+          {"key": "FALSE", "text": "FALSE"},
+          {"key": "NOT GIVEN", "text": "NOT GIVEN"}
+        ],
+        "questions": [
+          {"id": "r1-q1", "number": 1, "prompt": "Most people in the early nineteenth century thought that selling ice in hot countries was a sensible business idea.", "options": null, "answers": ["FALSE"], "explanation": "The passage says the idea 'seemed absurd to most people', which is the opposite of sensible.", "evidence": "the idea of shipping ice to tropical countries seemed absurd to most people"},
+          {"id": "r1-q2", "number": 2, "prompt": "Tudor's first shipment of ice melted almost completely during the voyage to Martinique.", "options": null, "answers": ["FALSE"], "explanation": "The ice 'survived the voyage reasonably well'. It melted later, on the quayside, because there was nowhere to store it.", "evidence": "The ice survived the voyage reasonably well, but there was nowhere to store it on arrival"},
+          {"id": "r1-q3", "number": 3, "prompt": "Tudor kept a written record of his thoughts about the business.", "options": null, "answers": ["TRUE"], "explanation": "His motivation is described 'according to his own journals', so he kept written records.", "evidence": "according to his own journals"},
+          {"id": "r1-q4", "number": 4, "prompt": "Tudor tried other materials before he chose sawdust for insulation.", "options": null, "answers": ["TRUE"], "explanation": "He 'experimented with different materials… including straw and wood shavings, before settling on sawdust'.", "evidence": "Tudor experimented with different materials for insulation, including straw and wood shavings, before settling on sawdust"},
+          {"id": "r1-q5", "number": 5, "prompt": "Wyeth received a share of the profits from Tudor's business.", "options": null, "answers": ["NOT GIVEN"], "explanation": "Wyeth is described as one of Tudor's suppliers who invented a cutter. Nothing is said about how he was paid.", "evidence": "The problem of harvesting was solved largely by one of Tudor's suppliers, Nathaniel Wyeth."},
+          {"id": "r1-q6", "number": 6, "prompt": "The ice houses that Tudor built at ports were made mainly of stone.", "options": null, "answers": ["NOT GIVEN"], "explanation": "The passage mentions 'thick double walls' but never says what the walls were made of.", "evidence": "with thick double walls that slowed the rate of melting"}
+        ]
+      },
+      {
+        "kind": "Note Completion",
+        "style": "text",
+        "instructions": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+        "wordLimit": 1,
+        "sharedOptions": null,
+        "questions": [
+          {"id": "r1-q7", "number": 7, "prompt": "Storage: sawdust was used because it was cheap, light and easy to find in an area with many ______.", "options": null, "answers": ["sawmills"], "explanation": "Sawdust was 'plentiful in a region full of sawmills'.", "evidence": "plentiful in a region full of sawmills"},
+          {"id": "r1-q8", "number": 8, "prompt": "Storage: ice houses meant ice could be sold throughout the hot ______.", "options": null, "answers": ["season"], "explanation": "Ice houses 'allowed ice to be sold steadily throughout the hot season'.", "evidence": "allowed ice to be sold steadily throughout the hot season"},
+          {"id": "r1-q9", "number": 9, "prompt": "Harvesting: Wyeth's cutter marked the ice with parallel ______.", "options": null, "answers": ["grooves"], "explanation": "The cutter 'scored the surface of a frozen pond with parallel grooves'.", "evidence": "scored the surface of a frozen pond with parallel grooves"},
+          {"id": "r1-q10", "number": 10, "prompt": "Harvesting: blocks of the same size left fewer gaps for warm ______.", "options": null, "answers": ["air"], "explanation": "Uniform blocks were packed tightly, 'leaving fewer gaps for warm air'.", "evidence": "leaving fewer gaps for warm air"},
+          {"id": "r1-q11", "number": 11, "prompt": "Harvesting: lower costs made ice affordable for ordinary ______.", "options": null, "answers": ["households"], "explanation": "Natural ice 'became affordable for ordinary households'.", "evidence": "natural ice became affordable for ordinary households"},
+          {"id": "r1-q12", "number": 12, "prompt": "The Calcutta voyage: the ship crossed the ______ twice.", "options": null, "answers": ["equator"], "explanation": "The journey 'included two crossings of the equator'.", "evidence": "included two crossings of the equator"},
+          {"id": "r1-q13", "number": 13, "prompt": "Decline: officials feared natural ice could contain sewage and industrial ______.", "options": null, "answers": ["waste"], "explanation": "Ice 'could be contaminated by sewage and industrial waste'.", "evidence": "could be contaminated by sewage and industrial waste"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r2",
+    "title": "Why We Put Things Off",
+    "subtitle": "What psychology says about procrastination",
+    "topic": "Psychology",
+    "minutes": 20,
+    "paragraphs": [
+      {"label": "A", "text": "Almost everyone delays tasks at some point, but for a significant minority procrastination is a persistent problem. Surveys of adults in several countries suggest that around one in five people describe themselves as chronic procrastinators, and among university students the figure is considerably higher. For a long time, the habit was treated as a simple failure of time management: people put things off, it was assumed, because they were disorganised or did not plan their days carefully enough."},
+      {"label": "B", "text": "Researchers now see the problem differently. The psychologist Piers Steel, who reviewed hundreds of studies on the subject, argued that procrastination is best understood through the way people value rewards over time. A reward that arrives today feels far more attractive than a larger one that arrives next month, while the costs of a task are felt immediately. When a deadline is distant, the benefit of working on a report seems abstract, whereas the discomfort of starting it is concrete. As the deadline approaches, the balance shifts, which explains why so many people work most intensely just before work is due."},
+      {"label": "C", "text": "Other researchers emphasise emotion rather than calculation. According to this view, people do not avoid tasks because they cannot organise their time, but because the tasks themselves trigger unpleasant feelings such as boredom, anxiety or self-doubt. Putting the task off brings immediate relief, and this relief makes the behaviour more likely to be repeated. In other words, procrastination is a short-term strategy for managing mood, and it tends to backfire, because the unfinished task returns later with added stress and guilt."},
+      {"label": "D", "text": "This emotional explanation helps to account for a finding that surprises many people. In a study at a Canadian university, students who forgave themselves for procrastinating while revising for a first examination procrastinated less when preparing for the next one. The researchers suggested that self-forgiveness reduced the negative feelings attached to studying, making it easier to return to the work. Harsh self-criticism, by contrast, seemed to make the subject even more unpleasant to think about, and so encouraged further avoidance."},
+      {"label": "E", "text": "Procrastination is not simply harmless inefficiency. Long-term studies have linked chronic delay to lower academic performance, higher levels of stress and, in some cases, poorer physical health, partly because people who postpone tasks also tend to postpone visits to the doctor and other health-related actions. Financial costs can also be significant: people who leave tax returns until the last minute are more likely to make errors that cost them money."},
+      {"label": "F", "text": "Several practical strategies appear to help. One is to make the first step so small that it requires almost no willpower, for example opening the document and writing a single sentence. Another is to use what psychologists call implementation intentions: specific plans that link a situation to an action, such as 'When I finish lunch, I will spend twenty minutes on the introduction.' Studies by the psychologist Peter Gollwitzer and his colleagues have found that plans of this kind make people noticeably more likely to carry out their intentions than general goals such as 'I will work harder this week.'"},
+      {"label": "G", "text": "Some writers have argued that a certain amount of delay can be useful. Postponing a decision can allow time for better information to arrive, and some people claim that pressure helps them concentrate. However, researchers draw a distinction between deliberate delay, which is planned and purposeful, and procrastination, which is needless delay that people themselves recognise as harmful. It is the second kind, they argue, that deserves attention, because it is the kind that people regret."}
+    ],
+    "groups": [
+      {
+        "kind": "Matching Headings",
+        "style": "select",
+        "instructions": "The passage has seven paragraphs, A–G. Choose the correct heading for paragraphs B–F from the list of headings below.",
+        "wordLimit": null,
+        "sharedOptions": [
+          {"key": "i", "text": "A result that goes against a common belief"},
+          {"key": "ii", "text": "The price people pay for delay"},
+          {"key": "iii", "text": "Why rewards feel different at different times"},
+          {"key": "iv", "text": "When putting things off may be reasonable"},
+          {"key": "v", "text": "Avoiding a task to feel better now"},
+          {"key": "vi", "text": "Simple techniques that make action more likely"},
+          {"key": "vii", "text": "How common the problem is in different jobs"},
+          {"key": "viii", "text": "The influence of personality types"}
+        ],
+        "questions": [
+          {"id": "r2-q14", "number": 14, "prompt": "Paragraph B", "options": null, "answers": ["iii"], "explanation": "Paragraph B explains that a reward today feels more attractive than a later one, and that the balance shifts as a deadline approaches.", "evidence": "A reward that arrives today feels far more attractive than a larger one that arrives next month"},
+          {"id": "r2-q15", "number": 15, "prompt": "Paragraph C", "options": null, "answers": ["v"], "explanation": "Paragraph C describes delay as a way to get 'immediate relief' from unpleasant feelings — a short-term mood strategy.", "evidence": "procrastination is a short-term strategy for managing mood"},
+          {"id": "r2-q16", "number": 16, "prompt": "Paragraph D", "options": null, "answers": ["i"], "explanation": "Paragraph D reports 'a finding that surprises many people': forgiving yourself led to less procrastination, not more.", "evidence": "a finding that surprises many people"},
+          {"id": "r2-q17", "number": 17, "prompt": "Paragraph E", "options": null, "answers": ["ii"], "explanation": "Paragraph E lists the costs of delay: lower performance, stress, health and money.", "evidence": "Procrastination is not simply harmless inefficiency."},
+          {"id": "r2-q18", "number": 18, "prompt": "Paragraph F", "options": null, "answers": ["vi"], "explanation": "Paragraph F gives practical strategies: a very small first step and implementation intentions.", "evidence": "Several practical strategies appear to help."}
+        ]
+      },
+      {
+        "kind": "Multiple Choice",
+        "style": "choice",
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "wordLimit": null,
+        "sharedOptions": null,
+        "questions": [
+          {"id": "r2-q19", "number": 19, "prompt": "According to paragraph A, procrastination used to be explained as", "options": [
+            {"key": "A", "text": "a sign of low intelligence."},
+            {"key": "B", "text": "a result of poor planning."},
+            {"key": "C", "text": "a habit learned in childhood."},
+            {"key": "D", "text": "a problem found mainly in students."}
+          ], "answers": ["B"], "explanation": "It 'was treated as a simple failure of time management' — people 'did not plan their days carefully enough'. Students are mentioned only as having higher rates.", "evidence": "the habit was treated as a simple failure of time management"},
+          {"id": "r2-q20", "number": 20, "prompt": "Steel's explanation suggests that people work hardest just before a deadline because", "options": [
+            {"key": "A", "text": "they enjoy the excitement of working under pressure."},
+            {"key": "B", "text": "they have finally finished organising their time."},
+            {"key": "C", "text": "the benefit of finishing starts to feel real."},
+            {"key": "D", "text": "other people begin to check on their progress."}
+          ], "answers": ["C"], "explanation": "When the deadline is far away the benefit 'seems abstract'; as it approaches 'the balance shifts', so the benefit feels more concrete. Pressure (A) is mentioned only in paragraph G, as a claim some people make.", "evidence": "As the deadline approaches, the balance shifts"},
+          {"id": "r2-q21", "number": 21, "prompt": "In the Canadian study, students who forgave themselves", "options": [
+            {"key": "A", "text": "achieved higher marks in both examinations."},
+            {"key": "B", "text": "spent fewer hours revising overall."},
+            {"key": "C", "text": "criticised their own study methods."},
+            {"key": "D", "text": "delayed less before the following exam."}
+          ], "answers": ["D"], "explanation": "They 'procrastinated less when preparing for the next one'. Marks and total hours are not mentioned, and self-criticism is the opposite of what they did.", "evidence": "procrastinated less when preparing for the next one"}
+        ]
+      },
+      {
+        "kind": "Summary Completion (word list)",
+        "style": "select",
+        "instructions": "Complete the summary using the list of words, A–H, below.",
+        "wordLimit": null,
+        "sharedOptions": [
+          {"key": "A", "text": "relief"},
+          {"key": "B", "text": "guilt"},
+          {"key": "C", "text": "feelings"},
+          {"key": "D", "text": "small"},
+          {"key": "E", "text": "plans"},
+          {"key": "F", "text": "rewards"},
+          {"key": "G", "text": "deadlines"},
+          {"key": "H", "text": "habits"}
+        ],
+        "questions": [
+          {"id": "r2-q22", "number": 22, "prompt": "The emotional view says people avoid tasks because the tasks cause unpleasant ______.", "options": null, "answers": ["C"], "explanation": "Tasks 'trigger unpleasant feelings such as boredom, anxiety or self-doubt'.", "evidence": "the tasks themselves trigger unpleasant feelings such as boredom, anxiety or self-doubt"},
+          {"id": "r2-q23", "number": 23, "prompt": "Delaying gives a sense of ______, which makes people repeat the behaviour.", "options": null, "answers": ["A"], "explanation": "'Putting the task off brings immediate relief, and this relief makes the behaviour more likely to be repeated.'", "evidence": "Putting the task off brings immediate relief"},
+          {"id": "r2-q24", "number": 24, "prompt": "Later, the unfinished work brings extra stress and ______.", "options": null, "answers": ["B"], "explanation": "The task 'returns later with added stress and guilt'.", "evidence": "the unfinished task returns later with added stress and guilt"},
+          {"id": "r2-q25", "number": 25, "prompt": "One piece of advice is to make the first step very ______.", "options": null, "answers": ["D"], "explanation": "'Make the first step so small that it requires almost no willpower.'", "evidence": "make the first step so small that it requires almost no willpower"},
+          {"id": "r2-q26", "number": 26, "prompt": "Another is to form specific ______ that connect a situation with an action.", "options": null, "answers": ["E"], "explanation": "Implementation intentions are 'specific plans that link a situation to an action'.", "evidence": "specific plans that link a situation to an action"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r3",
+    "title": "Reading the Dance",
+    "subtitle": "How a long argument about honeybee communication was finally settled",
+    "topic": "Biology",
+    "minutes": 20,
+    "paragraphs": [
+      {"label": null, "text": "In 1973 the Austrian scientist Karl von Frisch shared the Nobel Prize in Physiology or Medicine for discoveries about animal behaviour, including one of the most remarkable claims ever made about insects: that honeybees tell each other where to find food. A forager returning from a rich source of nectar, von Frisch reported, performs a distinctive 'waggle dance' on the vertical surface of the honeycomb. The bee runs in a straight line while shaking its body from side to side, then loops back to repeat the run, tracing a pattern that resembles a figure of eight."},
+      {"label": null, "text": "Von Frisch argued that the dance contains a kind of map. The angle of the straight run in relation to vertical indicates the direction of the food in relation to the sun, so that a run pointing straight up the comb means 'fly towards the sun'. The duration of the waggle run indicates distance: the longer the bee waggles, the further away the food. Other bees follow the dancer closely in the darkness of the hive, apparently picking up this information through touch and vibration before setting off themselves."},
+      {"label": null, "text": "It is difficult to overstate how controversial this claim was. Language, or anything like it, was widely thought to be unique to humans, and the suggestion that an insect could communicate abstract information about distance and direction struck many scientists as implausible. In the 1960s, a group of American researchers led by Adrian Wenner challenged von Frisch directly. They pointed out that returning foragers also carry the scent of the flowers they have visited, and they proposed that recruited bees find food mainly by smell, searching for the odour they have detected on the dancer's body. The dance, they suggested, might be little more than a sign of excitement."},
+      {"label": null, "text": "The debate was hard to resolve because the two explanations predicted similar results. In von Frisch's experiments, recruits arrived at the correct feeding station in large numbers, but critics could argue that they had simply followed the scent. Wenner's experiments, in which bees seemed to rely on odour, could equally be explained by bees using both sources of information. What was needed was a way of separating the information in the dance from everything else a forager brings back to the hive."},
+      {"label": null, "text": "One approach was to build a robot. In the late 1980s and early 1990s, researchers in Denmark and Germany constructed a small mechanical bee that could be moved through the hive to imitate a waggle dance. Because the robot carried no scent from any real flower, any bees that flew in the direction it indicated must have been responding to the dance itself. The results were encouraging: some bees did search in the indicated direction and at roughly the indicated distance. However, the robot recruited far fewer bees than a living dancer, and sceptics remained unconvinced."},
+      {"label": null, "text": "The decisive evidence came from tracking real bees in flight. In 2005, a team of British and German scientists used harmonic radar, a technique in which a tiny transponder weighing a few milligrams is attached to a bee's back, allowing its route to be recorded over hundreds of metres. The researchers captured bees that had followed a dance and moved them a short distance from the hive before releasing them. If the recruits had been relying on smell, they should have searched around the release point. Instead, they flew in the direction and for roughly the distance that the dance had indicated, as though they were still starting from the hive, and then began searching when they reached the expected location."},
+      {"label": null, "text": "The study did not show that smell is irrelevant. Once recruits arrive in the general area indicated by a dance, odour plays an important part in helping them find the exact flowers, and bees that are already familiar with a food source may ignore dances altogether and rely on their own memory. But the radar evidence demonstrated that the dance itself transmits usable information about distance and direction, as von Frisch had claimed. In my view, the long dispute was not a waste of time. It forced researchers to design cleaner experiments, and the techniques developed along the way have since been used to study how bees navigate, how pesticides affect their behaviour and how colonies choose a new place to nest."}
+    ],
+    "groups": [
+      {
+        "kind": "Yes / No / Not Given",
+        "style": "choice",
+        "instructions": "Do the following statements agree with the claims of the writer? Choose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+        "wordLimit": null,
+        "sharedOptions": [
+          {"key": "YES", "text": "YES"},
+          {"key": "NO", "text": "NO"},
+          {"key": "NOT GIVEN", "text": "NOT GIVEN"}
+        ],
+        "questions": [
+          {"id": "r3-q27", "number": 27, "prompt": "Most scientists found von Frisch's claim easy to accept when it was first made.", "options": null, "answers": ["NO"], "explanation": "The writer says the claim was very controversial and 'struck many scientists as implausible'.", "evidence": "struck many scientists as implausible"},
+          {"id": "r3-q28", "number": 28, "prompt": "The results of Wenner's experiments could be interpreted in more than one way.", "options": null, "answers": ["YES"], "explanation": "Wenner's results 'could equally be explained by bees using both sources of information'.", "evidence": "could equally be explained by bees using both sources of information"},
+          {"id": "r3-q29", "number": 29, "prompt": "The robot bee recruited more bees than a real dancer did.", "options": null, "answers": ["NO"], "explanation": "The robot 'recruited far fewer bees than a living dancer'.", "evidence": "the robot recruited far fewer bees than a living dancer"},
+          {"id": "r3-q30", "number": 30, "prompt": "The radar transponders made it harder for the bees to fly normally.", "options": null, "answers": ["NOT GIVEN"], "explanation": "The writer describes the transponder's weight but says nothing about whether it affected flight.", "evidence": "a tiny transponder weighing a few milligrams is attached to a bee's back"},
+          {"id": "r3-q31", "number": 31, "prompt": "The long disagreement had lasting benefits for research.", "options": null, "answers": ["YES"], "explanation": "'In my view, the long dispute was not a waste of time. It forced researchers to design cleaner experiments…'", "evidence": "the long dispute was not a waste of time"}
+        ]
+      },
+      {
+        "kind": "Multiple Choice",
+        "style": "choice",
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "wordLimit": null,
+        "sharedOptions": null,
+        "questions": [
+          {"id": "r3-q32", "number": 32, "prompt": "Why was the debate difficult to settle?", "options": [
+            {"key": "A", "text": "The two theories led to similar predictions."},
+            {"key": "B", "text": "Bees behaved differently in each country."},
+            {"key": "C", "text": "Neither side was willing to share its data."},
+            {"key": "D", "text": "The experiments were too costly to repeat."}
+          ], "answers": ["A"], "explanation": "'The debate was hard to resolve because the two explanations predicted similar results.'", "evidence": "The debate was hard to resolve because the two explanations predicted similar results."},
+          {"id": "r3-q33", "number": 33, "prompt": "Why did researchers use a robot bee?", "options": [
+            {"key": "A", "text": "to make the dance easier to see in the dark hive"},
+            {"key": "B", "text": "to find out whether bees could be trained by machines"},
+            {"key": "C", "text": "to remove the influence of flower scent"},
+            {"key": "D", "text": "to measure the speed of the waggle run accurately"}
+          ], "answers": ["C"], "explanation": "'Because the robot carried no scent from any real flower', any response had to come from the dance itself.", "evidence": "Because the robot carried no scent from any real flower"},
+          {"id": "r3-q34", "number": 34, "prompt": "In the 2005 study, the bees that had been moved away from the hive", "options": [
+            {"key": "A", "text": "searched around the place where they were released."},
+            {"key": "B", "text": "returned to the hive before setting off again."},
+            {"key": "C", "text": "followed other bees to the food source."},
+            {"key": "D", "text": "flew as though they were starting from the hive."}
+          ], "answers": ["D"], "explanation": "They flew the direction and distance shown by the dance 'as though they were still starting from the hive'. Searching around the release point (A) is what the smell theory predicted.", "evidence": "as though they were still starting from the hive"},
+          {"id": "r3-q35", "number": 35, "prompt": "What does the writer say about smell in the final paragraph?", "options": [
+            {"key": "A", "text": "It matters more than the dance for new foragers."},
+            {"key": "B", "text": "It helps bees find the exact flowers when they are close."},
+            {"key": "C", "text": "It is used only by bees that have ignored a dance."},
+            {"key": "D", "text": "It was wrongly dismissed by von Frisch."}
+          ], "answers": ["B"], "explanation": "'Once recruits arrive in the general area… odour plays an important part in helping them find the exact flowers.'", "evidence": "odour plays an important part in helping them find the exact flowers"}
+        ]
+      },
+      {
+        "kind": "Sentence Completion",
+        "style": "text",
+        "instructions": "Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "wordLimit": 2,
+        "sharedOptions": null,
+        "questions": [
+          {"id": "r3-q36", "number": 36, "prompt": "A straight run pointing up the comb tells bees to fly towards the ______.", "options": null, "answers": ["sun"], "explanation": "'A run pointing straight up the comb means \"fly towards the sun\".'", "evidence": "a run pointing straight up the comb means 'fly towards the sun'"},
+          {"id": "r3-q37", "number": 37, "prompt": "How long the bee waggles shows the ______ to the food.", "options": null, "answers": ["distance"], "explanation": "'The duration of the waggle run indicates distance.'", "evidence": "The duration of the waggle run indicates distance"},
+          {"id": "r3-q38", "number": 38, "prompt": "Bees following the dancer seem to receive information through touch and ______.", "options": null, "answers": ["vibration"], "explanation": "They pick up information 'through touch and vibration'.", "evidence": "through touch and vibration"},
+          {"id": "r3-q39", "number": 39, "prompt": "Wenner's group suggested the dance might only be a sign of ______.", "options": null, "answers": ["excitement"], "explanation": "'The dance… might be little more than a sign of excitement.'", "evidence": "might be little more than a sign of excitement"},
+          {"id": "r3-q40", "number": 40, "prompt": "The transponder fixed to each bee weighs only a few ______.", "options": null, "answers": ["milligrams", "mg"], "explanation": "It is 'a tiny transponder weighing a few milligrams'.", "evidence": "a tiny transponder weighing a few milligrams"}
+        ]
+      }
+    ]
+  }
+]

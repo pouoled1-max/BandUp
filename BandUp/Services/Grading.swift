@@ -1,0 +1,115 @@
+import Foundation
+
+enum Grader {
+    /// Lowercases, unifies punctuation, drops leading articles and currency symbols,
+    /// so "The Library." and "library" match, and "£1,200" matches "1200".
+    static func normalize(_ raw: String) -> String {
+        var s = raw.lowercased()
+            .replacingOccurrences(of: "’", with: "'")
+            .replacingOccurrences(of: "‘", with: "'")
+            .replacingOccurrences(of: "–", with: "-")
+            .replacingOccurrences(of: "—", with: "-")
+        // 1,200 -> 1200
+        s = s.replacingOccurrences(of: #"(?<=\d),(?=\d{3})"#, with: "", options: .regularExpression)
+        // hyphens and slashes between words become spaces
+        s = s.replacingOccurrences(of: "-", with: " ")
+        // keep letters, digits, spaces, apostrophes, colons and dots inside numbers (9:30, 2.5)
+        var out = ""
+        for ch in s {
+            if ch.isLetter || ch.isNumber || ch == " " || ch == "'" || ch == ":" || ch == "." {
+                out.append(ch)
+            } else {
+                out.append(" ")
+            }
+        }
+        // trailing / stray dots that are not decimals
+        out = out.replacingOccurrences(of: #"\.(?!\d)"#, with: " ", options: .regularExpression)
+        var words = out.split(separator: " ").map(String.init)
+        while let first = words.first, ["the", "a", "an"].contains(first), words.count > 1 {
+            words.removeFirst()
+        }
+        return words.joined(separator: " ")
+    }
+
+    /// Words that count towards "NO MORE THAN X WORDS" (numbers are free, as in the real test).
+    static func countedWords(_ raw: String) -> Int {
+        raw.split(whereSeparator: { $0 == " " || $0 == "\n" })
+            .filter { token in !token.allSatisfy { $0.isNumber || $0 == ":" || $0 == "." || $0 == "," || $0 == "£" || $0 == "$" || $0 == "%" } }
+            .count
+    }
+
+    static func isCorrect(_ answer: String, question: Question, group: QuestionGroup) -> Bool {
+        let trimmed = answer.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return false }
+        switch group.style {
+        case .choice, .select:
+            return question.answers.contains { $0.caseInsensitiveCompare(trimmed) == .orderedSame }
+        case .text:
+            if let limit = group.wordLimit, countedWords(trimmed) > limit { return false }
+            let given = normalize(trimmed)
+            return question.answers.contains { normalize($0) == given }
+        }
+    }
+
+    /// What to show as "correct answer".
+    static func displayAnswer(_ question: Question, group: QuestionGroup) -> String {
+        guard let first = question.answers.first else { return "" }
+        switch group.style {
+        case .text:
+            return question.answers.joined(separator: " / ")
+        case .choice, .select:
+            if let opt = group.options(for: question).first(where: { $0.key == first }) { return opt.label }
+            return first
+        }
+    }
+
+    static func displayGiven(_ given: String, question: Question, group: QuestionGroup) -> String {
+        if given.isEmpty { return "No answer" }
+        if group.style == .text { return given }
+        return group.options(for: question).first(where: { $0.key == given })?.label ?? given
+    }
+}
+
+enum Bands {
+    // Raw score (out of 40) to band, using the widely published IELTS conversion tables.
+    // Results for shorter sets are scaled to 40 first, so they are estimates.
+    private static let listening: [(Int, Double)] = [
+        (39, 9.0), (37, 8.5), (35, 8.0), (32, 7.5), (30, 7.0), (26, 6.5), (23, 6.0),
+        (18, 5.5), (16, 5.0), (13, 4.5), (10, 4.0), (8, 3.5), (6, 3.0), (4, 2.5), (0, 0)
+    ]
+    private static let academicReading: [(Int, Double)] = [
+        (39, 9.0), (37, 8.5), (35, 8.0), (33, 7.5), (30, 7.0), (27, 6.5), (23, 6.0),
+        (19, 5.5), (15, 5.0), (13, 4.5), (10, 4.0), (8, 3.5), (6, 3.0), (4, 2.5), (0, 0)
+    ]
+
+    static func band(skill: Skill, rawOutOf40 raw: Int) -> Double {
+        let table = skill == .listening ? listening : academicReading
+        return table.first { raw >= $0.0 }?.1 ?? 0
+    }
+
+    static func scaledBand(skill: Skill, correct: Int, total: Int) -> Double {
+        guard total > 0 else { return 0 }
+        let raw = Int((Double(correct) / Double(total) * 40).rounded())
+        return band(skill: skill, rawOutOf40: raw)
+    }
+
+    /// IELTS overall rounding: .25 rounds up to .5, .75 rounds up to the next band.
+    static func overall(_ bands: [Double]) -> Double? {
+        guard !bands.isEmpty else { return nil }
+        let avg = bands.reduce(0, +) / Double(bands.count)
+        let whole = avg.rounded(.down)
+        let f = avg - whole
+        if f < 0.25 { return whole }
+        if f < 0.75 { return whole + 0.5 }
+        return whole + 1
+    }
+
+    static func roundHalf(_ x: Double) -> Double { (x * 2).rounded() / 2 }
+
+    static func format(_ band: Double?) -> String {
+        guard let band, band > 0 else { return "–" }
+        return String(format: "%.1f", band)
+    }
+
+    static let scale: [Double] = stride(from: 4.0, through: 9.0, by: 0.5).map { $0 }
+}

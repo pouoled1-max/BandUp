@@ -1,0 +1,954 @@
+[
+ {
+  "word": "analyse",
+  "pos": "verb",
+  "definition": "to examine something in detail in order to understand it",
+  "arabic": "يحلّل",
+  "example": "The researchers analysed data from over two thousand students.",
+  "topic": "Academic"
+ },
+ {
+  "word": "approach",
+  "pos": "noun",
+  "definition": "a way of dealing with something",
+  "arabic": "نهج، أسلوب",
+  "example": "We need a completely new approach to the problem of traffic.",
+  "topic": "Academic"
+ },
+ {
+  "word": "assess",
+  "pos": "verb",
+  "definition": "to judge the quality, size or value of something",
+  "arabic": "يقيّم",
+  "example": "Teachers assess students' progress at the end of every term.",
+  "topic": "Academic"
+ },
+ {
+  "word": "assume",
+  "pos": "verb",
+  "definition": "to accept that something is true without proof",
+  "arabic": "يفترض",
+  "example": "Many people assume that older workers dislike new technology.",
+  "topic": "Academic"
+ },
+ {
+  "word": "benefit",
+  "pos": "noun",
+  "definition": "an advantage or helpful effect",
+  "arabic": "فائدة",
+  "example": "Regular exercise has many benefits for mental health.",
+  "topic": "Academic"
+ },
+ {
+  "word": "concept",
+  "pos": "noun",
+  "definition": "an idea or principle",
+  "arabic": "مفهوم",
+  "example": "The concept of a four-day working week is gaining support.",
+  "topic": "Academic"
+ },
+ {
+  "word": "consistent",
+  "pos": "adjective",
+  "definition": "always behaving or happening in the same way",
+  "arabic": "ثابت، متّسق",
+  "example": "Her test results have been consistent throughout the year.",
+  "topic": "Academic"
+ },
+ {
+  "word": "constitute",
+  "pos": "verb",
+  "definition": "to form or make up something",
+  "arabic": "يشكّل",
+  "example": "Students constitute about a third of the town's population.",
+  "topic": "Academic"
+ },
+ {
+  "word": "context",
+  "pos": "noun",
+  "definition": "the situation in which something happens",
+  "arabic": "سياق",
+  "example": "You need to know the context to understand the results.",
+  "topic": "Academic"
+ },
+ {
+  "word": "crucial",
+  "pos": "adjective",
+  "definition": "extremely important",
+  "arabic": "بالغ الأهمية، حاسم",
+  "example": "Sleep is crucial for forming long-term memories.",
+  "topic": "Academic"
+ },
+ {
+  "word": "decline",
+  "pos": "noun",
+  "definition": "a decrease in amount or quality",
+  "arabic": "تراجُع، انخفاض",
+  "example": "There has been a sharp decline in newspaper sales.",
+  "topic": "Academic"
+ },
+ {
+  "word": "derive",
+  "pos": "verb",
+  "definition": "to get something from a particular source",
+  "arabic": "يستمدّ، يشتقّ",
+  "example": "Many medicines are derived from plants.",
+  "topic": "Academic"
+ },
+ {
+  "word": "distribute",
+  "pos": "verb",
+  "definition": "to give or share something out among people",
+  "arabic": "يوزّع",
+  "example": "Food parcels were distributed to families in need.",
+  "topic": "Academic"
+ },
+ {
+  "word": "economic",
+  "pos": "adjective",
+  "definition": "connected with trade, industry and money",
+  "arabic": "اقتصادي",
+  "example": "Tourism is an important source of economic growth.",
+  "topic": "Academic"
+ },
+ {
+  "word": "emerge",
+  "pos": "verb",
+  "definition": "to appear or become known",
+  "arabic": "يظهر، يبرز",
+  "example": "New evidence has emerged about the causes of the fire.",
+  "topic": "Academic"
+ },
+ {
+  "word": "enhance",
+  "pos": "verb",
+  "definition": "to improve the quality or value of something",
+  "arabic": "يعزّز، يحسّن",
+  "example": "Good lighting can enhance the appearance of a room.",
+  "topic": "Academic"
+ },
+ {
+  "word": "establish",
+  "pos": "verb",
+  "definition": "to start an organisation, or to prove that something is true",
+  "arabic": "يؤسّس، يُثبت",
+  "example": "The university was established in 1957.",
+  "topic": "Academic"
+ },
+ {
+  "word": "estimate",
+  "pos": "verb",
+  "definition": "to calculate a value roughly, using the information available",
+  "arabic": "يقدّر",
+  "example": "It is estimated that a third of all food is wasted.",
+  "topic": "Academic"
+ },
+ {
+  "word": "evidence",
+  "pos": "noun",
+  "definition": "facts or signs that show something is true",
+  "arabic": "دليل، أدلّة",
+  "example": "There is strong evidence that smoking causes cancer.",
+  "topic": "Academic"
+ },
+ {
+  "word": "factor",
+  "pos": "noun",
+  "definition": "one of the things that causes or influences a result",
+  "arabic": "عامل",
+  "example": "Cost is a key factor when choosing a university.",
+  "topic": "Academic"
+ },
+ {
+  "word": "function",
+  "pos": "noun",
+  "definition": "the purpose or job of something",
+  "arabic": "وظيفة",
+  "example": "The main function of the kidneys is to filter the blood.",
+  "topic": "Academic"
+ },
+ {
+  "word": "identify",
+  "pos": "verb",
+  "definition": "to recognise or find something",
+  "arabic": "يحدّد، يتعرّف على",
+  "example": "The study identified three main causes of stress.",
+  "topic": "Academic"
+ },
+ {
+  "word": "impact",
+  "pos": "noun",
+  "definition": "a strong effect or influence",
+  "arabic": "أثر، تأثير",
+  "example": "Social media has had a huge impact on how people get news.",
+  "topic": "Academic"
+ },
+ {
+  "word": "indicate",
+  "pos": "verb",
+  "definition": "to show or suggest that something is true",
+  "arabic": "يشير إلى",
+  "example": "The results indicate a link between diet and sleep.",
+  "topic": "Academic"
+ },
+ {
+  "word": "individual",
+  "pos": "noun",
+  "definition": "a single person, considered separately",
+  "arabic": "فرد",
+  "example": "Every individual has the right to education.",
+  "topic": "Academic"
+ },
+ {
+  "word": "interpret",
+  "pos": "verb",
+  "definition": "to explain or decide the meaning of something",
+  "arabic": "يفسّر",
+  "example": "Scientists interpret the same data in different ways.",
+  "topic": "Academic"
+ },
+ {
+  "word": "issue",
+  "pos": "noun",
+  "definition": "an important topic or problem that people discuss",
+  "arabic": "قضية، مسألة",
+  "example": "Housing is a major issue for young people.",
+  "topic": "Academic"
+ },
+ {
+  "word": "maintain",
+  "pos": "verb",
+  "definition": "to keep something at the same level or in good condition",
+  "arabic": "يحافظ على",
+  "example": "It is hard to maintain a healthy diet when you are busy.",
+  "topic": "Academic"
+ },
+ {
+  "word": "method",
+  "pos": "noun",
+  "definition": "a particular way of doing something",
+  "arabic": "طريقة، منهج",
+  "example": "This method of teaching is becoming more popular.",
+  "topic": "Academic"
+ },
+ {
+  "word": "obtain",
+  "pos": "verb",
+  "definition": "to get something, often with effort",
+  "arabic": "يحصل على",
+  "example": "You must obtain a visa before you travel.",
+  "topic": "Academic"
+ },
+ {
+  "word": "occur",
+  "pos": "verb",
+  "definition": "to happen",
+  "arabic": "يحدث",
+  "example": "Mistakes often occur when people are tired.",
+  "topic": "Academic"
+ },
+ {
+  "word": "perceive",
+  "pos": "verb",
+  "definition": "to see or understand something in a particular way",
+  "arabic": "يدرك، ينظر إلى",
+  "example": "Exercise is often perceived as a chore rather than a pleasure.",
+  "topic": "Academic"
+ },
+ {
+  "word": "potential",
+  "pos": "noun",
+  "definition": "the possibility of developing or succeeding in the future",
+  "arabic": "إمكانية",
+  "example": "Solar power has enormous potential in sunny countries.",
+  "topic": "Academic"
+ },
+ {
+  "word": "previous",
+  "pos": "adjective",
+  "definition": "happening or existing before",
+  "arabic": "سابق",
+  "example": "Sales were higher than in the previous year.",
+  "topic": "Academic"
+ },
+ {
+  "word": "primary",
+  "pos": "adjective",
+  "definition": "main or most important",
+  "arabic": "رئيسي، أساسي",
+  "example": "The primary cause of the fire was faulty wiring.",
+  "topic": "Academic"
+ },
+ {
+  "word": "principle",
+  "pos": "noun",
+  "definition": "a basic idea or rule that explains or controls something",
+  "arabic": "مبدأ",
+  "example": "Equal pay for equal work is an important principle.",
+  "topic": "Academic"
+ },
+ {
+  "word": "require",
+  "pos": "verb",
+  "definition": "to need something",
+  "arabic": "يتطلّب",
+  "example": "The job requires excellent communication skills.",
+  "topic": "Academic"
+ },
+ {
+  "word": "significant",
+  "pos": "adjective",
+  "definition": "large or important enough to be noticed",
+  "arabic": "كبير، ملحوظ",
+  "example": "There was a significant rise in prices last year.",
+  "topic": "Academic"
+ },
+ {
+  "word": "sufficient",
+  "pos": "adjective",
+  "definition": "enough for a particular purpose",
+  "arabic": "كافٍ",
+  "example": "There is not sufficient evidence to support the claim.",
+  "topic": "Academic"
+ },
+ {
+  "word": "sustainable",
+  "pos": "adjective",
+  "definition": "able to continue without damaging the environment",
+  "arabic": "مستدام",
+  "example": "We need more sustainable ways of producing food.",
+  "topic": "Academic"
+ },
+ {
+  "word": "trend",
+  "pos": "noun",
+  "definition": "a general direction in which something is changing",
+  "arabic": "اتجاه، نزعة",
+  "example": "There is a growing trend towards working from home.",
+  "topic": "Academic"
+ },
+ {
+  "word": "vary",
+  "pos": "verb",
+  "definition": "to be different in different situations",
+  "arabic": "يتفاوت، يختلف",
+  "example": "Prices vary from one shop to another.",
+  "topic": "Academic"
+ },
+ {
+  "word": "widespread",
+  "pos": "adjective",
+  "definition": "existing or happening in many places or among many people",
+  "arabic": "واسع الانتشار",
+  "example": "There is widespread support for the new law.",
+  "topic": "Academic"
+ },
+ {
+  "word": "framework",
+  "pos": "noun",
+  "definition": "a basic structure of ideas or rules",
+  "arabic": "إطار",
+  "example": "The report provides a framework for future research.",
+  "topic": "Academic"
+ },
+ {
+  "word": "outweigh",
+  "pos": "verb",
+  "definition": "to be greater or more important than something else",
+  "arabic": "يفوق",
+  "example": "In my view, the benefits clearly outweigh the costs.",
+  "topic": "Academic"
+ },
+ {
+  "word": "emissions",
+  "pos": "noun",
+  "definition": "gases sent out into the air",
+  "arabic": "انبعاثات",
+  "example": "Cars are a major source of carbon emissions.",
+  "topic": "Environment"
+ },
+ {
+  "word": "renewable",
+  "pos": "adjective",
+  "definition": "able to be replaced naturally, so it does not run out",
+  "arabic": "متجدّد",
+  "example": "Wind and solar are renewable sources of energy.",
+  "topic": "Environment"
+ },
+ {
+  "word": "deforestation",
+  "pos": "noun",
+  "definition": "the cutting down of large areas of forest",
+  "arabic": "إزالة الغابات",
+  "example": "Deforestation destroys the homes of many animals.",
+  "topic": "Environment"
+ },
+ {
+  "word": "biodiversity",
+  "pos": "noun",
+  "definition": "the variety of plants and animals in a particular place",
+  "arabic": "التنوّع الحيوي",
+  "example": "Coral reefs have extremely high biodiversity.",
+  "topic": "Environment"
+ },
+ {
+  "word": "conservation",
+  "pos": "noun",
+  "definition": "the protection of nature, wildlife and natural resources",
+  "arabic": "صَون البيئة، الحفاظ عليها",
+  "example": "Conservation projects have saved several species from extinction.",
+  "topic": "Environment"
+ },
+ {
+  "word": "pollutant",
+  "pos": "noun",
+  "definition": "a substance that makes air, water or soil dirty",
+  "arabic": "مُلوِّث",
+  "example": "Factories must reduce the pollutants they release.",
+  "topic": "Environment"
+ },
+ {
+  "word": "drought",
+  "pos": "noun",
+  "definition": "a long period with little or no rain",
+  "arabic": "جفاف",
+  "example": "The drought destroyed most of the crops.",
+  "topic": "Environment"
+ },
+ {
+  "word": "habitat",
+  "pos": "noun",
+  "definition": "the natural home of an animal or plant",
+  "arabic": "موطن طبيعي",
+  "example": "Wetlands are an important habitat for birds.",
+  "topic": "Environment"
+ },
+ {
+  "word": "mitigate",
+  "pos": "verb",
+  "definition": "to make something less harmful or serious",
+  "arabic": "يخفّف من",
+  "example": "Planting trees can help mitigate the effects of heat in cities.",
+  "topic": "Environment"
+ },
+ {
+  "word": "scarcity",
+  "pos": "noun",
+  "definition": "a situation in which there is not enough of something",
+  "arabic": "شُحّ، نُدرة",
+  "example": "Water scarcity is a growing problem in many regions.",
+  "topic": "Environment"
+ },
+ {
+  "word": "degrade",
+  "pos": "verb",
+  "definition": "to make something worse in quality or condition",
+  "arabic": "يُتلِف، يُدهوِر",
+  "example": "Overgrazing degrades the land and leaves it bare.",
+  "topic": "Environment"
+ },
+ {
+  "word": "landfill",
+  "pos": "noun",
+  "definition": "a place where waste is buried in the ground",
+  "arabic": "مكبّ نفايات",
+  "example": "Much of our plastic ends up in landfill.",
+  "topic": "Environment"
+ },
+ {
+  "word": "automation",
+  "pos": "noun",
+  "definition": "the use of machines to do work that people used to do",
+  "arabic": "الأتمتة",
+  "example": "Automation has replaced many factory jobs.",
+  "topic": "Technology"
+ },
+ {
+  "word": "innovation",
+  "pos": "noun",
+  "definition": "a new idea, method or product",
+  "arabic": "ابتكار",
+  "example": "The company is known for constant innovation.",
+  "topic": "Technology"
+ },
+ {
+  "word": "obsolete",
+  "pos": "adjective",
+  "definition": "no longer used because something better exists",
+  "arabic": "متقادم، عفا عليه الزمن",
+  "example": "Fax machines are now almost obsolete.",
+  "topic": "Technology"
+ },
+ {
+  "word": "breakthrough",
+  "pos": "noun",
+  "definition": "an important new discovery or development",
+  "arabic": "إنجاز كبير، اختراق",
+  "example": "Scientists have made a breakthrough in battery technology.",
+  "topic": "Technology"
+ },
+ {
+  "word": "surveillance",
+  "pos": "noun",
+  "definition": "the careful watching of a person or place",
+  "arabic": "مراقبة",
+  "example": "Some people worry about online surveillance.",
+  "topic": "Technology"
+ },
+ {
+  "word": "user-friendly",
+  "pos": "adjective",
+  "definition": "easy for people to use or understand",
+  "arabic": "سهل الاستخدام",
+  "example": "The new banking app is very user-friendly.",
+  "topic": "Technology"
+ },
+ {
+  "word": "cutting-edge",
+  "pos": "adjective",
+  "definition": "the newest and most advanced",
+  "arabic": "متطوّر، الأحدث",
+  "example": "The laboratory uses cutting-edge equipment.",
+  "topic": "Technology"
+ },
+ {
+  "word": "reliance",
+  "pos": "noun",
+  "definition": "the state of depending on something",
+  "arabic": "اعتماد",
+  "example": "Our reliance on smartphones keeps increasing.",
+  "topic": "Technology"
+ },
+ {
+  "word": "privacy",
+  "pos": "noun",
+  "definition": "the right to keep your personal life and information private",
+  "arabic": "الخصوصية",
+  "example": "Social networks have raised serious concerns about privacy.",
+  "topic": "Technology"
+ },
+ {
+  "word": "digital literacy",
+  "pos": "noun",
+  "definition": "the ability to use digital technology confidently and safely",
+  "arabic": "المهارات الرقمية",
+  "example": "Schools should teach digital literacy from an early age.",
+  "topic": "Technology"
+ },
+ {
+  "word": "sedentary",
+  "pos": "adjective",
+  "definition": "involving a lot of sitting and little physical activity",
+  "arabic": "قليل الحركة، خامل",
+  "example": "A sedentary lifestyle increases the risk of heart disease.",
+  "topic": "Health"
+ },
+ {
+  "word": "obesity",
+  "pos": "noun",
+  "definition": "the condition of being very overweight",
+  "arabic": "السِّمنة",
+  "example": "Childhood obesity has risen in many countries.",
+  "topic": "Health"
+ },
+ {
+  "word": "nutrition",
+  "pos": "noun",
+  "definition": "the food you eat and the way it affects your health",
+  "arabic": "التغذية",
+  "example": "Good nutrition is essential for growing children.",
+  "topic": "Health"
+ },
+ {
+  "word": "preventive",
+  "pos": "adjective",
+  "definition": "intended to stop something bad from happening",
+  "arabic": "وقائي",
+  "example": "Preventive care can reduce hospital costs.",
+  "topic": "Health"
+ },
+ {
+  "word": "well-being",
+  "pos": "noun",
+  "definition": "the state of being healthy and happy",
+  "arabic": "العافية، الرفاه",
+  "example": "Green spaces improve people's well-being.",
+  "topic": "Health"
+ },
+ {
+  "word": "life expectancy",
+  "pos": "noun",
+  "definition": "the number of years a person is expected to live",
+  "arabic": "متوسط العمر المتوقّع",
+  "example": "Life expectancy has increased over the last century.",
+  "topic": "Health"
+ },
+ {
+  "word": "chronic",
+  "pos": "adjective",
+  "definition": "lasting for a long time or happening again and again",
+  "arabic": "مزمن",
+  "example": "Diabetes is a chronic condition.",
+  "topic": "Health"
+ },
+ {
+  "word": "epidemic",
+  "pos": "noun",
+  "definition": "a disease that spreads quickly and affects many people",
+  "arabic": "وباء",
+  "example": "The city was hit by a flu epidemic last winter.",
+  "topic": "Health"
+ },
+ {
+  "word": "sanitation",
+  "pos": "noun",
+  "definition": "systems that provide clean water and remove waste",
+  "arabic": "الصرف الصحي",
+  "example": "Better sanitation has saved millions of lives.",
+  "topic": "Health"
+ },
+ {
+  "word": "hazardous",
+  "pos": "adjective",
+  "definition": "dangerous, especially to health",
+  "arabic": "خطِر",
+  "example": "Workers must wear protective clothing when handling hazardous materials.",
+  "topic": "Health"
+ },
+ {
+  "word": "curriculum",
+  "pos": "noun",
+  "definition": "the subjects that are studied in a school or course",
+  "arabic": "المنهج الدراسي",
+  "example": "Coding is now part of the school curriculum.",
+  "topic": "Education"
+ },
+ {
+  "word": "tuition",
+  "pos": "noun",
+  "definition": "teaching, or the money paid for it",
+  "arabic": "الرسوم الدراسية، التدريس",
+  "example": "University tuition fees have risen sharply.",
+  "topic": "Education"
+ },
+ {
+  "word": "literacy",
+  "pos": "noun",
+  "definition": "the ability to read and write",
+  "arabic": "القراءة والكتابة، محو الأمية",
+  "example": "Adult literacy rates have improved in recent decades.",
+  "topic": "Education"
+ },
+ {
+  "word": "vocational",
+  "pos": "adjective",
+  "definition": "connected with the skills needed for a particular job",
+  "arabic": "مهني",
+  "example": "Vocational courses prepare students for specific careers.",
+  "topic": "Education"
+ },
+ {
+  "word": "assessment",
+  "pos": "noun",
+  "definition": "the process of judging someone's ability or the quality of something",
+  "arabic": "تقييم",
+  "example": "Continuous assessment can be fairer than a single final exam.",
+  "topic": "Education"
+ },
+ {
+  "word": "compulsory",
+  "pos": "adjective",
+  "definition": "required by a law or rule",
+  "arabic": "إلزامي",
+  "example": "Education is compulsory until the age of sixteen.",
+  "topic": "Education"
+ },
+ {
+  "word": "attainment",
+  "pos": "noun",
+  "definition": "the level of success a student reaches",
+  "arabic": "التحصيل",
+  "example": "Parental support has a strong effect on attainment.",
+  "topic": "Education"
+ },
+ {
+  "word": "rote learning",
+  "pos": "noun",
+  "definition": "learning by repeating something without understanding it",
+  "arabic": "الحفظ الصمّ، التلقين",
+  "example": "Rote learning is less effective than active practice.",
+  "topic": "Education"
+ },
+ {
+  "word": "critical thinking",
+  "pos": "noun",
+  "definition": "the ability to analyse information and judge it carefully",
+  "arabic": "التفكير النقدي",
+  "example": "Universities should develop students' critical thinking.",
+  "topic": "Education"
+ },
+ {
+  "word": "extracurricular",
+  "pos": "adjective",
+  "definition": "done outside the normal programme of lessons",
+  "arabic": "لا صفّي",
+  "example": "Extracurricular activities help students build teamwork.",
+  "topic": "Education"
+ },
+ {
+  "word": "urbanisation",
+  "pos": "noun",
+  "definition": "the process of more people moving to live in cities",
+  "arabic": "التحضّر، التمدّن",
+  "example": "Rapid urbanisation puts pressure on housing.",
+  "topic": "Society"
+ },
+ {
+  "word": "inequality",
+  "pos": "noun",
+  "definition": "an unfair difference between groups of people",
+  "arabic": "عدم المساواة",
+  "example": "Income inequality has grown in many countries.",
+  "topic": "Society"
+ },
+ {
+  "word": "demographic",
+  "pos": "adjective",
+  "definition": "relating to the structure of a population",
+  "arabic": "سكّاني، ديموغرافي",
+  "example": "An ageing population is a major demographic change.",
+  "topic": "Society"
+ },
+ {
+  "word": "cohesion",
+  "pos": "noun",
+  "definition": "the state of a group being united",
+  "arabic": "التماسك",
+  "example": "Shared public spaces support social cohesion.",
+  "topic": "Society"
+ },
+ {
+  "word": "affordable",
+  "pos": "adjective",
+  "definition": "cheap enough for most people to pay for",
+  "arabic": "ميسور التكلفة",
+  "example": "There is a shortage of affordable housing in the city.",
+  "topic": "Society"
+ },
+ {
+  "word": "commute",
+  "pos": "verb",
+  "definition": "to travel regularly between home and work",
+  "arabic": "يتنقّل يومياً إلى العمل",
+  "example": "Many people commute for over an hour each day.",
+  "topic": "Society"
+ },
+ {
+  "word": "workforce",
+  "pos": "noun",
+  "definition": "all the people who work in a company, industry or country",
+  "arabic": "القوى العاملة",
+  "example": "The country's workforce is becoming older.",
+  "topic": "Society"
+ },
+ {
+  "word": "unemployment",
+  "pos": "noun",
+  "definition": "the state of not having a job",
+  "arabic": "البطالة",
+  "example": "Youth unemployment remains high in some regions.",
+  "topic": "Society"
+ },
+ {
+  "word": "productivity",
+  "pos": "noun",
+  "definition": "the rate at which work is done or goods are produced",
+  "arabic": "الإنتاجية",
+  "example": "Flexible working hours can increase productivity.",
+  "topic": "Society"
+ },
+ {
+  "word": "stereotype",
+  "pos": "noun",
+  "definition": "a fixed and too simple idea about a type of person",
+  "arabic": "صورة نمطية",
+  "example": "Advertising sometimes reinforces stereotypes.",
+  "topic": "Society"
+ },
+ {
+  "word": "migration",
+  "pos": "noun",
+  "definition": "the movement of people from one place to another to live",
+  "arabic": "الهجرة",
+  "example": "Migration from rural areas has changed the economy.",
+  "topic": "Society"
+ },
+ {
+  "word": "heritage",
+  "pos": "noun",
+  "definition": "traditions, buildings and culture passed down from the past",
+  "arabic": "التراث",
+  "example": "The old town is an important part of the nation's heritage.",
+  "topic": "Society"
+ },
+ {
+  "word": "revenue",
+  "pos": "noun",
+  "definition": "money that a business or government receives",
+  "arabic": "الإيرادات",
+  "example": "Tourism generates significant revenue for the region.",
+  "topic": "Economy"
+ },
+ {
+  "word": "subsidy",
+  "pos": "noun",
+  "definition": "money a government pays to help reduce the cost of something",
+  "arabic": "إعانة، دعم حكومي",
+  "example": "Farmers receive subsidies to keep food prices low.",
+  "topic": "Economy"
+ },
+ {
+  "word": "consumption",
+  "pos": "noun",
+  "definition": "the amount of something that is used or bought",
+  "arabic": "الاستهلاك",
+  "example": "Energy consumption rises sharply in summer.",
+  "topic": "Economy"
+ },
+ {
+  "word": "expenditure",
+  "pos": "noun",
+  "definition": "the amount of money that is spent",
+  "arabic": "الإنفاق",
+  "example": "Government expenditure on health has increased.",
+  "topic": "Economy"
+ },
+ {
+  "word": "fluctuate",
+  "pos": "verb",
+  "definition": "to change frequently between higher and lower levels",
+  "arabic": "يتذبذب",
+  "example": "Oil prices fluctuated throughout the year.",
+  "topic": "Economy"
+ },
+ {
+  "word": "incentive",
+  "pos": "noun",
+  "definition": "something that encourages a person to do something",
+  "arabic": "حافز",
+  "example": "Tax incentives encourage people to buy electric cars.",
+  "topic": "Economy"
+ },
+ {
+  "word": "infrastructure",
+  "pos": "noun",
+  "definition": "basic systems such as roads, power supplies and water",
+  "arabic": "البنية التحتية",
+  "example": "The country invested heavily in infrastructure.",
+  "topic": "Economy"
+ },
+ {
+  "word": "inflation",
+  "pos": "noun",
+  "definition": "a general rise in prices over time",
+  "arabic": "التضخّم",
+  "example": "High inflation reduces people's spending power.",
+  "topic": "Economy"
+ },
+ {
+  "word": "furthermore",
+  "pos": "adverb",
+  "definition": "in addition to what has just been said",
+  "arabic": "علاوة على ذلك",
+  "example": "The plan is cheap. Furthermore, it is easy to put into practice.",
+  "topic": "Linking"
+ },
+ {
+  "word": "nevertheless",
+  "pos": "adverb",
+  "definition": "despite what has just been said",
+  "arabic": "ومع ذلك",
+  "example": "The task was difficult. Nevertheless, they finished on time.",
+  "topic": "Linking"
+ },
+ {
+  "word": "whereas",
+  "pos": "conjunction",
+  "definition": "used to compare two facts that are different",
+  "arabic": "في حين أن",
+  "example": "Laptops became more common, whereas games consoles stayed the same.",
+  "topic": "Linking"
+ },
+ {
+  "word": "consequently",
+  "pos": "adverb",
+  "definition": "as a result",
+  "arabic": "وبالتالي",
+  "example": "Prices rose; consequently, sales fell.",
+  "topic": "Linking"
+ },
+ {
+  "word": "albeit",
+  "pos": "conjunction",
+  "definition": "although",
+  "arabic": "وإن كان",
+  "example": "The economy grew, albeit slowly.",
+  "topic": "Linking"
+ },
+ {
+  "word": "to a certain extent",
+  "pos": "phrase",
+  "definition": "partly, but not completely",
+  "arabic": "إلى حدّ ما",
+  "example": "I agree with this view to a certain extent.",
+  "topic": "Linking"
+ },
+ {
+  "word": "plummet",
+  "pos": "verb",
+  "definition": "to fall very quickly and suddenly",
+  "arabic": "يهوي، ينخفض بشدّة",
+  "example": "Visitor numbers plummeted in 2020.",
+  "topic": "Task 1"
+ },
+ {
+  "word": "surge",
+  "pos": "noun",
+  "definition": "a sudden large increase",
+  "arabic": "ارتفاع مفاجئ",
+  "example": "There was a surge in demand for bicycles.",
+  "topic": "Task 1"
+ },
+ {
+  "word": "plateau",
+  "pos": "verb",
+  "definition": "to stay at the same level after a period of growth",
+  "arabic": "يستقرّ بعد ارتفاع",
+  "example": "Sales plateaued after 2022.",
+  "topic": "Task 1"
+ },
+ {
+  "word": "proportion",
+  "pos": "noun",
+  "definition": "a part or share of a whole",
+  "arabic": "نسبة",
+  "example": "A large proportion of students work part-time.",
+  "topic": "Task 1"
+ },
+ {
+  "word": "respectively",
+  "pos": "adverb",
+  "definition": "in the same order as the things you have just mentioned",
+  "arabic": "على التوالي",
+  "example": "Laptops and tablets reached 86% and 63% respectively.",
+  "topic": "Task 1"
+ },
+ {
+  "word": "marginally",
+  "pos": "adverb",
+  "definition": "by a very small amount",
+  "arabic": "بشكل طفيف",
+  "example": "Time spent reading rose marginally after 2019.",
+  "topic": "Task 1"
+ }
+]

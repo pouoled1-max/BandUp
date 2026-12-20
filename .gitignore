@@ -1,0 +1,9 @@
+*.xcodeproj/
+build/
+simbuild/
+DerivedData/
+Payload/
+*.ipa
+shots/
+.DS_Store
+__pycache__/

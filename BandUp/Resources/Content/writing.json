@@ -1,0 +1,138 @@
+[
+  {
+    "id": "w1-tech",
+    "task": 1,
+    "topic": "Technology at home",
+    "prompt": "The bar chart shows the percentage of households in one country that owned four types of technology in 2005, 2015 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "chart": {
+      "type": "bar",
+      "title": "Households owning each device",
+      "unit": "% of households",
+      "categories": ["Laptop", "Tablet", "Smart speaker", "Games console"],
+      "series": [
+        {"name": "2005", "values": [32, 0, 0, 29]},
+        {"name": "2015", "values": [71, 48, 4, 37]},
+        {"name": "2025", "values": [86, 63, 41, 34]}
+      ]
+    },
+    "model": "The bar chart compares the proportion of households in one country that owned laptops, tablets, smart speakers and games consoles in 2005, 2015 and 2025.\n\nOverall, ownership of laptops, tablets and smart speakers rose considerably over the twenty years, with laptops remaining the most common device throughout. Games consoles, by contrast, changed very little.\n\nIn 2005, just under a third of households (32%) had a laptop, and a similar share (29%) owned a games console, while tablets and smart speakers had not yet appeared in homes. By 2015, laptop ownership had more than doubled to 71%, and tablets had spread rapidly to almost half of all households (48%). Smart speakers, however, were found in only 4% of homes.\n\nThe final decade saw further growth. Laptops reached 86% of households in 2025 and tablets rose to 63%. The most dramatic change was in smart speakers, whose share increased roughly tenfold to 41%. Games consoles followed a different pattern: ownership rose modestly to 37% in 2015 before slipping back to 34% in 2025, which made them the least common of the four devices by the end of the period."
+  },
+  {
+    "id": "w1-time",
+    "task": 1,
+    "topic": "Daily activities",
+    "prompt": "The line graph shows the average number of minutes per day that adults aged 18–34 in one city spent on four activities between 2010 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "chart": {
+      "type": "line",
+      "title": "Minutes per day, adults aged 18–34",
+      "unit": "minutes per day",
+      "categories": ["2010", "2013", "2016", "2019", "2022", "2025"],
+      "series": [
+        {"name": "Social media", "values": [45, 70, 95, 120, 135, 140]},
+        {"name": "Television", "values": [150, 135, 115, 95, 80, 72]},
+        {"name": "Reading", "values": [32, 30, 27, 25, 26, 28]},
+        {"name": "Exercise", "values": [20, 22, 25, 30, 34, 37]}
+      ]
+    },
+    "model": null
+  },
+  {
+    "id": "w1-energy",
+    "task": 1,
+    "topic": "Electricity sources",
+    "prompt": "The pie charts show the sources of electricity in one country in 2000 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "chart": {
+      "type": "pie",
+      "title": "Electricity generation by source",
+      "unit": "% of total",
+      "categories": ["Coal", "Natural gas", "Nuclear", "Hydro", "Wind and solar"],
+      "series": [
+        {"name": "2000", "values": [48, 30, 12, 8, 2]},
+        {"name": "2025", "values": [14, 38, 11, 7, 30]}
+      ]
+    },
+    "model": null
+  },
+  {
+    "id": "w1-museums",
+    "task": 1,
+    "topic": "Museum visitors",
+    "prompt": "The table shows the number of visitors (in thousands) to five museums in one city in 2016, 2020 and 2024.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "chart": {
+      "type": "table",
+      "title": "Visitors per year (thousands)",
+      "unit": null,
+      "categories": ["Science Museum", "Art Gallery", "History Museum", "Maritime Museum", "Children's Museum"],
+      "series": [
+        {"name": "2016", "values": [820, 640, 510, 230, 400]},
+        {"name": "2020", "values": [310, 220, 190, 90, 160]},
+        {"name": "2024", "values": [910, 700, 480, 260, 590]}
+      ]
+    },
+    "model": null
+  },
+  {
+    "id": "w2-arts",
+    "task": 2,
+    "topic": "Funding the arts",
+    "prompt": "Some people believe that governments should spend money on the arts, such as music and theatre. Others think this money should be spent on public services such as healthcare and education.\n\nDiscuss both views and give your own opinion.",
+    "chart": null,
+    "model": "Whether public money should support the arts or be directed entirely towards essential services is a question that divides opinion. While I understand why many people see hospitals and schools as the obvious priority, I believe that a modest arts budget is justified.\n\nThose who oppose arts funding argue that governments have limited resources, and that these should be spent where the need is most urgent. When patients wait months for treatment or classrooms are overcrowded, paying for an orchestra or a theatre can appear irresponsible. Supporters of this view also point out that popular forms of entertainment, such as films and concerts, survive commercially without state help, so taxpayers should not have to subsidise them.\n\nOn the other hand, there are strong reasons to support the arts with public money. Firstly, many valuable art forms would not survive on ticket sales alone. Traditional music, local theatre and small museums often attract modest audiences, yet they preserve a nation's cultural identity for future generations. Secondly, the arts bring economic benefits that are easy to overlook: festivals and galleries attract tourists, create jobs and help to regenerate run-down areas. Finally, access to culture should not depend on income. Subsidies allow schools to take children to performances and keep museum entry free or cheap, so that everyone, not only the wealthy, can enjoy them.\n\nIn my view, the choice is not as stark as it is often presented. Arts spending usually makes up a very small fraction of a national budget, so cutting it would do little to improve hospitals or schools, while it would seriously damage cultural life. Governments should therefore prioritise essential services but continue to provide targeted support for the arts, particularly where it widens access."
+  },
+  {
+    "id": "w2-alone",
+    "task": 2,
+    "topic": "Living alone",
+    "prompt": "In many countries, more and more people are choosing to live alone.\n\nWhat are the reasons for this? Is it a positive or negative development?",
+    "chart": null,
+    "model": null
+  },
+  {
+    "id": "w2-university",
+    "task": 2,
+    "topic": "The purpose of university",
+    "prompt": "Some people think that universities should focus on preparing students for employment. Others believe that universities should provide knowledge for its own sake.\n\nDiscuss both views and give your own opinion.",
+    "chart": null,
+    "model": null
+  },
+  {
+    "id": "w2-ai",
+    "task": 2,
+    "topic": "AI at work",
+    "prompt": "Artificial intelligence is being used more and more in the workplace.\n\nDo the advantages of this development outweigh the disadvantages?",
+    "chart": null,
+    "model": null
+  },
+  {
+    "id": "w2-traffic",
+    "task": 2,
+    "topic": "Traffic in cities",
+    "prompt": "Many cities around the world suffer from serious traffic congestion.\n\nWhat are the causes of this problem, and what measures could be taken to reduce it?",
+    "chart": null,
+    "model": null
+  },
+  {
+    "id": "w2-health",
+    "task": 2,
+    "topic": "Public health",
+    "prompt": "Some people say that the best way to improve public health is to increase the number of sports facilities. Others believe this would have little effect and that other measures are needed.\n\nDiscuss both views and give your own opinion.",
+    "chart": null,
+    "model": null
+  },
+  {
+    "id": "w2-screens",
+    "task": 2,
+    "topic": "Children and screens",
+    "prompt": "Children today spend much more time using screens than children did in the past.\n\nTo what extent do you agree or disagree that this has more negative effects than positive ones?",
+    "chart": null,
+    "model": null
+  },
+  {
+    "id": "w2-tourism",
+    "task": 2,
+    "topic": "Tourism",
+    "prompt": "International tourism brings money to many countries, but it can also damage the environment and local cultures.\n\nTo what extent do the benefits of tourism outweigh its problems?",
+    "chart": null,
+    "model": null
+  }
+]
