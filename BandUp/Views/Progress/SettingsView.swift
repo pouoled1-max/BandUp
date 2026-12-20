@@ -93,7 +93,7 @@ struct SettingsView: View {
             }
 
             Section("About") {
-                LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
+                LabeledContent("Version", value: "\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0") (build \(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"))")
                 LabeledContent("Reading passages", value: "\(content.reading.count)")
                 LabeledContent("Listening parts", value: "\(content.listening.count)")
                 LabeledContent("Writing tasks", value: "\(content.writing.count)")
