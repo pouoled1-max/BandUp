@@ -15,6 +15,7 @@ struct WritingView: View {
     @State private var showFinish = false
     @State private var finished = false
     @State private var loaded = false
+    @State private var lastSaved = Date.distantPast
 
     private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     private var used: Int { baseSeconds + Int(now.timeIntervalSince(sessionStart)) }
@@ -48,6 +49,7 @@ struct WritingView: View {
             }
         }
         .screenBackground()
+        .toolbar(.hidden, for: .tabBar)
         .navigationTitle("Task \(task.task)")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -63,9 +65,21 @@ struct WritingView: View {
         .onReceive(ticker) { now = $0 }
         .onAppear(perform: load)
         .onDisappear(perform: save)
-        .onChange(of: text) { _, _ in save() }
+        .onChange(of: text) { _, _ in
+            if Date().timeIntervalSince(lastSaved) > 3 { save() }
+        }
         .sheet(isPresented: $showFinish) {
-            WritingFinishSheet(task: task, text: text, seconds: used) { pane = task.model != nil ? 2 : 1 }
+            WritingFinishSheet(task: task, text: text, seconds: used,
+                               onShowModel: { pane = task.model != nil ? 2 : 1 },
+                               onStartAgain: {
+                                   text = ""
+                                   baseSeconds = 0
+                                   sessionStart = Date()
+                                   now = Date()
+                                   finished = false
+                                   pane = 0
+                                   progress.clearDraft(task.id)
+                               })
                 .presentationDetents([.medium, .large])
         }
     }
@@ -125,6 +139,7 @@ struct WritingView: View {
     private func save() {
         guard loaded, Screenshot.current == nil else { return }
         if text.isEmpty && progress.draft(task.id) == nil { return }
+        lastSaved = Date()
         progress.saveDraft(task.id, text: text, seconds: used)
     }
 
@@ -147,6 +162,7 @@ struct WritingFinishSheet: View {
     let text: String
     let seconds: Int
     var onShowModel: () -> Void
+    var onStartAgain: () -> Void
     @Environment(ProgressStore.self) private var progress
     @Environment(\.dismiss) private var dismiss
     @State private var copied = false
@@ -185,8 +201,8 @@ struct WritingFinishSheet: View {
                             .buttonStyle(SecondaryButtonStyle())
                     }
                     Button("Clear this answer and start again", role: .destructive) {
-                        progress.clearDraft(task.id)
                         dismiss()
+                        onStartAgain()
                     }
                     .font(.subheadline)
                     .frame(maxWidth: .infinity)
@@ -380,6 +396,7 @@ struct TaskChartView: View {
                                 .foregroundStyle(by: .value("Category", spec.categories[i]))
                                 .annotation(position: .overlay) {
                                     Text("\(FeedbackPrompt.format(v))%").font(.caption2.weight(.bold)).foregroundStyle(.white)
+                                        .shadow(color: .black.opacity(0.45), radius: 1.5)
                                 }
                         }
                     }

@@ -36,6 +36,7 @@ struct ListeningSessionView: View {
         }
         .navigationTitle(isRunning ? "Part \(part.part)" : part.title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .navigationBarBackButtonHidden(isRunning)
         .toolbar {
             if isRunning {

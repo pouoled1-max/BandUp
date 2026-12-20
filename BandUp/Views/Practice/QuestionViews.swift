@@ -219,6 +219,7 @@ struct FeedbackView: View {
                         .font(.subheadline.italic())
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(12)

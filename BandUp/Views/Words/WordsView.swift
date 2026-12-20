@@ -94,6 +94,7 @@ struct WordReviewView: View {
         }
         .padding(.bottom, 16)
         .screenBackground()
+        .toolbar(.hidden, for: .tabBar)
         .navigationTitle("Review")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: prepare)
@@ -110,6 +111,7 @@ struct WordReviewView: View {
         guard !prepared else { return }
         prepared = true
         queue = progress.dueCardIds() + progress.newCardIds(content: content)
+        if queue.isEmpty { progress.complete(.words) }
         if Screenshot.current == "words-card" { revealed = true }
     }
 
@@ -146,6 +148,7 @@ struct WordReviewView: View {
                         Rectangle().fill(Color.accentColor).frame(width: 3)
                         Text(w.example).font(.body.italic()).fixedSize(horizontal: false, vertical: true)
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                     Button { SpeechPlayer.shared.speakNow(w.example, voice: "au-m") } label: {
                         Label("Hear the example", systemImage: "play.circle")
                     }
@@ -175,7 +178,7 @@ struct WordReviewView: View {
                 finished = true
             }
         } label: { Text(title) }
-        .buttonStyle(PrimaryButtonStyle(tint: tint))
+        .buttonStyle(PrimaryButtonStyle(tint: tint, textColor: tint == Color.accentColor ? Theme.onAccent : .white))
     }
 }
 

@@ -64,7 +64,7 @@ struct DrivingView: View {
                             Text(m.title).font(.caption.weight(.semibold))
                         }
                         .frame(maxWidth: .infinity, minHeight: 64)
-                        .foregroundStyle(mix == m ? Color.white : Color.primary)
+                        .foregroundStyle(mix == m ? Theme.onAccent : Color.primary)
                         .background(mix == m ? Color.accentColor : Color.primary.opacity(0.06),
                                     in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
@@ -106,7 +106,7 @@ struct DrivingView: View {
                         Circle().fill(Color.accentColor).frame(width: 132, height: 132)
                         Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
                             .font(.system(size: 52, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Theme.onAccent)
                             .offset(x: player.isPlaying ? 0 : 4)
                     }
                 }

@@ -15,6 +15,7 @@ struct BandUpApp: App {
         if demo { store.seedDemo(content: content) }
         _content = State(initialValue: content)
         _progress = State(initialValue: store)
+        VoiceLibrary.warmUp()
     }
 
     var body: some Scene {

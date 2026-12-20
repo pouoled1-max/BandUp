@@ -74,6 +74,7 @@ struct DictationView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .screenBackground()
+        .toolbar(.hidden, for: .tabBar)
         .navigationTitle("Dictation")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {

@@ -55,6 +55,7 @@ final class SpeechPlayer {
 
     func load(_ newSegments: [SpeechSegment], title: String, locked: Bool = false) {
         stop()
+        onFinish = nil
         segments = newSegments
         self.title = title
         controlsLocked = locked
@@ -332,6 +333,11 @@ final class VoiceLibrary {
     private var cache: [String: (voice: AVSpeechSynthesisVoice?, pitch: Float)] = [:]
 
     func reset() { cache.removeAll() }
+
+    /// Loads the installed voices in the background so the first playback starts quickly.
+    static func warmUp() {
+        DispatchQueue.global(qos: .utility).async { _ = AVSpeechSynthesisVoice.speechVoices() }
+    }
 
     func voices(language: String) -> [AVSpeechSynthesisVoice] {
         AVSpeechSynthesisVoice.speechVoices()

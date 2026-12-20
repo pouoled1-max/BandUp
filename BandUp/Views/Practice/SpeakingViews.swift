@@ -48,6 +48,7 @@ struct SpeakingPart1View: View {
             .padding(16)
         }
         .screenBackground()
+        .toolbar(.hidden, for: .tabBar)
         .navigationTitle("Part 1 · \(topic.topic)")
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear { SpeechPlayer.shared.stop() }
@@ -149,6 +150,7 @@ struct SpeakingPart2View: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .screenBackground()
+        .toolbar(.hidden, for: .tabBar)
         .navigationTitle("Part 2 · \(card.topic)")
         .navigationBarTitleDisplayMode(.inline)
         .onReceive(ticker) { t in
@@ -276,7 +278,7 @@ struct AnswerRecorderView: View {
                     VStack(spacing: 10) {
                         ZStack {
                             Circle().fill(Color.accentColor).frame(width: 76, height: 76)
-                            Image(systemName: "mic.fill").font(.system(size: 30, weight: .semibold)).foregroundStyle(.white)
+                            Image(systemName: "mic.fill").font(.system(size: 30, weight: .semibold)).foregroundStyle(Theme.onAccent)
                         }
                         Text("Tap to answer · up to \(limitText)")
                             .font(.footnote).foregroundStyle(.secondary)

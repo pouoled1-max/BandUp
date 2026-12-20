@@ -5,12 +5,15 @@ enum Theme {
     static let accent = Color.accentColor
     static let paper = Color("Paper")
     static let card = Color("Card")
+    /// Text and icons on accent-filled buttons (white in light mode, dark teal in dark mode).
+    static let onAccent = Color("OnAccent")
     static let good = Color(red: 0.13, green: 0.55, blue: 0.33)
     static let bad = Color(red: 0.78, green: 0.22, blue: 0.20)
     static let radius: CGFloat = 18
 
     /// Muted series colours for charts, starting with the accent.
-    static let series: [Color] = [.accentColor, Color(white: 0.55), Color(red: 0.80, green: 0.62, blue: 0.36), Color(red: 0.45, green: 0.72, blue: 0.78)]
+    static let series: [Color] = [.accentColor, Color(white: 0.55), Color(red: 0.80, green: 0.62, blue: 0.36),
+                                  Color(red: 0.45, green: 0.72, blue: 0.78), Color(red: 0.29, green: 0.33, blue: 0.40), Color(red: 0.62, green: 0.68, blue: 0.42)]
 }
 
 struct CardBackground: ViewModifier {
@@ -34,10 +37,11 @@ extension View {
 
 struct PrimaryButtonStyle: ButtonStyle {
     var tint: Color = .accentColor
+    var textColor: Color = Theme.onAccent
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
-            .foregroundStyle(.white)
+            .foregroundStyle(textColor)
             .frame(maxWidth: .infinity, minHeight: 52)
             .background(tint.opacity(configuration.isPressed ? 0.8 : 1), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }

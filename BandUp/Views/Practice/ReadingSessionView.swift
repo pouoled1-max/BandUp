@@ -36,6 +36,7 @@ struct ReadingSessionView: View {
         }
         .navigationTitle(isRunning ? "" : passage.title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .navigationBarBackButtonHidden(isRunning)
         .toolbar { toolbar }
         .onReceive(ticker) { t in

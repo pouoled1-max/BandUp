@@ -31,7 +31,7 @@ shoot () {
   local screen="$1" name="$2"
   xcrun simctl terminate "$UDID" "$BUNDLE" >/dev/null 2>&1 || true
   xcrun simctl launch "$UDID" "$BUNDLE" -screenshot "$screen" >/dev/null
-  sleep 5
+  case "$screen" in listening|driving) sleep 12 ;; *) sleep 6 ;; esac
   xcrun simctl io "$UDID" screenshot "$OUT/$name.png" >/dev/null && echo "captured $name"
 }
 
