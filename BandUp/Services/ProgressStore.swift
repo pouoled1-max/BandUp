@@ -326,8 +326,13 @@ final class ProgressStore {
         case .writing, .speaking:
             let recent = data.manualScores.filter { $0.skill == skill }.sorted { $0.date > $1.date }.prefix(4)
             guard !recent.isEmpty else { return data.baseline[skill.rawValue] }
-            let weight = recent.reduce(0) { $0 + ($1.source ?? .marked).weight }
-            return Bands.roundHalf(recent.reduce(0) { $0 + $1.band * ($1.source ?? .marked).weight } / weight)
+            var weight = 0.0, sum = 0.0
+            for s in recent {
+                let w = (s.source ?? .marked).weight
+                weight += w
+                sum += s.band * w
+            }
+            return Bands.roundHalf(sum / weight)
         }
     }
 

@@ -60,12 +60,17 @@ struct WeeklyReport: Equatable {
                 kinds[k] = KindScore(correct: old.correct + s.correct, total: old.total + s.total)
             }
         }
-        let weakest = kinds.filter { $0.value.total >= 5 }
-            .map { ($0.key, Double($0.value.correct) / Double($0.value.total)) }
-            .min { $0.1 == $1.1 ? $0.0 < $1.0 : $0.1 < $1.1 }
+        var weakest: (String, Double)?
+        for (kind, score) in kinds.sorted(by: { $0.key < $1.key }) where score.total >= 5 {
+            let value = Double(score.correct) / Double(score.total)
+            if weakest == nil || value < weakest!.1 { weakest = (kind, value) }
+        }
 
-        let done = days.reduce(0) { $0 + $1.batchesDone }
-        let planned = days.reduce(0) { $0 + max($1.batchesDone, Batch.split($1.plan).count) }
+        var done = 0, planned = 0
+        for day in days {
+            done += day.batchesDone
+            planned += max(day.batchesDone, Batch.split(day.plan).count)
+        }
         let due = data.cards.values.filter { $0.due <= now }.count
 
         return WeeklyReport(
@@ -102,7 +107,9 @@ struct WeeklyReport: Equatable {
             return Recommendation(title: "Catch up on words",
                                   detail: "\(dueCards) words are waiting. Review for five minutes a day and pause new words until the pile is gone.", skill: nil)
         }
-        if let (skill, band) = bands.min(by: { $0.value == $1.value ? $0.key.rawValue < $1.key.rawValue : $0.value < $1.value }), band < goal {
+        let lowest = bands.sorted { $0.key.rawValue < $1.key.rawValue }.min { $0.value < $1.value }
+        if let lowest, lowest.value < goal {
+            let skill = lowest.key, band = lowest.value
             return Recommendation(title: "Push \(skill.title) towards \(Bands.format(goal))",
                                   detail: "It's your lowest skill at \(Bands.format(band)). Do one \(skill.title) task in timed mode next week and review every mistake.", skill: skill)
         }

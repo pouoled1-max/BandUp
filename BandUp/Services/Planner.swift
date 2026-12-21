@@ -55,11 +55,18 @@ enum Planner {
         for s in ranked where left > 0 { shares[s] = 1; left -= 1 }
         guard left > 0 else { return shares }
         let total = ranked.reduce(0) { $0 + weight($1) }
-        let exact = ranked.map { ($0, Double(left) * weight($0) / total) }
-        for (s, v) in exact { shares[s, default: 0] += Int(v) }
-        var rest = left - exact.reduce(0) { $0 + Int($1.1) }
-        for (s, _) in exact.sorted(by: { $0.1 - $0.1.rounded(.down) > $1.1 - $1.1.rounded(.down) }) where rest > 0 {
-            shares[s, default: 0] += 1
+        // Largest remainder method.
+        var rest = left
+        var fractions: [(skill: Skill, part: Double)] = []
+        for s in ranked {
+            let exact: Double = Double(left) * weight(s) / total
+            let whole = Int(exact)
+            shares[s, default: 0] += whole
+            rest -= whole
+            fractions.append((s, exact - Double(whole)))
+        }
+        for f in fractions.sorted(by: { $0.part > $1.part }) where rest > 0 {
+            shares[f.skill, default: 0] += 1
             rest -= 1
         }
         return shares
