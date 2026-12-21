@@ -239,7 +239,7 @@ enum DrivingPlaylist {
     static func words(content: ContentStore, progress: ProgressStore, count: Int, round: Int) -> [SpeechSegment] {
         // Words already being learned first (most recently reviewed), then upcoming new ones.
         let learning = progress.data.cards
-            .filter { $0.value.box >= 1 }
+            .filter { $0.value.reps >= 1 }
             .sorted { $0.value.due < $1.value.due }
             .compactMap { id, _ in content.vocab.first { $0.id == id } }
         let fresh = content.vocab.filter { progress.data.cards[$0.id] == nil }
