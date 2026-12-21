@@ -248,10 +248,10 @@ struct TranscriptView: View {
         style.paragraphSpacing = 10
         for line in part.lines {
             if let s = line.speaker {
-                out.append(NSAttributedString(string: s + "\n", attributes: [.font: label, .foregroundColor: UITheme.softLabel]))
+                out.append(NSAttributedString(string: s + "\n", attributes: [.font: label, .foregroundColor: UIColor(Theme.soft)]))
             }
             out.append(NSAttributedString(string: line.text + "\n", attributes: [
-                .font: body, .foregroundColor: line.isNarrator ? UITheme.softLabel : UIColor.label, .paragraphStyle: style]))
+                .font: body, .foregroundColor: line.isNarrator ? UIColor(Theme.soft) : UIColor.label, .paragraphStyle: style]))
         }
         let ns = out.string as NSString
         for group in part.groups {

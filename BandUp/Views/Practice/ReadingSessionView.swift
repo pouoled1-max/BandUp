@@ -236,7 +236,7 @@ enum PassageRenderer {
         out.append(NSAttributedString(string: p.title + "\n", attributes: [.font: titleFont, .foregroundColor: UIColor.label, .paragraphStyle: para]))
         if let sub = p.subtitle {
             out.append(NSAttributedString(string: sub + "\n", attributes: [
-                .font: UIFont.preferredFont(forTextStyle: .subheadline), .foregroundColor: UITheme.softLabel, .paragraphStyle: para]))
+                .font: UIFont.preferredFont(forTextStyle: .subheadline), .foregroundColor: UIColor(Theme.soft), .paragraphStyle: para]))
         }
         for (i, paragraph) in p.paragraphs.enumerated() {
             if let label = paragraph.label {
