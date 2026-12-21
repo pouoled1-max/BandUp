@@ -1,430 +1,401 @@
 import SwiftUI
-import Charts
 import Combine
-import UIKit
 
 struct WritingView: View {
     let task: WritingTask
     @Environment(ProgressStore.self) private var progress
-
+    @Environment(AppState.self) private var app
+    @State private var model: WritingModel
     @State private var pane = 0
-    @State private var text = ""
-    @State private var baseSeconds = 0
-    @State private var sessionStart = Date()
-    @State private var now = Date()
-    @State private var showFinish = false
-    @State private var finished = false
-    @State private var loaded = false
-    @State private var lastSaved = Date.distantPast
+    @State private var showChecklist = false
+    @State private var confirmClear = false
+    @State private var tickedSteps: Set<Int> = []
 
     private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-    private var used: Int { baseSeconds + Int(now.timeIntervalSince(sessionStart)) }
-    private var remaining: Int { task.minutes * 60 - used }
-    private var wordCount: Int { text.split(whereSeparator: { $0.isWhitespace }).count }
+
+    init(task: WritingTask) {
+        self.task = task
+        _model = State(initialValue: WritingModel(task: task))
+    }
 
     var body: some View {
+        @Bindable var model = model
         VStack(spacing: 0) {
             Picker("View", selection: $pane) {
                 Text("Task").tag(0)
                 Text("Answer").tag(1)
-                if task.model != nil && finished { Text("Model").tag(2) }
             }
             .pickerStyle(.segmented)
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
-
-            ZStack {
-                taskPane.opacity(pane == 0 ? 1 : 0).allowsHitTesting(pane == 0)
-                answerPane.opacity(pane == 1 ? 1 : 0).allowsHitTesting(pane == 1)
-                if pane == 2, let model = task.model {
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 10) {
-                            Text("Model answer (band 8–9)").font(.headline)
-                            Text(model).font(.body).fixedSize(horizontal: false, vertical: true)
-                        }
-                        .card()
-                        .padding(16)
-                    }
-                }
-            }
+            if pane == 0 { taskPane } else { answerPane(text: $model.text) }
         }
         .screenBackground()
         .toolbar(.hidden, for: .tabBar)
-        .navigationTitle("Task \(task.task)")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                Text(remaining >= 0 ? TimeInterval(remaining).clock : "+" + TimeInterval(-remaining).clock)
+                Text(model.remaining >= 0 ? TimeInterval(model.remaining).clock : "+" + TimeInterval(-model.remaining).clock)
                     .font(.system(.headline, design: .rounded).monospacedDigit())
-                    .foregroundStyle(remaining < 0 ? Theme.bad : .primary)
+                    .foregroundStyle(model.remaining < 0 ? Theme.bad : .primary)
+                    .accessibilityLabel(model.remaining >= 0 ? "Time left" : "Over time")
+                    .accessibilityValue(TimeInterval(abs(model.remaining)).clock)
             }
             ToolbarItem(placement: .topBarTrailing) {
-                Button("Finish") { finish() }.fontWeight(.semibold)
+                Button("Finish") { app.push(.revision(model.finish(progress))) }
+                    .fontWeight(.semibold)
+                    .disabled(model.words < 20)
             }
         }
-        .onReceive(ticker) { now = $0 }
-        .onAppear(perform: load)
-        .onDisappear(perform: save)
-        .onChange(of: text) { _, _ in
-            if Date().timeIntervalSince(lastSaved) > 3 { save() }
+        .onReceive(ticker) { model.tick($0) }
+        .onAppear {
+            model.load(progress)
+            screenshotSetup()
         }
-        .sheet(isPresented: $showFinish) {
-            WritingFinishSheet(task: task, text: text, seconds: used,
-                               onShowModel: { pane = task.model != nil ? 2 : 1 },
-                               onStartAgain: {
-                                   text = ""
-                                   baseSeconds = 0
-                                   sessionStart = Date()
-                                   now = Date()
-                                   finished = false
-                                   pane = 0
-                                   progress.clearDraft(task.id)
-                               })
-                .presentationDetents([.medium, .large])
+        .onDisappear {
+            model.save(progress)
+            model.logTime(progress)
         }
+        .onChange(of: model.text) { _, _ in model.changed(progress) }
+        .sheet(isPresented: $showChecklist) { checklist }
+        .confirmationDialog("Start again?", isPresented: $confirmClear, titleVisibility: .visible) {
+            Button("Clear the page", role: .destructive) { model.startAgain(progress); pane = 0 }
+            Button("Keep writing", role: .cancel) {}
+        } message: { Text("Your finished versions stay in the list.") }
     }
 
     private var taskPane: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("You should spend about \(task.minutes) minutes on this task.")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                    Text("Spend about \(task.minutes) minutes and write at least \(task.minWords) words.")
+                        .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
                     Text(task.prompt).font(.body).fixedSize(horizontal: false, vertical: true)
-                    Text("Write at least \(task.minWords) words.").font(.subheadline.weight(.semibold))
                 }
                 .card()
-                if let chart = task.chart { TaskChartView(spec: chart).card() }
-                Button("Start writing") { pane = 1 }.buttonStyle(PrimaryButtonStyle())
+                TaskVisualView(task: task)
+                Button(model.text.isEmpty ? "Start writing" : "Continue writing") { pane = 1 }.buttonStyle(PrimaryButtonStyle())
+                let count = progress.revisions(task.id).count
+                if count > 0 {
+                    NavRow(route: .revisions(task.id), icon: "clock.arrow.circlepath", title: "Earlier versions", trailing: "\(count)").card(padding: 14)
+                }
+                if !model.text.isEmpty {
+                    Button("Clear and start again", role: .destructive) { confirmClear = true }
+                        .font(.subheadline).frame(maxWidth: .infinity, minHeight: 44)
+                }
             }
             .padding(16)
         }
     }
 
-    private var answerPane: some View {
+    private func answerPane(text: Binding<String>) -> some View {
         VStack(spacing: 0) {
-            PlainTextEditor(text: $text)
+            PlainTextEditor(text: text)
                 .background(Theme.card)
                 .clipShape(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).stroke(Color.primary.opacity(0.06)))
                 .padding(.horizontal, 16)
             HStack {
-                Text("\(wordCount) words")
+                Text("\(model.words) of \(task.minWords) words")
                     .font(.system(.subheadline, design: .rounded).weight(.semibold))
-                    .foregroundStyle(wordCount < task.minWords ? Theme.bad : Theme.good)
-                Text("/ \(task.minWords)").font(.subheadline).foregroundStyle(.secondary)
+                    .foregroundStyle(model.words < task.minWords ? Color.secondary : Theme.good)
                 Spacer()
-                Text("Spell-check is off, like the real test").font(.caption).foregroundStyle(.secondary)
+                Button { showChecklist = true } label: { Label("Checklist", systemImage: "checklist").font(.subheadline.weight(.semibold)) }
+                    .frame(minHeight: 44)
             }
             .padding(.horizontal, 20)
-            .padding(.vertical, 10)
+            .padding(.vertical, 4)
         }
     }
 
-    private func load() {
-        guard !loaded else { return }
-        loaded = true
-        if let d = progress.draft(task.id) {
-            text = d.text
-            baseSeconds = d.secondsUsed
-        }
-        sessionStart = Date()
-        now = Date()
-        if Screenshot.current == "writing" {
-            pane = 1
-            text = "In recent decades, the question of whether governments should fund the arts has become increasingly contested. While some argue that public money is better spent on hospitals and schools, I believe that a modest arts budget brings benefits that justify the cost.\n\nOn the one hand, "
-        }
-    }
-
-    private func save() {
-        guard loaded, Screenshot.current == nil else { return }
-        if text.isEmpty && progress.draft(task.id) == nil { return }
-        lastSaved = Date()
-        progress.saveDraft(task.id, text: text, seconds: used)
-    }
-
-    private func finish() {
-        save()
-        if !finished {
-            finished = true
-            progress.addTime(Int(Date().timeIntervalSince(sessionStart)))
-            progress.markUsed(task.id)
-            progress.complete(.writing)
-        }
-        showFinish = true
-    }
-}
-
-// MARK: - After writing
-
-struct WritingFinishSheet: View {
-    let task: WritingTask
-    let text: String
-    let seconds: Int
-    var onShowModel: () -> Void
-    var onStartAgain: () -> Void
-    @Environment(ProgressStore.self) private var progress
-    @Environment(\.dismiss) private var dismiss
-    @State private var copied = false
-    @State private var band = 6.5
-    @State private var logged = false
-
-    var body: some View {
+    private var checklist: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("Get marked by Claude").font(.headline)
-                        Text("Copies your answer with the task and the marking criteria. Paste it in Claude to get a band for each criterion and corrections.")
-                            .font(.subheadline).foregroundStyle(.secondary)
-                        HStack(spacing: 10) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Structure").font(.headline).padding(.bottom, 6)
+                        ForEach(Array(Rubric.structure(task: task.task).enumerated()), id: \.offset) { i, item in
                             Button {
-                                UIPasteboard.general.string = FeedbackPrompt.writing(task: task, text: text, seconds: seconds)
-                                copied = true
-                            } label: { Label(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc") }
-                            .buttonStyle(PrimaryButtonStyle())
-                            ShareLink(item: FeedbackPrompt.writing(task: task, text: text, seconds: seconds)) {
-                                Label("Share", systemImage: "square.and.arrow.up")
+                                if tickedSteps.contains(i) { tickedSteps.remove(i) } else { tickedSteps.insert(i) }
+                            } label: {
+                                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                                    Image(systemName: tickedSteps.contains(i) ? "checkmark.circle.fill" : "circle").foregroundStyle(Color.accentColor)
+                                    Text(item).font(.subheadline).multilineTextAlignment(.leading).foregroundStyle(.primary)
+                                    Spacer(minLength: 0)
+                                }
+                                .frame(minHeight: 44)
+                                .contentShape(Rectangle())
                             }
-                            .buttonStyle(SecondaryButtonStyle())
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(tickedSteps.contains(i) ? .isSelected : [])
                         }
                     }
                     .card()
-
-                    BandLogger(title: "Log the band you got", band: $band, logged: logged) {
-                        progress.logBand(skill: .writing, itemId: task.id, title: task.title, band: band)
-                        logged = true
-                    }
-
-                    if task.model != nil {
-                        Button("Show model answer") { dismiss(); onShowModel() }
-                            .buttonStyle(SecondaryButtonStyle())
-                    }
-                    Button("Clear this answer and start again", role: .destructive) {
-                        dismiss()
-                        onStartAgain()
-                    }
-                    .font(.subheadline)
-                    .frame(maxWidth: .infinity)
+                    BandGuide(task: task.task)
                 }
                 .padding(16)
             }
             .screenBackground()
-            .navigationTitle("\(text.split(whereSeparator: { $0.isWhitespace }).count) words · \(TimeInterval(seconds).clock)")
+            .navigationTitle("Checklist")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showChecklist = false } } }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    private func screenshotSetup() {
+        guard let shot = Screenshot.current else { return }
+        if shot == "writing" {
+            pane = 1
+            model.text = "Artificial intelligence has moved quickly from research laboratories into ordinary offices. While this change creates real difficulties for some workers, I believe that its advantages are greater than its disadvantages.\n\nThe main benefit is that machines can take over work that is repetitive. "
         }
     }
 }
 
-struct BandLogger: View {
-    let title: String
-    @Binding var band: Double
-    let logged: Bool
-    let onSave: () -> Void
+/// What each band looks like, in plain words.
+struct BandGuide: View {
+    let task: Int
+    @State private var band = 7.0
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(title).font(.headline)
-            Text("This keeps your Writing and Speaking progress in the Progress tab.")
-                .font(.subheadline).foregroundStyle(.secondary)
-            HStack {
-                Picker("Band", selection: $band) {
-                    ForEach(Bands.scale, id: \.self) { Text(Bands.format($0)).tag($0) }
-                }
-                .pickerStyle(.menu)
-                Spacer()
-                Button(logged ? "Saved" : "Save") { onSave() }
-                    .buttonStyle(.borderedProminent)
-                    .disabled(logged)
+        VStack(alignment: .leading, spacing: 12) {
+            Text("What a band looks like").font(.headline)
+            Picker("Band", selection: $band) {
+                ForEach([5.0, 6.0, 7.0, 8.0], id: \.self) { Text("Band \(Int($0))").tag($0) }
             }
+            .pickerStyle(.segmented)
+            ForEach(Rubric.writing(task: task)) { c in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(c.name).font(.subheadline.weight(.semibold))
+                    Text(c.text(for: band)).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Text("A short summary for self-review. The full public descriptors are on ielts.org.").font(.footnote).foregroundStyle(.secondary)
         }
         .card()
     }
 }
 
-enum FeedbackPrompt {
-    static func writing(task: WritingTask, text: String, seconds: Int) -> String {
-        let words = text.split(whereSeparator: { $0.isWhitespace }).count
-        let first = task.task == 1 ? "Task Achievement" : "Task Response"
-        var chartText = ""
-        if let c = task.chart {
-            chartText = "\nDATA (\(c.title)\(c.unit.map { ", \($0)" } ?? "")):\n"
-            for s in c.series {
-                let pairs = zip(c.categories, s.values).map { "\($0) = \(format($1))" }.joined(separator: "; ")
-                chartText += "- \(s.name): \(pairs)\n"
-            }
-        }
-        return """
-        You are an experienced IELTS Academic examiner. Mark my Writing Task \(task.task) answer strictly, using the public IELTS Writing band descriptors.
+// MARK: - One finished version
 
-        TASK
-        \(task.prompt)
-        \(chartText)
-        MY ANSWER (\(words) words, written in \(seconds / 60) minutes)
-        \(text)
+struct RevisionView: View {
+    let task: WritingTask
+    let revisionId: UUID
+    @Environment(ProgressStore.self) private var progress
+    @State private var pane = 0
+    @State private var bands: [String: Double] = [:]
+    @State private var savedBands = false
 
-        Please give me:
-        1. A band (in half bands) for each criterion: \(first), Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy, with one line of evidence for each.
-        2. My overall band for this task.
-        3. Every grammar, vocabulary and spelling mistake as "original → correction".
-        4. The three changes that would raise my band the most.
-        5. My weakest paragraph rewritten at band 8–9 level.
-        """
-    }
-
-    static func speaking(title: String, items: [(question: String, answer: String, seconds: Int)]) -> String {
-        let body = items.enumerated().map { i, item in
-            "Q\(i + 1): \(item.question)\nMy answer (\(item.seconds) s, speech-to-text): \(item.answer.isEmpty ? "(no transcript)" : item.answer)"
-        }.joined(separator: "\n\n")
-        return """
-        You are an experienced IELTS Speaking examiner. Below are my answers to \(title), transcribed by speech recognition (punctuation and some words may be wrong, so judge my language, not the transcription errors).
-
-        \(body)
-
-        Please give me:
-        1. A band (in half bands) for Fluency and Coherence, Lexical Resource, and Grammatical Range and Accuracy, with one line of evidence each. Pronunciation can't be judged from text, so skip it.
-        2. An estimated overall Speaking band.
-        3. My grammar and vocabulary mistakes as "original → better".
-        4. Better ways to extend my answers, with examples of less common words and phrases I could have used.
-        5. A band 8–9 model answer for the question where I was weakest.
-        """
-    }
-
-    static func format(_ v: Double) -> String {
-        v.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(v)) : String(v)
-    }
-}
-
-// MARK: - Plain editor (no autocorrect, no spell-check, like the computer-delivered test)
-
-struct PlainTextEditor: UIViewRepresentable {
-    @Binding var text: String
-
-    func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
-
-    func makeUIView(context: Context) -> UITextView {
-        let tv = UITextView()
-        tv.font = UIFont.preferredFont(forTextStyle: .body)
-        tv.adjustsFontForContentSizeCategory = true
-        tv.autocorrectionType = .no
-        tv.spellCheckingType = .no
-        tv.autocapitalizationType = .sentences
-        tv.smartQuotesType = .no
-        tv.smartDashesType = .no
-        tv.smartInsertDeleteType = .no
-        tv.inlinePredictionType = .no
-        if #available(iOS 18.0, *) { tv.writingToolsBehavior = .none }
-        tv.backgroundColor = .clear
-        tv.textContainerInset = UIEdgeInsets(top: 14, left: 10, bottom: 14, right: 10)
-        tv.keyboardDismissMode = .interactive
-        tv.alwaysBounceVertical = true
-        tv.delegate = context.coordinator
-        tv.text = text
-        return tv
-    }
-
-    func updateUIView(_ tv: UITextView, context: Context) {
-        context.coordinator.parent = self
-        if tv.text != text { tv.text = text }
-    }
-
-    final class Coordinator: NSObject, UITextViewDelegate {
-        var parent: PlainTextEditor
-        init(parent: PlainTextEditor) { self.parent = parent }
-        func textViewDidChange(_ textView: UITextView) { parent.text = textView.text }
-    }
-}
-
-// MARK: - Task 1 visuals
-
-struct TaskChartView: View {
-    let spec: ChartSpec
+    private var revision: WritingRevision? { progress.data.revisions.first { $0.id == revisionId } }
 
     var body: some View {
+        VStack(spacing: 0) {
+            Picker("View", selection: $pane) {
+                Text("Review").tag(0)
+                Text("My answer").tag(1)
+                Text("Model").tag(2)
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    if let revision {
+                        switch pane {
+                        case 0: review(revision)
+                        case 1: Text(revision.text).textSelection(.enabled).lineSpacing(4).fixedSize(horizontal: false, vertical: true).card()
+                        default: modelAnswer(revision)
+                        }
+                    }
+                }
+                .padding(16)
+            }
+        }
+        .screenBackground()
+        .toolbar(.hidden, for: .tabBar)
+        .navigationTitle(revision.map { "\($0.words) words · \(TimeInterval($0.seconds).clock)" } ?? "Review")
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear { if bands.isEmpty { bands = revision?.selfBands ?? [:] } }
+    }
+
+    @ViewBuilder
+    private func review(_ r: WritingRevision) -> some View {
+        if let f = r.feedback { FeedbackResultView(feedback: f) }
+        FindingsCard(findings: EssayChecker.check(r.text, task: task.task))
+        MarkingCard(hasFeedback: r.feedback != nil,
+                    jsonPrompt: FeedbackPrompt.writingJSON(task: task, text: r.text, seconds: r.seconds),
+                    copyPrompt: FeedbackPrompt.writing(task: task, text: r.text, seconds: r.seconds),
+                    criteria: Rubric.writing(task: task.task).map(\.name)) { feedback in
+            var updated = r
+            updated.feedback = feedback
+            progress.save(updated)
+            progress.setBand(id: r.id, skill: .writing, itemId: task.id, title: task.title, band: feedback.overall, source: .ai)
+        }
+        RubricPicker(criteria: Rubric.writing(task: task.task), bands: $bands)
+            .onChange(of: bands) { _, _ in savedBands = false }
+        Button(savedBands ? "Rating saved" : "Save my rating") {
+            var updated = r
+            updated.selfBands = bands
+            progress.save(updated)
+            if r.feedback == nil, let band = updated.band {
+                progress.setBand(id: r.id, skill: .writing, itemId: task.id, title: task.title, band: band, source: .selfRated)
+            }
+            savedBands = true
+        }
+        .buttonStyle(SecondaryButtonStyle())
+        .disabled(bands.count < 4 || savedBands)
+        .opacity(bands.count < 4 ? 0.5 : 1)
+        BandLogger(skill: .writing, itemId: task.id, title: task.title, id: r.id)
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Check these yourself").font(.headline)
+            ForEach(Rubric.commonErrors, id: \.self) { e in
+                Label(e, systemImage: "magnifyingglass").font(.subheadline).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .card()
+        if progress.revisions(task.id).count > 1 {
+            NavRow(route: .revisions(task.id), icon: "clock.arrow.circlepath", title: "Compare versions", trailing: "\(progress.revisions(task.id).count)").card(padding: 14)
+        }
+    }
+
+    @ViewBuilder
+    private func modelAnswer(_ r: WritingRevision) -> some View {
+        if let model = task.model {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Model answer").font(.headline)
+                Text("\(WordCount.count(model)) words, written for BandUp at about band 8. Yours has \(r.words).").font(.subheadline).foregroundStyle(.secondary)
+                Text(model).lineSpacing(4).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
+            }
+            .card()
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Compare").font(.headline)
+                ForEach(["How does the model open? Is your introduction as direct?",
+                         task.task == 1 ? "Where is the overview, and which features does it choose?" : "How is each main idea explained and supported?",
+                         "Find three phrases you could use in your next answer.",
+                         "Which sentence types does it use that you didn't?"], id: \.self) { q in
+                    Label(q, systemImage: "arrow.right").font(.subheadline).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .card()
+        }
+    }
+}
+
+/// For a band from a teacher, a mock test or an AI chat.
+struct BandLogger: View {
+    let skill: Skill
+    let itemId: String
+    let title: String
+    let id: UUID
+    @Environment(ProgressStore.self) private var progress
+    @State private var band = 6.5
+    @State private var saved = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Marked by someone else?").font(.headline)
+            HStack {
+                Picker("Band", selection: $band) {
+                    ForEach(Bands.scale, id: \.self) { Text("Band \(Bands.format($0))").tag($0) }
+                }
+                .pickerStyle(.menu)
+                Spacer()
+                Button(saved ? "Saved" : "Save band") {
+                    progress.setBand(id: id, skill: skill, itemId: itemId, title: title, band: band, source: .marked)
+                    saved = true
+                }
+                .buttonStyle(.bordered)
+                .disabled(saved)
+            }
+        }
+        .card()
+        .onChange(of: band) { _, _ in saved = false }
+    }
+}
+
+// MARK: - All versions of one task
+
+struct RevisionsView: View {
+    let task: WritingTask
+    @Environment(ProgressStore.self) private var progress
+
+    var body: some View {
+        let list = progress.revisions(task.id)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                if list.isEmpty {
+                    ContentUnavailableView("No versions yet", systemImage: "doc.text", description: Text("Finish an answer and it's kept here."))
+                } else {
+                    CardList(data: list) { r in
+                        NavRow(route: .revision(r.id), icon: "doc.text", title: r.date.formatted(date: .abbreviated, time: .shortened),
+                               subtitle: "\(r.words) words · \(TimeInterval(r.seconds).clock)", trailing: r.band.map { Bands.format($0) })
+                    }
+                    if list.count > 1 { comparison(new: list[0], old: list[1]) }
+                }
+            }
+            .padding(16)
+        }
+        .screenBackground()
+        .navigationTitle(task.topic)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func comparison(new: WritingRevision, old: WritingRevision) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(spec.title).font(.subheadline.weight(.semibold))
-            if let unit = spec.unit { Text(unit).font(.caption).foregroundStyle(.secondary) }
-            switch spec.type {
-            case "line": lineChart
-            case "pie": pies
-            case "table": table
-            default: barChart
-            }
-        }
-    }
-
-    private var barChart: some View {
-        Chart {
-            ForEach(spec.series, id: \.name) { s in
-                ForEach(Array(s.values.enumerated()), id: \.offset) { i, v in
-                    BarMark(x: .value("Category", spec.categories[i]), y: .value("Value", v))
-                        .foregroundStyle(by: .value("Series", s.name))
-                        .position(by: .value("Series", s.name))
-                }
-            }
-        }
-        .chartForegroundStyleScale(range: Theme.series)
-        .chartLegend(spec.series.count > 1 ? .visible : .hidden)
-        .frame(height: 260)
-    }
-
-    private var lineChart: some View {
-        Chart {
-            ForEach(spec.series, id: \.name) { s in
-                ForEach(Array(s.values.enumerated()), id: \.offset) { i, v in
-                    LineMark(x: .value("Category", spec.categories[i]), y: .value("Value", v))
-                        .foregroundStyle(by: .value("Series", s.name))
-                    PointMark(x: .value("Category", spec.categories[i]), y: .value("Value", v))
-                        .foregroundStyle(by: .value("Series", s.name))
-                        .symbolSize(24)
-                }
-            }
-        }
-        .chartForegroundStyleScale(range: Theme.series)
-        .frame(height: 260)
-    }
-
-    private var pies: some View {
-        VStack(spacing: 18) {
-            ForEach(spec.series, id: \.name) { s in
-                VStack(spacing: 8) {
-                    Text(s.name).font(.subheadline.weight(.semibold))
-                    Chart {
-                        ForEach(Array(s.values.enumerated()), id: \.offset) { i, v in
-                            SectorMark(angle: .value("Share", v), innerRadius: .ratio(0.5), angularInset: 1.5)
-                                .foregroundStyle(by: .value("Category", spec.categories[i]))
-                                .annotation(position: .overlay) {
-                                    Text("\(FeedbackPrompt.format(v))%").font(.caption2.weight(.bold)).foregroundStyle(.white)
-                                        .shadow(color: .black.opacity(0.45), radius: 1.5)
-                                }
-                        }
+            Text("Latest against the one before").font(.headline)
+            HStack {
+                change("Words", new.words - old.words)
+                change("Minutes", (new.seconds - old.seconds) / 60)
+                if let a = new.band, let b = old.band {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(String(format: "%+.1f", a - b)).font(.system(.headline, design: .rounded))
+                        Text("Band").font(.caption).foregroundStyle(.secondary)
                     }
-                    .chartForegroundStyleScale(range: Theme.series)
-                    .frame(height: 220)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
+            Divider()
+            Text("New words are highlighted.").font(.footnote).foregroundStyle(.secondary)
+            Text(TextDiff.highlightAdditions(old: old.text, new: new.text)).font(.subheadline).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
         }
+        .card()
     }
 
-    private var table: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 10) {
-                GridRow {
-                    Text("")
-                    ForEach(spec.series, id: \.name) { Text($0.name).font(.caption.weight(.semibold)) }
-                }
-                Divider()
-                ForEach(Array(spec.categories.enumerated()), id: \.offset) { i, cat in
-                    GridRow {
-                        Text(cat).font(.subheadline)
-                        ForEach(spec.series, id: \.name) { s in
-                            Text(s.values.indices.contains(i) ? FeedbackPrompt.format(s.values[i]) : "")
-                                .font(.system(.subheadline, design: .rounded))
-                        }
-                    }
-                }
+    private func change(_ label: String, _ value: Int) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(value > 0 ? "+\(value)" : "\(value)").font(.system(.headline, design: .rounded))
+            Text(label).font(.caption).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+enum TextDiff {
+    /// Word positions in `new` that are not in `old`.
+    static func additions(old: String, new: String) -> Set<Int> {
+        let a = old.split(whereSeparator: \.isWhitespace).map(String.init)
+        let b = new.split(whereSeparator: \.isWhitespace).map(String.init)
+        var out: Set<Int> = []
+        for change in b.difference(from: a) {
+            if case .insert(let offset, _, _) = change { out.insert(offset) }
+        }
+        return out
+    }
+
+    static func highlightAdditions(old: String, new: String) -> AttributedString {
+        let added = additions(old: old, new: new)
+        var out = AttributedString()
+        var index = 0
+        for (p, paragraph) in new.components(separatedBy: "\n").enumerated() {
+            if p > 0 { out += AttributedString("\n") }
+            for (w, word) in paragraph.split(whereSeparator: \.isWhitespace).enumerated() {
+                if w > 0 { out += AttributedString(" ") }
+                var piece = AttributedString(String(word))
+                if added.contains(index) { piece.backgroundColor = Color.accentColor.opacity(0.20) }
+                out += piece
+                index += 1
             }
         }
+        return out
     }
 }

@@ -1,23 +1,4 @@
 import SwiftUI
-import Observation
-
-/// Answers for one Reading passage or Listening part while it is being done.
-@Observable
-final class AnswerSheet {
-    let mode: PracticeMode
-    var answers: [String: String] = [:]
-    /// Practice mode: questions already checked (feedback visible).
-    var checked: Set<String> = []
-    var submitted = false
-
-    init(mode: PracticeMode) { self.mode = mode }
-
-    func isRevealed(_ q: Question) -> Bool { submitted || checked.contains(q.id) }
-    func answer(_ q: Question) -> String { answers[q.id] ?? "" }
-    func answeredCount(_ set: QuestionSet) -> Int {
-        set.questions.filter { !(answers[$0.id] ?? "").trimmingCharacters(in: .whitespaces).isEmpty }.count
-    }
-}
 
 struct QuestionGroupView: View {
     let group: QuestionGroup
@@ -36,7 +17,9 @@ struct QuestionGroupView: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            if group.style == .select, let options = group.sharedOptions {
+            if let map = group.map {
+                MapView(spec: map)
+            } else if group.style == .select, let options = group.sharedOptions {
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(options, id: \.key) { o in
                         HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -82,7 +65,7 @@ struct QuestionRow: View {
             }
             switch group.style {
             case .choice: choiceButtons
-            case .select: selectMenu
+            case .select: if group.map != nil { letterButtons } else { selectMenu }
             case .text: textField
             }
             if revealed { FeedbackView(question: question, group: group, given: given, correct: correct) }
@@ -118,6 +101,8 @@ struct QuestionRow: View {
                         .stroke(selected && !revealed ? Color.accentColor : Color.primary.opacity(0.08), lineWidth: selected && !revealed ? 1.5 : 1))
                 }
                 .buttonStyle(.plain)
+                .accessibilityAddTraits(selected ? .isSelected : [])
+                .accessibilityValue(revealed && isAnswer ? "Correct answer" : "")
                 .sensoryFeedback(.selection, trigger: selected)
             }
         }
@@ -130,6 +115,32 @@ struct QuestionRow: View {
             return Color.clear
         }
         return selected ? Color.accentColor.opacity(0.10) : Color.clear
+    }
+
+    /// Map questions: tap the letter.
+    private var letterButtons: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 44), spacing: 8)], spacing: 8) {
+            ForEach(group.options(for: question), id: \.key) { option in
+                let selected = given == option.key
+                let isAnswer = question.answers.contains(option.key)
+                Button {
+                    guard !revealed else { return }
+                    sheet.answers[question.id] = option.key
+                    if sheet.mode == .practice { sheet.checked.insert(question.id) }
+                } label: {
+                    Text(option.key)
+                        .font(.system(.headline, design: .rounded))
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .foregroundStyle(selected && !revealed ? Theme.onAccent : Color.primary)
+                        .background(selected && !revealed ? Color.accentColor : background(selected: selected, isAnswer: isAnswer),
+                                    in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Color.primary.opacity(0.15)))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Letter \(option.key)")
+                .accessibilityAddTraits(selected ? .isSelected : [])
+            }
+        }
     }
 
     private var selectMenu: some View {
@@ -161,6 +172,7 @@ struct QuestionRow: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
                 TextField("Your answer", text: $typed)
+                    .accessibilityLabel("Answer to question \(question.number)")
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled(true)
                     .keyboardType(.asciiCapable)
@@ -240,7 +252,7 @@ struct ResultsView: View {
             VStack(spacing: 6) {
                 Text("\(attempt.correct)/\(attempt.total)")
                     .font(.system(size: 52, weight: .bold, design: .rounded))
-                Text("About band \(Bands.format(attempt.band)) at this level")
+                Text("About band \(Bands.format(attempt.band)) if a full test went this way")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 Text("\(attempt.mode.title) · \(TimeInterval(attempt.seconds).clock)")

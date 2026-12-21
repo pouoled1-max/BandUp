@@ -1,5 +1,6 @@
 import SwiftUI
 import Combine
+import UIKit
 
 struct ListeningSessionView: View {
     let part: ListeningPart
@@ -27,7 +28,7 @@ struct ListeningSessionView: View {
                 ScrollView {
                     VStack(spacing: 16) {
                         ResultsView(set: part, attempt: attempt) { dismiss() }
-                        TranscriptView(part: part)
+                        TranscriptView(part: part, answers: attempt.answers)
                     }
                     .padding(16)
                 }
@@ -63,19 +64,27 @@ struct ListeningSessionView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("PART \(part.part)").font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
+                    Text("TEST \(part.test ?? 1) · PART \(part.part)").font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
                     Text(part.title).font(.title2.weight(.bold))
                     Text(part.context).foregroundStyle(.secondary)
-                    Text("\(part.questions.count) questions").font(.subheadline).foregroundStyle(.secondary)
+                    Text("\(part.questions.count) questions · about \(minutes) minutes").font(.subheadline).foregroundStyle(.secondary)
+                    FlowTags(tags: part.groups.map(\.kind))
                 }
                 .card()
                 ModePicker { start($0) }
-                Text("Test mode plays the recording once, with no pausing, like the real exam. Use headphones for the best result.")
+                Text("Test mode plays the recording once, with no pausing, like the real exam. The transcript opens after you answer.")
                     .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
             }
             .padding(16)
         }
         .screenBackground()
+    }
+
+    /// Speech at about 165 words a minute, plus the pauses to read questions.
+    private var minutes: Int {
+        let words = part.lines.reduce(0) { $0 + WordCount.count($1.text) }
+        let pauses = part.lines.reduce(0) { $0 + ($1.pause ?? 0.35) }
+        return max(3, Int((Double(words) / 165 + pauses / 60).rounded(.up)))
     }
 
     private func start(_ mode: PracticeMode) {
@@ -139,10 +148,19 @@ struct ListeningSessionView: View {
     }
 
     private func screenshotSetup() {
-        guard Screenshot.current == "listening" else { return }
+        guard let shot = Screenshot.current, shot.hasPrefix("listening"), case .intro = phase else { return }
+        if shot == "listening-review" {
+            start(.test)
+            for (i, q) in part.questions.enumerated() where i % 4 != 1 { sheet.answers[q.id] = q.answers.first ?? "" }
+            submit()
+            return
+        }
         start(.practice)
         player.pause()
-        if let q = part.questions.first { sheet.answers[q.id] = q.answers.first ?? "" ; sheet.checked.insert(q.id) }
+        if let q = part.questions.first {
+            sheet.answers[q.id] = q.answers.first ?? ""
+            sheet.checked.insert(q.id)
+        }
     }
 }
 
@@ -179,16 +197,18 @@ struct PlayerBar: View {
                             .padding(.horizontal, 10).padding(.vertical, 6)
                             .background(Color.accentColor.opacity(0.12), in: Capsule())
                     }
+                    .accessibilityLabel("Speed \(Self.rateLabel(player.rate))")
                 }
             }
             ProgressView(value: audioDone ? 1 : player.progress).tint(.accentColor)
             if !locked {
                 HStack(spacing: 36) {
-                    Button { player.previous() } label: { Image(systemName: "backward.end.fill") }
+                    Button { player.previous() } label: { Image(systemName: "backward.end.fill").frame(width: 44, height: 44) }.accessibilityLabel("Previous line")
                     Button { player.toggle() } label: {
                         Image(systemName: player.isPlaying ? "pause.circle.fill" : "play.circle.fill").font(.system(size: 46))
                     }
-                    Button { player.next() } label: { Image(systemName: "forward.end.fill") }
+                    .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
+                    Button { player.next() } label: { Image(systemName: "forward.end.fill").frame(width: 44, height: 44) }.accessibilityLabel("Next line")
                 }
                 .font(.title2)
                 .frame(maxWidth: .infinity)
@@ -198,32 +218,53 @@ struct PlayerBar: View {
     }
 }
 
+/// Shown only after answering. Marks where each answer was: missed ones stand out.
 struct TranscriptView: View {
     let part: ListeningPart
+    let answers: [String: String]
+    @State private var picked: PickedWord?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Transcript").font(.headline)
-            Text("Highlighted words are where the answers are.").font(.caption).foregroundStyle(.secondary)
-            ForEach(Array(part.lines.enumerated()), id: \.offset) { _, line in
-                VStack(alignment: .leading, spacing: 2) {
-                    if let s = line.speaker {
-                        Text(s.uppercased()).font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
-                    }
-                    Text(marked(line.text)).font(.subheadline).fixedSize(horizontal: false, vertical: true)
-                }
+            VStack(alignment: .leading, spacing: 4) {
+                Label("You missed this", systemImage: "xmark.square.fill").foregroundStyle(Theme.bad)
+                Label("You caught this", systemImage: "checkmark.square.fill").foregroundStyle(Theme.good)
             }
+            .font(.footnote.weight(.medium))
+            Text("Tap any word to save it.").font(.footnote).foregroundStyle(.secondary)
+            WordTextView(text: rendered, scrolls: false, onTapWord: { picked = $0 })
         }
         .card()
+        .sheet(item: $picked) { WordSheet(picked: $0) }
     }
 
-    private func marked(_ text: String) -> AttributedString {
-        var s = AttributedString(text)
-        for q in part.questions {
-            guard let e = q.evidence, !e.isEmpty, let r = s.range(of: e) else { continue }
-            s[r].backgroundColor = Color.accentColor.opacity(0.18)
-            s[r].underlineStyle = .single
+    private var rendered: NSAttributedString {
+        let out = NSMutableAttributedString()
+        let body = UIFont.preferredFont(forTextStyle: .body)
+        let label = UIFont.preferredFont(forTextStyle: .caption1).withWeight(.semibold)
+        let style = NSMutableParagraphStyle()
+        style.lineSpacing = 3
+        style.paragraphSpacing = 10
+        for line in part.lines {
+            if let s = line.speaker {
+                out.append(NSAttributedString(string: s + "\n", attributes: [.font: label, .foregroundColor: UIColor.secondaryLabel]))
+            }
+            out.append(NSAttributedString(string: line.text + "\n", attributes: [
+                .font: body, .foregroundColor: line.isNarrator ? UIColor.secondaryLabel : UIColor.label, .paragraphStyle: style]))
         }
-        return s
+        let ns = out.string as NSString
+        for group in part.groups {
+            for q in group.questions {
+                guard let e = q.evidence, !e.isEmpty else { continue }
+                let r = ns.range(of: e)
+                guard r.location != NSNotFound else { continue }
+                let ok = Grader.isCorrect(answers[q.id] ?? "", question: q, group: group)
+                let color = UIColor(ok ? Theme.good : Theme.bad)
+                out.addAttributes([.backgroundColor: color.withAlphaComponent(ok ? 0.14 : 0.22), .underlineStyle: NSUnderlineStyle.single.rawValue,
+                                   .underlineColor: color], range: r)
+            }
+        }
+        return out
     }
 }

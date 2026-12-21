@@ -8,7 +8,6 @@ struct WordsView: View {
     var body: some View {
         let due = progress.dueCardIds().count
         let fresh = progress.newCardIds(content: content).count
-        let total = content.vocab.count + progress.data.customWords.count
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 16) {
@@ -17,35 +16,135 @@ struct WordsView: View {
                         StatPill(icon: "sparkles", value: "\(fresh)", label: "new today")
                         StatPill(icon: "checkmark.seal", value: "\(progress.learnedCount)", label: "learned")
                     }
-                    NavigationLink(value: Route.wordReview) {
-                        Text(due + fresh == 0 ? "All done for today" : "Start review")
+                    if due + fresh == 0 {
+                        Text("All done for today. The next words come back when you're about to forget them.")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                    } else {
+                        NavigationLink(value: Route.wordReview) { Text("Start review") }.buttonStyle(PrimaryButtonStyle())
                     }
-                    .buttonStyle(PrimaryButtonStyle(tint: due + fresh == 0 ? .gray : .accentColor))
-                    .disabled(due + fresh == 0)
                 }
                 .card(padding: 18)
 
                 VStack(spacing: 0) {
-                    NavigationLink(value: Route.wordList) {
-                        RowLink(icon: "list.bullet", title: "All words", subtitle: "\(total) words · Academic and topic vocabulary")
-                    }
-                    .buttonStyle(.plain)
-                    .padding(.vertical, 10)
+                    NavRow(route: .wordQuiz, icon: "questionmark.circle", title: "Quick quiz", subtitle: "10 questions, about 2 minutes").padding(.vertical, 10)
+                    Divider().padding(.leading, 52)
+                    NavRow(route: .wordList, icon: "list.bullet", title: "All words",
+                           subtitle: "\(content.vocab.count) academic words, \(progress.data.customWords.count) of your own").padding(.vertical, 10)
                 }
                 .card(padding: 14)
-
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Add your own").font(.headline)
-                    Text("In any Reading passage, select a word and tap “Add to Words”. It joins your reviews with the sentence it came from.")
-                        .font(.subheadline).foregroundStyle(.secondary)
-                }
-                .card()
+                Text("Tap any word in a reading passage or a listening transcript to add it here.")
+                    .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 24)
         }
         .screenBackground()
         .navigationTitle("Words")
+    }
+}
+
+// MARK: - Quiz
+
+struct WordQuizView: View {
+    @Environment(ContentStore.self) private var content
+    @Environment(ProgressStore.self) private var progress
+    @Environment(\.dismiss) private var dismiss
+    @State private var model = QuizModel()
+    @State private var startedAt = Date()
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                if model.finished { result } else if let q = model.current { question(q) }
+            }
+            .padding(16)
+        }
+        .screenBackground()
+        .toolbar(.hidden, for: .tabBar)
+        .navigationTitle("Quick quiz")
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            guard model.questions.isEmpty else { return }
+            model.start(content: content, progress: progress)
+            if Screenshot.current != nil, let q = model.current { model.choose((q.answer + 1) % 4, progress: progress) }
+        }
+        .onDisappear {
+            SpeechPlayer.shared.stop()
+            progress.addTime(Int(Date().timeIntervalSince(startedAt)))
+        }
+    }
+
+    @ViewBuilder
+    private func question(_ q: QuizQuestion) -> some View {
+        ProgressView(value: Double(model.index), total: Double(model.questions.count)).tint(.accentColor)
+            .accessibilityLabel("Question \(model.index + 1) of \(model.questions.count)")
+        VStack(alignment: .leading, spacing: 8) {
+            if let d = q.detail { Text(d).font(.subheadline).foregroundStyle(.secondary) }
+            Text(q.prompt).font(.title3.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+        }
+        .card()
+        VStack(spacing: 10) {
+            ForEach(Array(q.options.enumerated()), id: \.offset) { i, option in optionButton(q, i, option) }
+        }
+        if let chosen = model.chosen {
+            VStack(alignment: .leading, spacing: 8) {
+                Label(chosen == q.answer ? "Correct" : "The answer is “\(q.word.word)”", systemImage: chosen == q.answer ? "checkmark.circle.fill" : "xmark.circle.fill")
+                    .font(.headline).foregroundStyle(chosen == q.answer ? Theme.good : Theme.bad)
+                Text(q.word.definition).font(.subheadline)
+                Text(q.word.arabic).font(.body).environment(\.layoutDirection, .rightToLeft)
+                Text(q.word.example).font(.subheadline.italic()).foregroundStyle(.secondary)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .card()
+            Button(model.index + 1 < model.questions.count ? "Next" : "See result") { withAnimation { model.next() } }.buttonStyle(PrimaryButtonStyle())
+        }
+    }
+
+    private func optionButton(_ q: QuizQuestion, _ i: Int, _ option: String) -> some View {
+        let revealed = model.chosen != nil
+        let isAnswer = i == q.answer
+        let isChosen = model.chosen == i
+        return Button { model.choose(i, progress: progress) } label: {
+            HStack {
+                Text(option).font(.body.weight(.medium))
+                Spacer()
+                if revealed && isAnswer { Image(systemName: "checkmark").foregroundStyle(Theme.good) }
+                else if revealed && isChosen { Image(systemName: "xmark").foregroundStyle(Theme.bad) }
+            }
+            .padding(.horizontal, 16)
+            .frame(minHeight: 52)
+            .background(revealed && isAnswer ? Theme.good.opacity(0.14) : (revealed && isChosen ? Theme.bad.opacity(0.14) : Theme.card),
+                        in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Color.primary.opacity(0.10)))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(revealed)
+        .accessibilityValue(revealed && isAnswer ? "Correct answer" : "")
+        .sensoryFeedback(.selection, trigger: isChosen)
+    }
+
+    @ViewBuilder
+    private var result: some View {
+        VStack(spacing: 6) {
+            Text("\(model.correct)/\(model.questions.count)").font(.system(size: 52, weight: .bold, design: .rounded))
+            Text(model.missed.isEmpty ? "Every word right." : "Words you missed come back in today's review.").font(.subheadline).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .card(padding: 20)
+        if !model.missed.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                ForEach(model.missed) { w in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(w.word).font(.headline)
+                        Text(w.definition).font(.subheadline).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .card()
+        }
+        Button("Another round") { model.start(content: content, progress: progress) }.buttonStyle(PrimaryButtonStyle())
+        Button("Done") { dismiss() }.buttonStyle(SecondaryButtonStyle())
     }
 }
 
@@ -79,12 +178,8 @@ struct WordReviewView: View {
                     .padding(.horizontal, 16)
                 Spacer(minLength: 0)
                 if revealed {
-                    HStack(spacing: 10) {
-                        gradeButton("Again", .again, tint: Theme.bad)
-                        gradeButton("Good", .good, tint: .accentColor)
-                        gradeButton("Easy", .easy, tint: Theme.good)
-                    }
-                    .padding(.horizontal, 16)
+                    HStack(spacing: 8) { ForEach(SM2.Grade.allCases, id: \.self) { gradeButton($0, id) } }
+                        .padding(.horizontal, 16)
                 } else {
                     Button("Show answer") { withAnimation(.easeOut(duration: 0.2)) { revealed = true } }
                         .buttonStyle(PrimaryButtonStyle())
@@ -95,7 +190,7 @@ struct WordReviewView: View {
         .padding(.bottom, 16)
         .screenBackground()
         .toolbar(.hidden, for: .tabBar)
-        .navigationTitle("Review")
+        .navigationTitle("Words")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: prepare)
         .onDisappear {
@@ -117,7 +212,7 @@ struct WordReviewView: View {
 
     @ViewBuilder
     private func card(for id: String) -> some View {
-        let word = content.vocab.first { $0.id == id }
+        let word = content.word(id)
         let custom = progress.data.customWords.first { $0.id == id }
         let isNew = progress.data.cards[id] == nil
         VStack(alignment: .leading, spacing: 14) {
@@ -127,7 +222,8 @@ struct WordReviewView: View {
                 Spacer()
                 Button {
                     SpeechPlayer.shared.speakNow(word?.word ?? custom?.word ?? "", voice: "gb-f")
-                } label: { Image(systemName: "speaker.wave.2.fill").font(.title3) }
+                } label: { Image(systemName: "speaker.wave.2.fill").font(.title3).frame(width: 44, height: 44) }
+                .accessibilityLabel("Hear the word")
             }
             Text(word?.word ?? custom?.word ?? id)
                 .font(.system(size: 38, weight: .bold, design: .serif))
@@ -154,6 +250,8 @@ struct WordReviewView: View {
                     }
                     .font(.subheadline)
                 } else if let c = custom {
+                    TextField("Add a meaning", text: Binding(get: { c.meaning ?? "" }, set: { progress.setMeaning($0, for: c) }), axis: .vertical)
+                        .font(.title3)
                     if !c.context.isEmpty {
                         Text("“\(c.context)”").font(.body.italic()).fixedSize(horizontal: false, vertical: true)
                     }
@@ -165,20 +263,36 @@ struct WordReviewView: View {
         .card(padding: 20)
     }
 
-    private func gradeButton(_ title: String, _ grade: ProgressStore.Grade, tint: Color) -> some View {
-        Button {
-            guard let id = queue.first else { return }
-            progress.review(id, grade: grade)
-            reviewed += 1
-            queue.removeFirst()
-            if grade == .again { queue.append(id) }
-            revealed = false
-            if queue.isEmpty {
-                progress.complete(.words)
-                finished = true
+    /// Shows when the word comes back, so the choice is easy to understand.
+    private func gradeButton(_ grade: SM2.Grade, _ id: String) -> some View {
+        let days = SM2.nextInterval(progress.data.cards[id], grade: grade)
+        return Button { self.grade(id, grade) } label: {
+            VStack(spacing: 2) {
+                Text(grade.title).font(.headline)
+                Text(SM2.label(days: days)).font(.caption).opacity(0.85)
             }
-        } label: { Text(title) }
-        .buttonStyle(PrimaryButtonStyle(tint: tint, textColor: tint == Color.accentColor ? Theme.onAccent : .white))
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .frame(maxWidth: .infinity, minHeight: 58)
+            .foregroundStyle(grade == .good ? Theme.onAccent : Color.accentColor)
+            .background(grade == .good ? Color.accentColor : Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(grade.title), comes back in \(SM2.label(days: days))")
+    }
+
+    private func grade(_ id: String, _ grade: SM2.Grade) {
+        progress.review(id, grade: grade)
+        reviewed += 1
+        queue.removeFirst()
+        if grade == .again { queue.append(id) }
+        revealed = false
+        // Ten cards are a full words step. The rest can wait or be finished now.
+        if reviewed == 10 { progress.complete(.words) }
+        if queue.isEmpty {
+            progress.complete(.words)
+            finished = true
+        }
     }
 }
 
@@ -215,6 +329,7 @@ struct WordListView: View {
                     ForEach(progress.data.customWords) { w in
                         VStack(alignment: .leading, spacing: 3) {
                             Text(w.word).font(.body.weight(.semibold))
+                            if let m = w.meaning { Text(m).font(.subheadline).foregroundStyle(.secondary) }
                             if !w.context.isEmpty { Text(w.context).font(.caption).foregroundStyle(.secondary).lineLimit(2) }
                         }
                         .swipeActions {
@@ -255,7 +370,7 @@ struct WordListView: View {
     @ViewBuilder
     private func status(_ id: String) -> some View {
         if let c = progress.data.cards[id] {
-            if c.box >= 3 { Tag(text: "Known", color: Theme.good) } else { Tag(text: "Learning") }
+            if c.isLearned { Tag(text: "Learned", color: Theme.good) } else { Tag(text: "Learning") }
         } else {
             Tag(text: "New", color: .secondary)
         }

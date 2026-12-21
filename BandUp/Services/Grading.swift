@@ -32,7 +32,18 @@ enum Grader {
     }
 
     /// Words that count towards "NO MORE THAN X WORDS" (numbers are free, as in the real test).
+    /// A number written in words ("three hundred and fifty") is a number too.
     static func countedWords(_ raw: String) -> Int {
+        let plain = raw.lowercased().split(whereSeparator: { $0 == " " || $0 == "-" || $0 == "\n" }).map(String.init)
+        if !plain.isEmpty, plain.allSatisfy(numberWords.contains) { return 0 }
+        return tokensThatCount(raw)
+    }
+
+    private static let numberWords: Set<String> = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+        "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty", "seventy",
+        "eighty", "ninety", "hundred", "thousand", "million", "and"]
+
+    private static func tokensThatCount(_ raw: String) -> Int {
         raw.split(whereSeparator: { $0 == " " || $0 == "\n" })
             .filter { token in !token.allSatisfy { $0.isNumber || $0 == ":" || $0 == "." || $0 == "," || $0 == "£" || $0 == "$" || $0 == "%" } }
             .count
@@ -67,6 +78,65 @@ enum Grader {
         if given.isEmpty { return "No answer" }
         if group.style == .text { return given }
         return group.options(for: question).first(where: { $0.key == given })?.label ?? given
+    }
+}
+
+/// Scores a whole passage or recording.
+enum Scorer {
+    struct Result {
+        var correct = 0
+        var total = 0
+        var byKind: [String: KindScore] = [:]
+        var missed: [(question: Question, kind: String)] = []
+    }
+
+    static func score(set: QuestionSet, answers: [String: String]) -> Result {
+        var r = Result()
+        for group in set.groups {
+            for q in group.questions {
+                let ok = Grader.isCorrect(answers[q.id] ?? "", question: q, group: group)
+                var ks = r.byKind[group.kind] ?? KindScore(correct: 0, total: 0)
+                ks.total += 1
+                r.total += 1
+                if ok { ks.correct += 1; r.correct += 1 } else { r.missed.append((q, group.kind)) }
+                r.byKind[group.kind] = ks
+            }
+        }
+        return r
+    }
+}
+
+/// Rough starting bands from the placement check and an earlier PTE Academic score.
+enum Placement {
+    /// Five questions can only give a rough idea, so the result stays between 4.5 and 7.5.
+    static func band(correct: Int, total: Int) -> Double {
+        guard total > 0 else { return 5 }
+        switch Double(correct) / Double(total) {
+        case 0.99...: return 7.5
+        case 0.8..<0.99: return 6.5
+        case 0.6..<0.8: return 6
+        case 0.4..<0.6: return 5.5
+        case 0.2..<0.4: return 5
+        default: return 4.5
+        }
+    }
+
+    /// Overall comparison published by the IELTS partners (PTE Academic to IELTS Academic).
+    private static let pte: [(Double, Double)] = [(88.1, 8.5), (82.3, 8), (74.6, 7.5), (66.3, 7), (58.5, 6.5), (51.6, 6), (45.4, 5.5), (40.8, 5)]
+
+    static func ieltsFromPTE(_ score: Int) -> Double? {
+        guard (10...90).contains(score) else { return nil }
+        return pte.first { Double(score) >= $0.0 }?.1 ?? 4.5
+    }
+
+    /// A full earlier test says more than five questions, so the two are averaged when both exist.
+    static func combine(check: Double?, pte: Double?) -> Double? {
+        switch (check, pte) {
+        case let (c?, p?): return Bands.roundHalf((c + p) / 2)
+        case let (c?, nil): return c
+        case let (nil, p?): return p
+        default: return nil
+        }
     }
 }
 

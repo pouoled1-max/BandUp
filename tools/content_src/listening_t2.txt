@@ -1,0 +1,185 @@
+@part lt2-1 | 2 | 1 | Lost property at the station | Daily life | A man phones a railway lost property office about a bag he left on a train.
+N15: Part one. You will hear a man phoning a railway lost property office about a bag he left on a train. First, you have some time to look at questions one to five.
+N1: Now listen carefully and answer questions one to five.
+gb-f Officer: Good afternoon, lost property. How can I help you?
+us-m Man: Hi. I think I left my bag on a train this morning, and I'm hoping somebody handed it in.
+gb-f Officer: Right, let me fill in a form for you. Could I take your name first?
+us-m Man: Sure. It's Daniel Hewson.
+gb-f Officer: Is that H, U, S, O, N?
+us-m Man: No, it's H, E, W, S, O, N.
+gb-f Officer: Thank you. And which train were you on?
+us-m Man: I was going to Bristol. I got on at Oxford, a little after nine.
+gb-f Officer: There are two around that time. Was it the nine ten or the nine forty?
+us-m Man: I wanted the nine ten, but I missed it by about a minute, so it was the nine forty.
+gb-f Officer: And do you remember which carriage you were in?
+us-m Man: I'd reserved a seat in carriage B, but it was full of people, so I moved along to carriage F. It was much quieter.
+gb-f Officer: Carriage F. Lovely. And where exactly did you put the bag? On the shelf above the seats?
+us-m Man: Usually I do, but it was quite heavy, so I pushed it under the seat. That's why I forgot it, I guess.
+N15: Before you hear the rest of the conversation, you have some time to look at questions six to ten.
+N1: Now listen and answer questions six to ten.
+gb-f Officer: Now, can you describe the bag for me?
+us-m Man: It's a backpack, sort of medium size. It's dark green.
+gb-f Officer: We've got a few green ones here. Is there anything on it that would help us recognise it?
+us-m Man: Yes, there's a small red ribbon tied to the zip. My daughter put it there so I could spot it at airports.
+gb-f Officer: That's very helpful. And what was inside?
+us-m Man: Well, luckily my laptop was in my other bag. There was an umbrella, a book, and the important thing, which is my camera. It's nearly new.
+gb-f Officer: And roughly how much is that worth? It's for the insurance section.
+us-m Man: I paid three hundred and fifty pounds for it, but it was in a sale. The normal price is four hundred and twenty.
+gb-f Officer: We just need what you paid, so three hundred and fifty. One moment. Yes, I think we may have it. A bag like that was handed in by a cleaner at Bristol.
+us-m Man: Oh, that's fantastic. Can I come and pick it up today?
+gb-f Officer: The office closes at five on weekdays, and it's half past four now, so I'd come tomorrow. On Saturdays we're open from ten until two.
+us-m Man: Tomorrow's Saturday, so I'll be there at ten. Do I need to bring anything?
+gb-f Officer: Yes, we'll need to see your passport or another photo document. Your train ticket isn't enough, I'm afraid.
+us-m Man: I'll bring my passport, then. Is there a charge?
+gb-f Officer: There's a small fee of six pounds, and you can pay by card.
+us-m Man: No problem at all. Thank you so much for your help.
+N1: That is the end of part one.
+@group Form Completion | text | 2 | Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.
+1 | Name: Daniel ______ | Hewson | He corrects the officer's spelling: H-E-W-S-O-N. | No, it's H, E, W, S, O, N.
+2 | Departure time of train: ______ | 9.40 / 9:40 / nine forty / 940 / 09:40 / 9 40 | He wanted the 9.10 but missed it. | so it was the nine forty
+3 | Travelling from Oxford to ______ | Bristol | He was going to Bristol. | I was going to Bristol.
+4 | Carriage: ______ | F | His reservation was in B, but he moved to F because it was quieter. | so I moved along to carriage F
+5 | Position of bag: under the ______ | seat | Usually he uses the shelf, but the bag was heavy. | I pushed it under the seat
+6 | Bag: medium backpack, colour ______ | dark green / green | "It's dark green." | It's dark green.
+7 | Special feature: a red ______ on the zip | ribbon | His daughter tied it there so he could spot the bag. | there's a small red ribbon tied to the zip
+8 | Most valuable item inside: ______ | camera / a camera | The laptop was in his other bag, so the camera is the important item. | the important thing, which is my camera
+9 | Value of item: £ ______ | 350 / three hundred and fifty | £420 is the normal price. The form needs what he paid. | We just need what you paid, so three hundred and fifty.
+10 | Must bring: his ______ | passport | A train ticket is not enough. | we'll need to see your passport or another photo document
+
+@part lt2-2 | 2 | 2 | A tour of the new city library | Community | A librarian welcomes visitors to a new library and describes the ground floor.
+N15: Part two. You will hear a librarian speaking to a group of visitors on the opening day of a new city library. First, you have some time to look at questions eleven to fourteen.
+N1: Now listen carefully and answer questions eleven to fourteen.
+au-f Librarian: Good morning, and welcome to the new Harbour Street Library. I'm Megan, and I'm the head librarian. Before I show you around, let me tell you a little about the building.
+au-f Librarian: People often ask why we moved. The old library wasn't falling down, and it was certainly in a good location. The trouble was that we simply ran out of room. By the end, half of our books were kept in a warehouse on the other side of town.
+au-f Librarian: The new building cost eleven million dollars. The council paid for part of it, and local companies gave a little, but I'm proud to say that the largest share came from a national lottery grant.
+au-f Librarian: Now, some of our services have changed. Borrowing is still free, of course, and you can still keep books for three weeks. What's new is that we no longer charge fines for late returns. We found that fines mostly stopped people from coming back.
+au-f Librarian: And if you'd like to help out, we're looking for volunteers. We have plenty of people for the children's story times, and the café is run by a private company. What we really need is people who can teach basic computer skills to older visitors, one to one.
+N15: Before you hear the rest of the talk, you have some time to look at the plan and questions fifteen to twenty.
+N1: Now listen and answer questions fifteen to twenty.
+au-f Librarian: Right, let's look at the plan of the ground floor. We're standing at the main entrance, at the bottom of the plan, and the information desk is directly in front of us, in the centre of the hall.
+au-f Librarian: As you come in, the first room on your left is the children's library. It's right beside the entrance, so that parents with pushchairs don't have far to go.
+au-f Librarian: If you turn right as you come in, instead of left, you'll find the café. It's in the corner next to the entrance, and it gets the morning sun.
+au-f Librarian: Now, go past the information desk, and straight ahead of you, in the middle of the back wall, is the exhibition room. There's a display of old harbour photographs there this month.
+au-f Librarian: On the left side of the building, between the children's library and the back corner, is the computer room. It's the middle one of the three rooms on that side.
+au-f Librarian: The quiet study room is as far from the café as we could put it. It's in the far left corner, at the back of the building.
+au-f Librarian: And finally, the meeting room. That's at the back too, but on the opposite side, in the far right corner. You can book it online for up to three hours.
+N1: That is the end of part two.
+@group Multiple Choice | choice | | Choose the correct letter, A, B or C.
+11 | The library moved to a new building because the old one | B | Its location was good and it "wasn't falling down". They ran out of room. | we simply ran out of room
+A) was in an unsafe condition.
+B) was too small.
+C) was hard for people to get to.
+12 | Most of the money for the new library came from | C | The council and companies gave part of it, but the largest share was a lottery grant. | the largest share came from a national lottery grant
+A) the city council's own budget.
+B) donations from companies.
+C) a national grant.
+13 | What has changed at the new library? | A | Borrowing was already free and the three-week period is the same. | we no longer charge fines for late returns
+A) There are no fines for late books.
+B) Books can be borrowed for a longer time.
+C) It has become free to borrow books.
+14 | Volunteers are needed to | B | Story times have enough helpers and a company runs the café. | What we really need is people who can teach basic computer skills
+A) read stories to young children.
+B) help older people use computers.
+C) serve visitors in the café.
+@group Map Labelling | select | | Label the plan below. Choose the correct letter, A–H, for each place.
+@map library
+@opts A=A;B=B;C=C;D=D;E=E;F=F;G=G;H=H
+15 | children's library | A | It is the first room on the left as you come in, beside the entrance. | the first room on your left is the children's library
+16 | café | H | Turn right at the entrance: the corner next to the entrance. | It's in the corner next to the entrance
+17 | exhibition room | D | Straight ahead past the desk, in the middle of the back wall. | in the middle of the back wall, is the exhibition room
+18 | computer room | B | The middle room of the three on the left side. | It's the middle one of the three rooms on that side.
+19 | quiet study room | C | The far left corner at the back. | It's in the far left corner, at the back of the building.
+20 | meeting room | F | At the back on the opposite side: the far right corner. | in the far right corner
+
+@part lt2-3 | 2 | 3 | A project on student sleep | Psychology | Two psychology students, Priya and Ben, discuss their sleep study with their supervisor.
+N15: Part three. You will hear two psychology students, Priya and Ben, talking to their supervisor about a study of student sleep. First, you have some time to look at questions twenty-one to twenty-five.
+N1: Now listen carefully and answer questions twenty-one to twenty-five.
+gb-m Supervisor: Hello, both of you. So, your proposal on student sleep. I enjoyed it. What made you pick that subject?
+in-f Priya: Well, there's been a lot in the news about it, and Ben is always tired. But really it was a lecture last term. Doctor Marsh mentioned that nearly all the research is about teenagers, and hardly anyone has looked at university students living away from home.
+au-m Ben: So we thought there was a gap we could fill.
+gb-m Supervisor: Good reason. Now, how will you measure sleep? You had three possibilities in the proposal.
+au-m Ben: Yes. The sleep laboratory would give the best data, but it costs too much. And we thought about wearable trackers, but we'd only be able to borrow five of them.
+in-f Priya: So we've decided on a sleep diary. People fill it in each morning, and we can have as many people as we like.
+gb-m Supervisor: That's sensible, although you do need to be aware of its weakness.
+in-f Priya: You mean that people won't bother to fill it in?
+gb-m Supervisor: Not so much that. Most do, if you remind them. The difficulty is that people are not very good at judging how long they've slept. They usually think it's less than it really is.
+au-m Ben: So we should mention that when we discuss the results.
+gb-m Supervisor: Exactly. And who are you going to ask? You've written first-year students.
+in-f Priya: We did think about comparing first years with final years, but we've changed our minds. We'd like to look at first years only, and compare people living in halls with people in private flats.
+gb-m Supervisor: That's a cleaner comparison. And how long will it last?
+au-m Ben: We said one week, but then we realised that a single week might not be typical, especially if there's a deadline. A month seems a lot to ask of people, so we're going for two weeks.
+gb-m Supervisor: I think that's about right.
+N15: Before you hear the rest of the conversation, you have some time to look at questions twenty-six to thirty.
+N1: Now listen and answer questions twenty-six to thirty.
+gb-m Supervisor: Let's divide up the work, then. Who's writing the background section, on earlier research?
+in-f Priya: I'll do that. I've already read about a dozen of the papers.
+gb-m Supervisor: And the ethics form? That has to be in by the end of next week.
+au-m Ben: I can take that. I did one for my last project, so I know how it works.
+gb-m Supervisor: Good. Then there's finding people to take part.
+in-f Priya: That's a big job. I think we both need to do it. I can speak to people in halls, and Ben knows more people in flats.
+au-m Ben: Agreed. We'll share that one.
+gb-m Supervisor: And the statistics?
+au-m Ben: Priya's much better at statistics than I am, but she's got the background section as well, so I said I'd have a go.
+in-f Priya: Actually, Ben, I'd rather do it. I enjoy it, and it'll be quicker.
+au-m Ben: Well, if you're sure. I won't argue. You do the statistics, then.
+gb-m Supervisor: And the poster, for the department exhibition?
+in-f Priya: Neither of us is any good at design.
+gb-m Supervisor: The department has a technician, Louise, who makes posters for students. You send her the text and she does the rest.
+au-m Ben: Oh, perfect. Let's ask her to do it.
+N1: That is the end of part three.
+@group Multiple Choice | choice | | Choose the correct letter, A, B or C.
+21 | Why did the students choose to study sleep? | C | The news and Ben's tiredness are mentioned, but "really it was a lecture". | But really it was a lecture last term.
+A) Ben has a personal problem with sleep.
+B) They read several news reports about it.
+C) A lecturer pointed out a lack of research.
+22 | Why did they reject the sleep laboratory? | A | It would give the best data, but it costs too much. | it costs too much
+A) It would be too expensive.
+B) It could take only five people.
+C) Its results would be less reliable.
+23 | What does the supervisor say is the main weakness of a sleep diary? | B | He says most people do fill it in. The difficulty is judging sleep length. | people are not very good at judging how long they've slept
+A) People often forget to complete it.
+B) People judge their own sleep inaccurately.
+C) People find it unpleasant to use every morning.
+24 | The study will compare | B | They changed their minds about final years. | compare people living in halls with people in private flats
+A) first-year students and final-year students.
+B) students living in two types of accommodation.
+C) university students and teenagers at home.
+25 | The study will last for | A | One week might not be typical and a month is too much to ask. | so we're going for two weeks
+A) two weeks.
+B) one week.
+C) one month.
+@group Matching | select | | Who will do each of the following tasks? Choose the correct letter, A–D. You may use any letter more than once.
+@opts A=Priya;B=Ben;C=both students;D=someone else
+26 | write the background section | A | Priya has already read about a dozen papers. | I'll do that. I've already read about a dozen of the papers.
+27 | complete the ethics form | B | Ben has done one before. | I can take that. I did one for my last project
+28 | find people to take part | C | They will share this job. | We'll share that one.
+29 | analyse the statistics | A | Ben offered first, but Priya would rather do it and he agrees. | You do the statistics, then.
+30 | design the poster | D | Louise, the department technician, will make it. | The department has a technician, Louise, who makes posters for students.
+
+@part lt2-4 | 2 | 4 | Seed banks | Environment | Part of a lecture in a plant science course.
+N20: Part four. You will hear part of a lecture about seed banks. First, you have some time to look at questions thirty-one to forty.
+N1: Now listen carefully and answer questions thirty-one to forty.
+ie-f Lecturer: Good morning. In today's lecture I'm going to talk about seed banks: what they are, how they work, and why they matter.
+ie-f Lecturer: A seed bank is a store of seeds, kept as a kind of insurance against disaster. If a plant disappears from the wild, or a crop is destroyed by disease, the seeds in the bank mean that it can be grown again.
+ie-f Lecturer: There are well over a thousand seed collections around the world. Most of them concentrate on food crops, but some, such as the Millennium Seed Bank in England, specialise in wild plants.
+ie-f Lecturer: So how does it work? When seeds arrive, they are first cleaned, and then a sample is examined by X-ray. This shows whether the seeds are full or empty, without damaging them.
+ie-f Lecturer: The next step is the most important one. The seeds are dried slowly in a special room. Moisture is the great enemy of stored seeds. If there's too much water inside a seed when it's frozen, ice forms and kills it.
+ie-f Lecturer: Once they're dry, the seeds are sealed in containers, usually made of glass or foil, and stored at about minus twenty degrees. In these conditions, many kinds of seed can survive for decades, and some for centuries.
+ie-f Lecturer: But a seed bank isn't a museum. Every ten years or so, a few seeds are taken out and planted to test them. If fewer than about three quarters of them grow, the whole collection has to be replaced with fresh seeds.
+ie-f Lecturer: Now, the best known seed bank is probably the Svalbard Global Seed Vault, which opened in two thousand and eight. It's on a Norwegian island, deep inside a mountain. The location was chosen because the ground there is permanently frozen, so the seeds should stay cold even if the electricity fails.
+ie-f Lecturer: Svalbard works a little like a safety deposit box. Countries send copies of their seeds, but they remain the owner of them. Nobody else is allowed to open the boxes.
+ie-f Lecturer: The first country to ask for seeds back, or rather the first organisation, was a research centre from Syria. It had lost access to its own collection because of the war. In two thousand and fifteen it withdrew seeds from Svalbard, planted them in Lebanon and Morocco, and later returned new copies to the vault.
+ie-f Lecturer: There are limits, of course. Some seeds can't be dried at all. Many tropical trees, and also crops such as cocoa and avocado, have seeds that die when they lose water. For these plants, scientists have to keep living collections, in gardens or in laboratories.
+ie-f Lecturer: And there's a deeper criticism. A seed in a freezer has stopped evolving, while the world outside keeps changing. That's why most experts say that seed banks should support the protection of natural habitats, and never replace it.
+N1: That is the end of part four.
+@group Note Completion | text | 1 | Complete the notes below. Write ONE WORD ONLY for each answer.
+31 | Purpose: seeds are kept as a type of ______ against disaster. | insurance | "A kind of insurance against disaster." | kept as a kind of insurance against disaster
+32 | The Millennium Seed Bank specialises in ______ plants. | wild | Most collections hold food crops, but this one specialises in wild plants. | specialise in wild plants
+33 | X-rays show whether seeds are full or ______. | empty | The X-ray checks this without damaging the seed. | This shows whether the seeds are full or empty
+34 | Seeds must be dry, because ______ can form inside them and kill them. | ice | Water inside a frozen seed becomes ice. | ice forms and kills it
+35 | Containers are made of ______ or foil. | glass | "Usually made of glass or foil." | usually made of glass or foil
+36 | Every ten years, some seeds are ______ to test them. | planted | A few are taken out and planted. | a few seeds are taken out and planted to test them
+37 | The Svalbard vault is inside a ______. | mountain | It is "deep inside a mountain". | deep inside a mountain
+38 | Seeds stay cold there even without ______. | electricity | The ground is permanently frozen. | the seeds should stay cold even if the electricity fails
+39 | Seeds of some crops, such as avocado and ______, cannot be dried. | cocoa | Cocoa and avocado seeds die when they lose water. | crops such as cocoa and avocado
+40 | Seed banks should not replace the protection of natural ______. | habitats | They should support the protection of habitats, never replace it. | support the protection of natural habitats

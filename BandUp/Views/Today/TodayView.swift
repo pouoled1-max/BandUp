@@ -1,238 +1,297 @@
 import SwiftUI
+import UserNotifications
 
 struct TodayView: View {
     @Environment(ContentStore.self) private var content
     @Environment(ProgressStore.self) private var progress
     @Environment(AppState.self) private var app
+    @State private var breakSet = false
 
-    private var plan: [PlanStep] { progress.today.plan }
-    private var doneCount: Int { plan.filter { progress.isDone($0) }.count }
-    private var nextStep: PlanStep? { plan.first { !progress.isDone($0) } }
+    private var batches: [Batch] { progress.todayBatches }
+    private var current: Batch? { batches.first { !progress.today.isBatchDone($0) } }
+    private var doneCount: Int { batches.filter { progress.today.isBatchDone($0) }.count }
+    /// Between two batches: the last one is finished and the next hasn't been started.
+    private var onBreak: Bool {
+        guard let current, doneCount > 0 else { return false }
+        return !current.steps.contains { progress.isDone($0) }
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 header
-                sessionCard
-                stepsCard
+                batchCard
+                quickActions
                 statsCard
-                bandsCard
-                drivingCard
+                laterCard
+                quoteCard
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 24)
         }
         .screenBackground()
         .toolbar(.hidden, for: .navigationBar)
-        .onAppear { progress.ensureTodayPlan(content: content) }
+        .onAppear {
+            progress.ensurePlan(content.catalog)
+            WidgetBridge.update(progress: progress, content: content)
+        }
     }
 
-    // MARK: Sections
-
     private var header: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(Date.now.formatted(.dateTime.weekday(.wide).day().month(.wide)))
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.secondary)
-            Text(greeting)
-                .font(.largeTitle.weight(.bold))
+        HStack(alignment: .top) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(Date.now.formatted(.dateTime.weekday(.wide).day().month(.wide)))
+                    .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+                Text("Today").font(.largeTitle.weight(.bold)).accessibilityAddTraits(.isHeader)
+            }
+            Spacer()
+            HStack(spacing: 5) {
+                Image(systemName: "flame.fill")
+                Text("\(progress.streak)")
+            }
+            .font(.system(.headline, design: .rounded))
+            .foregroundStyle(progress.streak > 0 ? Color.accentColor : Color.secondary)
+            .padding(.horizontal, 12).padding(.vertical, 8)
+            .background(Color.accentColor.opacity(0.10), in: Capsule())
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(progress.streak) day streak")
         }
         .padding(.top, 12)
         .padding(.horizontal, 4)
     }
 
-    private var greeting: String {
-        let h = Calendar.current.component(.hour, from: Date())
-        if h < 12 { return "Good morning" }
-        if h < 17 { return "Good afternoon" }
-        return "Good evening"
-    }
+    // MARK: Batch
 
-    private var sessionCard: some View {
-        let total = plan.count
-        let fraction = total == 0 ? 0 : Double(doneCount) / Double(total)
-        let minutes = plan.filter { !progress.isDone($0) }.reduce(0) { $0 + $1.minutes }
-        return VStack(alignment: .leading, spacing: 16) {
-            HStack(alignment: .center, spacing: 16) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(progress.today.completed ? "Done for today" : "Today's session")
-                        .font(.title2.weight(.semibold))
-                    Text(progress.today.completed
-                         ? "Nice work. Extra practice is in the Practice tab."
-                         : "\(doneCount) of \(total) done · about \(minutes) min left")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+    @ViewBuilder
+    private var batchCard: some View {
+        if let current {
+            VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(batches.count > 1 ? "BATCH \(current.index + 1) OF \(batches.count)" : "TODAY'S BATCH")
+                        .font(.caption.weight(.bold)).foregroundStyle(Color.accentColor)
+                    Text(current.summary).font(.title2.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+                    Text(remaining(current)).font(.subheadline).foregroundStyle(.secondary)
                 }
-                Spacer()
-                ZStack {
-                    ProgressRing(value: fraction, lineWidth: 7)
-                    if progress.today.completed {
-                        Image(systemName: "checkmark").font(.title3.weight(.bold)).foregroundStyle(Color.accentColor)
-                    } else {
-                        Text("\(doneCount)/\(total)").font(.system(.subheadline, design: .rounded).weight(.semibold))
+                if onBreak { breakRow }
+                VStack(spacing: 0) {
+                    ForEach(current.steps) { step in
+                        NavRow(route: Route.forStep(step), icon: step.kind.icon, title: step.title, subtitle: step.detail,
+                               trailing: "\(step.minutes) min", done: progress.isDone(step))
+                            .padding(.vertical, 9)
+                        if step.id != current.steps.last?.id { Divider().padding(.leading, 52) }
                     }
                 }
-                .frame(width: 62, height: 62)
-            }
-            if let step = nextStep, let route = Route.forStep(step) {
-                Button {
-                    app.todayPath.append(route)
-                } label: {
-                    Label(doneCount == 0 ? "Start" : "Continue", systemImage: "play.fill")
+                if let next = current.steps.first(where: { !progress.isDone($0) }) {
+                    Button { app.todayPath.append(Route.forStep(next)) } label: {
+                        Label(current.steps.contains { progress.isDone($0) } ? "Continue" : "Start", systemImage: "play.fill")
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .accessibilityHint(next.title)
                 }
-                .buttonStyle(PrimaryButtonStyle())
-            } else {
-                Button { app.tab = .practice } label: { Text("Extra practice") }
-                    .buttonStyle(SecondaryButtonStyle())
             }
+            .card(padding: 18)
+        } else {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(spacing: 12) {
+                    Image(systemName: "checkmark.circle.fill").font(.title).foregroundStyle(Color.accentColor).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Done for today").font(.title2.weight(.semibold))
+                        Text("\(progress.today.seconds / 60) minutes of practice. Rest, or try something extra.")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                    }
+                }
+                Button("Extra practice") { app.tab = .practice }.buttonStyle(SecondaryButtonStyle())
+            }
+            .card(padding: 18)
         }
-        .card(padding: 18)
     }
 
-    private var stepsCard: some View {
-        VStack(spacing: 0) {
-            ForEach(Array(plan.enumerated()), id: \.element.id) { i, step in
-                if let route = Route.forStep(step) {
-                    NavigationLink(value: route) {
-                        RowLink(icon: step.kind.icon, title: step.title, subtitle: step.detail,
-                                trailing: "\(step.minutes) min", done: progress.isDone(step))
-                    }
-                    .buttonStyle(.plain)
-                    .padding(.vertical, 10)
-                }
-                if i < plan.count - 1 { Divider().padding(.leading, 52) }
-            }
-        }
-        .card(padding: 14)
+    private func remaining(_ batch: Batch) -> String {
+        let left = batch.steps.filter { !progress.isDone($0) }
+        let minutes = left.reduce(0) { $0 + $1.minutes }
+        return left.count == batch.steps.count ? "About \(minutes) minutes" : "\(batch.steps.count - left.count) of \(batch.steps.count) done, about \(minutes) minutes left"
     }
+
+    private var breakRow: some View {
+        HStack {
+            Label("Take a \(Planner.breakMinutes)-minute break first", systemImage: "cup.and.saucer")
+                .font(.subheadline.weight(.medium))
+            Spacer()
+            Button(breakSet ? "Reminder set" : "Remind me") {
+                let c = UNMutableNotificationContent()
+                c.title = "Break's over"
+                c.body = "Your next batch is ready."
+                c.sound = .default
+                UNUserNotificationCenter.current().add(UNNotificationRequest(
+                    identifier: "break", content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: Double(Planner.breakMinutes * 60), repeats: false)))
+                breakSet = true
+            }
+            .font(.subheadline.weight(.semibold))
+            .disabled(breakSet)
+        }
+        .padding(12)
+        .background(Color.accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+
+    // MARK: Quick actions
+
+    private var quickActions: some View {
+        HStack(spacing: 10) {
+            quick("headphones", "Listen", "5 minutes") { app.open(.listen) }
+            quick("mic", "Speak", "One prompt") { app.todayPath.append(.quickSpeaking) }
+            quick("rectangle.stack", "Words", wordsDue) { app.todayPath.append(.wordReview) }
+        }
+    }
+
+    private var wordsDue: String {
+        let n = progress.dueCardIds().count + progress.newCardIds(content: content).count
+        return n == 0 ? "All done" : "\(n) to review"
+    }
+
+    private func quick(_ icon: String, _ title: String, _ detail: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 8) {
+                Image(systemName: icon).font(.title3.weight(.semibold)).foregroundStyle(Color.accentColor)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title).font(.headline)
+                    Text(detail).font(.caption).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
+                }
+            }
+            .foregroundStyle(.primary)
+            .card(padding: 14)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(title), \(detail)")
+        .accessibilityAddTraits(.isButton)
+    }
+
+    // MARK: Status
 
     private var statsCard: some View {
-        HStack {
-            StatPill(icon: "flame.fill", value: "\(progress.streak)", label: progress.streak == 1 ? "day streak" : "day streak")
-            if let days = progress.daysToExam {
-                StatPill(icon: "calendar", value: days >= 0 ? "\(days)" : "–", label: "days to exam")
-            } else {
-                StatPill(icon: "target", value: Bands.format(progress.settings.targetBand), label: "target band")
+        let week = progress.weekProgress
+        return VStack(alignment: .leading, spacing: 14) {
+            NavigationLink(value: Route.week) {
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Text("This week").font(.headline)
+                        Spacer()
+                        Text("\(week.done) of \(week.planned) batches").font(.subheadline).foregroundStyle(.secondary)
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                    }
+                    ProgressView(value: Double(min(week.done, week.planned)), total: Double(max(1, week.planned))).tint(.accentColor)
+                }
+                .contentShape(Rectangle())
             }
-            StatPill(icon: "clock", value: "\(progress.today.seconds / 60)", label: "min today")
+            .buttonStyle(.plain)
+            Divider()
+            HStack {
+                if let weakest = progress.weakestSkill {
+                    StatPill(icon: weakest.icon, value: "\(weakest.title) \(Bands.format(progress.estimate(weakest)))", label: "weakest skill")
+                } else {
+                    StatPill(icon: "scope", value: "No data yet", label: "weakest skill")
+                }
+                if let days = progress.daysToExam, days >= 0 {
+                    StatPill(icon: "calendar", value: days > 60 ? "\(days / 30) months" : "\(days) days", label: "to the exam")
+                } else {
+                    StatPill(icon: "target", value: Bands.format(progress.settings.targetBand), label: "target band")
+                }
+            }
         }
-        .card(padding: 14)
+        .card()
     }
 
-    private var bandsCard: some View {
-        Button { app.tab = .progress } label: {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    Text("Estimated band").font(.headline)
-                    Spacer()
-                    Text("Target \(Bands.format(progress.settings.targetBand))").font(.subheadline).foregroundStyle(.secondary)
-                }
-                HStack {
-                    ForEach(Skill.allCases) { skill in
-                        BandCell(label: skill.title, band: progress.estimate(skill))
+    @ViewBuilder
+    private var laterCard: some View {
+        let later = batches.filter { $0.index != current?.index && !progress.today.isBatchDone($0) }
+        if !later.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Later today").font(.headline)
+                ForEach(later) { b in
+                    HStack {
+                        Text(b.summary).font(.subheadline)
+                        Spacer()
+                        Text("\(b.minutes) min").font(.subheadline).foregroundStyle(.secondary)
                     }
                 }
             }
-            .foregroundStyle(.primary)
+            .card()
         }
-        .buttonStyle(.plain)
-        .card()
     }
 
-    private var drivingCard: some View {
-        Button { app.showDriving = true } label: {
-            HStack(spacing: 14) {
-                IconBadge(systemName: "car.fill")
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Driving mode").font(.body.weight(.medium))
-                    Text("Listening, words and speaking. Audio only.").font(.subheadline).foregroundStyle(.secondary)
-                }
-                Spacer()
-                Image(systemName: "play.circle.fill").font(.title2).foregroundStyle(Color.accentColor)
+    @ViewBuilder
+    private var quoteCard: some View {
+        if let q = content.quote(for: Date()) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(q.text)
+                    .font(q.isArabic ? .title3.weight(.medium) : .system(.title3, design: .serif))
+                    .lineSpacing(q.isArabic ? 6 : 2)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(q.author).font(.subheadline).foregroundStyle(.secondary)
             }
-            .foregroundStyle(.primary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .environment(\.layoutDirection, q.isArabic ? .rightToLeft : .leftToRight)
+            .card()
+            .accessibilityElement(children: .combine)
         }
-        .buttonStyle(.plain)
-        .card()
     }
 }
 
-// MARK: - Onboarding
+// MARK: - Week
 
-struct OnboardingView: View {
+struct WeekPlanView: View {
     @Environment(ProgressStore.self) private var progress
-    @Environment(ContentStore.self) private var content
-    var onDone: () -> Void
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Welcome to BandUp").font(.title.weight(.bold))
-                        Text("One short session a day for IELTS Academic. Set your goal and when you want to be reminded.")
-                            .foregroundStyle(.secondary)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                if let week = progress.data.week {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("\(week.phase.title) phase").font(.headline)
+                        Text(week.phase.detail).font(.subheadline).foregroundStyle(.secondary)
                     }
-                    .padding(.vertical, 6)
-                    .listRowBackground(Color.clear)
-                }
-                Section("Goal") {
-                    Picker("Target band", selection: progress.setting(\.targetBand)) {
-                        ForEach(Bands.scale.filter { $0 >= 6 }, id: \.self) { Text(Bands.format($0)).tag($0) }
-                    }
-                    Toggle("I have an exam date", isOn: progress.setting(\.hasExamDate))
-                    if progress.settings.hasExamDate {
-                        DatePicker("Exam date", selection: progress.setting(\.examDate), in: Date()..., displayedComponents: .date)
-                    }
-                }
-                Section {
-                    Picker("Daily session", selection: progress.setting(\.sessionMinutes)) {
-                        Text("15 min").tag(15)
-                        Text("30 min").tag(30)
-                        Text("45 min").tag(45)
-                    }
-                    .pickerStyle(.segmented)
-                    DatePicker("Reminder", selection: ReminderTime.binding(progress), displayedComponents: .hourAndMinute)
-                } header: {
-                    Text("Every day")
-                } footer: {
-                    Text("For more natural voices, download Enhanced English voices: Settings › Accessibility › Spoken Content › Voices › English.")
+                    .card()
+                    ForEach(week.days) { day in dayCard(day) }
+                    Text("The plan refreshes every seven days from your latest results.")
+                        .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
                 }
             }
-            .safeAreaInset(edge: .bottom) {
-                Button {
-                    Reminders.requestPermission { _ in
-                        progress.update { $0.settings.onboarded = true }
-                        progress.rebuildTodayPlan(content: content)
-                        progress.refreshReminders()
-                        onDone()
+            .padding(16)
+        }
+        .screenBackground()
+        .navigationTitle("Your week")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func dayCard(_ day: DayPlan) -> some View {
+        let record = progress.data.days[day.key]
+        let steps = record.flatMap { $0.plan.isEmpty ? nil : $0.plan } ?? day.steps
+        let isToday = day.key == Day.key(Date())
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text(name(day.key)).font(.headline).foregroundStyle(isToday ? Color.accentColor : Color.primary)
+                Spacer()
+                Text("\(steps.reduce(0) { $0 + $1.minutes }) min").font(.subheadline).foregroundStyle(.secondary)
+            }
+            ForEach(Batch.split(steps)) { b in
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Image(systemName: record?.isBatchDone(b) == true ? "checkmark.circle.fill" : "circle")
+                        .foregroundStyle(record?.isBatchDone(b) == true ? Color.accentColor : Color.secondary)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(b.summary).font(.subheadline.weight(.medium))
+                        Text(b.steps.map(\.title).joined(separator: ", ")).font(.caption).foregroundStyle(.secondary)
                     }
-                } label: { Text("Start") }
-                .buttonStyle(PrimaryButtonStyle())
-                .padding(.horizontal, 20)
-                .padding(.bottom, 8)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityValue(record?.isBatchDone(b) == true ? "Done" : "")
             }
         }
+        .card()
     }
-}
 
-enum ReminderTime {
-    static func binding(_ progress: ProgressStore) -> Binding<Date> {
-        Binding(
-            get: {
-                var c = Calendar.current.dateComponents([.year, .month, .day], from: Date())
-                c.hour = progress.settings.reminderHour
-                c.minute = progress.settings.reminderMinute
-                return Calendar.current.date(from: c) ?? Date()
-            },
-            set: { date in
-                let c = Calendar.current.dateComponents([.hour, .minute], from: date)
-                progress.update {
-                    $0.settings.reminderHour = c.hour ?? 20
-                    $0.settings.reminderMinute = c.minute ?? 0
-                }
-                progress.refreshReminders()
-            }
-        )
+    private func name(_ key: String) -> String {
+        guard let date = Day.date(key) else { return key }
+        if Calendar.current.isDateInToday(date) { return "Today" }
+        return date.formatted(.dateTime.weekday(.wide).day().month(.abbreviated))
     }
 }

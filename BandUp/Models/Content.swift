@@ -25,8 +25,8 @@ enum PracticeMode: String, Codable, CaseIterable, Identifiable {
     var title: String { self == .practice ? "Practice" : "Test" }
     var detail: String {
         switch self {
-        case .practice: return "Answer and explanation right after each question. No pressure."
-        case .test: return "Real exam conditions. Results at the end."
+        case .practice: return "No timer. Answer and explanation after each question."
+        case .test: return "Timed, like the real exam. Results at the end."
         }
     }
 }
@@ -69,6 +69,8 @@ struct QuestionGroup: Codable, Identifiable, Hashable {
     let instructions: String
     let wordLimit: Int?
     let sharedOptions: [Option]?
+    /// Plan or map for labelling questions.
+    let map: MapSpec?
     let questions: [Question]
 
     var id: String { questions.first?.id ?? kind }
@@ -83,6 +85,7 @@ struct QuestionGroup: Codable, Identifiable, Hashable {
 protocol QuestionSet {
     var id: String { get }
     var title: String { get }
+    var topicName: String { get }
     var groups: [QuestionGroup] { get }
 }
 
@@ -100,6 +103,7 @@ struct Paragraph: Codable, Hashable {
 
 struct ReadingPassage: Codable, Identifiable, Hashable, QuestionSet {
     let id: String
+    let test: Int?
     let title: String
     let subtitle: String?
     let topic: String
@@ -107,6 +111,7 @@ struct ReadingPassage: Codable, Identifiable, Hashable, QuestionSet {
     let paragraphs: [Paragraph]
     let groups: [QuestionGroup]
 
+    var topicName: String { topic }
     var fullText: String { paragraphs.map(\.text).joined(separator: "\n\n") }
 }
 
@@ -125,12 +130,15 @@ struct ScriptLine: Codable, Hashable {
 
 struct ListeningPart: Codable, Identifiable, Hashable, QuestionSet {
     let id: String
+    let test: Int?
     let part: Int
     let title: String
+    let topic: String?
     let context: String
     let lines: [ScriptLine]
     let groups: [QuestionGroup]
 
+    var topicName: String { topic ?? "General" }
     var transcript: String { lines.map(\.text).joined(separator: " ") }
 }
 
@@ -150,14 +158,66 @@ struct ChartSpec: Codable, Hashable {
     let series: [ChartSeries]
 }
 
+struct ProcessStep: Codable, Hashable {
+    let icon: String
+    let title: String
+    let detail: String
+}
+
+struct ProcessSpec: Codable, Hashable {
+    let title: String
+    let steps: [ProcessStep]
+}
+
+// MARK: - Maps (Listening labels and Writing Task 1)
+
+/// Coordinates run 0...100 across and 0...height down. North is at the top.
+struct MapSpec: Codable, Hashable {
+    struct Shape: Codable, Hashable {
+        let kind: String
+        let x: Double
+        let y: Double
+        let w: Double
+        let h: Double
+        let label: String?
+    }
+    struct Marker: Codable, Hashable {
+        let key: String
+        let x: Double
+        let y: Double
+    }
+    let title: String
+    let height: Double
+    let compass: Bool
+    /// Read by VoiceOver in place of the drawing.
+    let summary: String
+    let shapes: [Shape]
+    let markers: [Marker]
+}
+
 struct WritingTask: Codable, Identifiable, Hashable {
     let id: String
     let task: Int
     let topic: String
     let prompt: String
     let chart: ChartSpec?
+    let process: ProcessSpec?
+    let maps: [MapSpec]?
     let model: String?
 
+    /// Bar chart, Line graph, Process, Maps... or the essay label.
+    var format: String {
+        if task == 2 { return "Essay" }
+        if process != nil { return "Process" }
+        if maps != nil { return "Maps" }
+        switch chart?.type {
+        case "bar": return "Bar chart"
+        case "line": return "Line graph"
+        case "pie": return "Pie charts"
+        case "table": return "Table"
+        default: return "Chart"
+        }
+    }
     var title: String { "Task \(task) · \(topic)" }
     var minutes: Int { task == 1 ? 20 : 40 }
     var minWords: Int { task == 1 ? 150 : 250 }
@@ -196,4 +256,23 @@ struct VocabWord: Codable, Identifiable, Hashable {
     let topic: String
 
     var id: String { word.lowercased() }
+}
+
+// MARK: - Quotes and placement check
+
+struct Quote: Codable, Hashable {
+    let lang: String
+    let text: String
+    let author: String
+    var isArabic: Bool { lang == "ar" }
+}
+
+struct PlacementContent: Codable {
+    let listening: ListeningPart
+    let reading: ReadingPassage
+    let writingPrompt: String
+    let writingMinWords: Int
+    let writingMinutes: Int
+    let speakingPrompt: String
+    let speakingSeconds: Int
 }

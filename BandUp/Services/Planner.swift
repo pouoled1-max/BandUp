@@ -1,105 +1,191 @@
 import Foundation
 
-/// Builds the daily session. Deterministic for a given day and history:
-/// - Words every day.
-/// - Listening or Reading, the weaker skill gets 2 of every 3 days.
-/// - Speaking alternates Part 1 and Part 2.
-/// - Every third day is a Writing day.
+/// Builds the weekly plan. Pure and deterministic, so it can be tested without the app.
+///
+/// - Daily minutes are split into 30–40 minute batches with a break between them.
+/// - Each batch has one main task. Every skill gets a turn, and skills further from the target get more turns.
+/// - The rest of the batch is filled with short work: words, a quick speaking topic, dictation or mistakes.
 enum Planner {
-    static func plan(for date: Date, data: ProgressData, content: ContentStore) -> [PlanStep] {
-        let key = Day.key(date)
-        let index = Day.index(date)
-        let minutes = data.settings.sessionMinutes
+    static let breakMinutes = 10
+    static let maximumDailyMinutes = 120
+
+    struct Input {
+        var start: Date
+        var dailyMinutes: Int
+        var autoIncrease: Bool = true
+        var daysToExam: Int?
+        /// Current band per skill. Missing skills are treated as average.
+        var bands: [Skill: Double] = [:]
+        var target: Double = 7.5
+        var lastUsed: [String: Date] = [:]
+        var openMistakes: Int = 0
+        var catalog: PlanCatalog
+        var calendar: Calendar = .current
+    }
+
+    // MARK: Batches
+
+    /// 30 -> [30], 45 -> [40], 60 -> [30, 30], 90 -> [30, 30, 30]. Days under 30 minutes are one short batch.
+    static func batchLengths(dailyMinutes: Int) -> [Int] {
+        let minutes = min(max(dailyMinutes, 10), maximumDailyMinutes)
+        if minutes < 30 { return [minutes] }
+        let count = max(1, Int((Double(minutes) / 35).rounded()))
+        let each = min(40, max(30, minutes / count))
+        return Array(repeating: each, count: count)
+    }
+
+    static func minutes(daily: Int, phase: StudyPhase, autoIncrease: Bool) -> Int {
+        guard autoIncrease else { return min(daily, maximumDailyMinutes) }
+        return min(maximumDailyMinutes, Int((Double(daily) * phase.multiplier / 5).rounded()) * 5)
+    }
+
+    // MARK: Which skill leads each batch
+
+    /// Shares `count` main tasks between the skills: one each if there is room, the rest by distance from the target.
+    static func skillShares(count: Int, bands: [Skill: Double], target: Double) -> [Skill: Int] {
+        var shares = Dictionary(uniqueKeysWithValues: Skill.allCases.map { ($0, 0) })
+        let known = bands.values
+        let average = known.isEmpty ? 6.5 : known.reduce(0, +) / Double(known.count)
+        func weight(_ s: Skill) -> Double { max(0.5, target - (bands[s] ?? average) + 0.5) }
+        let ranked = Skill.allCases.sorted {
+            let a = weight($0), b = weight($1)
+            return a == b ? $0.rawValue < $1.rawValue : a > b
+        }
+        var left = count
+        for s in ranked where left > 0 { shares[s] = 1; left -= 1 }
+        guard left > 0 else { return shares }
+        let total = ranked.reduce(0) { $0 + weight($1) }
+        let exact = ranked.map { ($0, Double(left) * weight($0) / total) }
+        for (s, v) in exact { shares[s, default: 0] += Int(v) }
+        var rest = left - exact.reduce(0) { $0 + Int($1.1) }
+        for (s, _) in exact.sorted(by: { $0.1 - $0.1.rounded(.down) > $1.1 - $1.1.rounded(.down) }) where rest > 0 {
+            shares[s, default: 0] += 1
+            rest -= 1
+        }
+        return shares
+    }
+
+    /// Spreads the shares so the same skill doesn't lead twice in a row unless there is no other choice.
+    static func order(_ shares: [Skill: Int]) -> [Skill] {
+        var left = shares
+        var out: [Skill] = []
+        while left.values.contains(where: { $0 > 0 }) {
+            let options = Skill.allCases.filter { (left[$0] ?? 0) > 0 }
+            let allowed = options.filter { $0 != out.last }
+            let pick = (allowed.isEmpty ? options : allowed).max { a, b in
+                let x = left[a] ?? 0, y = left[b] ?? 0
+                if x != y { return x < y }
+                // Same number left: take the one used longest ago.
+                return (out.lastIndex(of: a) ?? -1) > (out.lastIndex(of: b) ?? -1)
+            }
+            guard let pick else { break }
+            out.append(pick)
+            left[pick, default: 0] -= 1
+        }
+        return out
+    }
+
+    // MARK: Week
+
+    static func week(_ input: Input) -> WeekPlan {
+        let phase = StudyPhase.forDaysToExam(input.daysToExam)
+        let daily = minutes(daily: input.dailyMinutes, phase: phase, autoIncrease: input.autoIncrease)
+        let lengths = batchLengths(dailyMinutes: daily)
+        let leads = order(skillShares(count: lengths.count * 7, bands: input.bands, target: input.target))
+        var picker = Picker(lastUsed: input.lastUsed)
+        var days: [DayPlan] = []
+        var turns: [Skill: Int] = [:]
+        var n = 0
+
+        for d in 0..<7 {
+            let date = input.calendar.date(byAdding: .day, value: d, to: input.calendar.startOfDay(for: input.start)) ?? input.start
+            let key = Day.key(date)
+            var steps: [PlanStep] = []
+            for (b, length) in lengths.enumerated() {
+                let lead = leads[n % max(1, leads.count)]
+                let turn = turns[lead, default: 0]
+                turns[lead] = turn + 1
+                steps += batch(index: b, key: key, length: length, lead: lead, turn: turn, dayIndex: d, phase: phase,
+                               input: input, picker: &picker)
+                n += 1
+            }
+            days.append(DayPlan(key: key, steps: steps))
+        }
+        return WeekPlan(start: Day.key(input.start), phase: phase, days: days)
+    }
+
+    private static func batch(index: Int, key: String, length: Int, lead: Skill, turn: Int, dayIndex: Int, phase: StudyPhase,
+                              input: Input, picker: inout Picker) -> [PlanStep] {
+        let c = input.catalog
         var steps: [PlanStep] = []
+        var left = length
 
-        // 1. Words
-        if !content.vocab.isEmpty || !data.customWords.isEmpty {
-            steps.append(PlanStep(id: "\(key)-words", kind: .words, title: "Words",
-                                  detail: "Review due cards and learn new ones", minutes: 5, itemId: nil))
+        func add(_ kind: StepKind, _ title: String, _ detail: String, _ minutes: Int, _ item: String?) {
+            steps.append(PlanStep(id: "\(key)-b\(index)-\(steps.count)-\(kind.rawValue)", kind: kind, title: title, detail: detail,
+                                  minutes: minutes, itemId: item, batch: index))
+            left -= minutes
         }
 
-        // 2. Listening / Reading order, weakest first
-        let order = receptiveOrder(index: index, data: data)
-        let writingDay = index % 3 == 2
+        // Words open the first batch of the day.
+        if index == 0, length >= 20 { add(.words, "Words", "Review due cards and learn new ones", 5, nil) }
 
-        func receptiveStep(_ skill: Skill) -> PlanStep? {
-            switch skill {
-            case .listening:
-                guard let part = next(content.listening.map(\.id), data: data).flatMap(content.part) else { return nil }
-                return PlanStep(id: "\(key)-listening", kind: .listening, title: "Listening · Part \(part.part)",
-                                detail: part.title, minutes: 10, itemId: part.id)
-            default:
-                guard let p = next(content.reading.map(\.id), data: data).flatMap(content.passage) else { return nil }
-                return PlanStep(id: "\(key)-reading", kind: .reading, title: "Reading passage",
-                                detail: p.title, minutes: 20, itemId: p.id)
+        // Main task
+        switch lead {
+        case .listening:
+            let parts = left >= 30 ? 2 : 1
+            for _ in 0..<parts {
+                if let i = picker.next(c.listening) { add(.listening, "Listening · \(i.title)", i.detail, min(10, left), i.id) }
+            }
+        case .reading:
+            if let i = picker.next(c.reading) { add(.reading, "Reading · \(i.title)", i.detail, min(20, left), i.id) }
+        case .writing:
+            // Task 2 carries more marks, so it leads on every second turn. It needs most of a batch.
+            if turn % 2 == 1 || phase == .intensive, left >= 25, let i = picker.next(c.writing2) {
+                add(.writing, "Writing · Task 2", i.detail, min(40, left), i.id)
+            } else if let i = picker.next(c.writing1) {
+                add(.writing, "Writing · Task 1", "\(i.title): \(i.detail)", min(20, left), i.id)
+            }
+        case .speaking:
+            if let i = picker.next(c.speaking2) { add(.speaking, "Speaking · Parts 2 and 3", i.detail, min(12, left), i.id) }
+        }
+
+        // Fill what is left with short work, a different kind each time.
+        var fillers: [StepKind] = [.speaking, .listening, .mistakes, .dictation]
+        if (dayIndex + index) % 2 == 1 { fillers.swapAt(0, 1) }
+        fillers.removeAll { kind in steps.contains { $0.kind == kind } }
+        if input.openMistakes == 0 { fillers.removeAll { $0 == .mistakes } }
+        for kind in fillers {
+            switch kind {
+            case .speaking where left >= 5:
+                if let i = picker.next(c.speaking1) { add(.speaking, "Speaking · Part 1", i.detail, min(6, left), i.id) }
+            case .listening where left >= 10:
+                if let i = picker.next(c.listening) { add(.listening, "Listening · \(i.title)", i.detail, 10, i.id) }
+            case .mistakes where left >= 5:
+                add(.mistakes, "Mistakes", "Look again at questions you missed", 5, nil)
+            case .dictation where left >= 5:
+                add(.dictation, "Dictation", "Hear a sentence, type it exactly", 5, nil)
+            default: break
             }
         }
-
-        func writingStep(task: Int) -> PlanStep? {
-            let ids = content.writing.filter { $0.task == task }.map(\.id)
-            guard let t = next(ids, data: data).flatMap(content.task) else { return nil }
-            return PlanStep(id: "\(key)-writing", kind: .writing, title: "Writing · Task \(task)",
-                            detail: t.topic, minutes: t.minutes, itemId: t.id)
-        }
-
-        func speakingStep() -> PlanStep? {
-            if index % 2 == 0, let t = next(content.speaking.part1.map(\.id), data: data).flatMap(content.topic) {
-                return PlanStep(id: "\(key)-speaking", kind: .speaking, title: "Speaking · Part 1",
-                                detail: t.topic, minutes: 6, itemId: t.id)
-            }
-            if let c = next(content.speaking.part2.map(\.id), data: data).flatMap(content.card) {
-                return PlanStep(id: "\(key)-speaking", kind: .speaking, title: "Speaking · Part 2 + 3",
-                                detail: c.topic, minutes: 9, itemId: c.id)
-            }
-            return nil
-        }
-
-        switch minutes {
-        case ..<20:
-            // Short day: one main block, rotating.
-            let rotation = index % 3
-            if rotation == 0, let s = receptiveStep(order.0) { steps.append(s) }
-            else if rotation == 1, let s = speakingStep() { steps.append(s) }
-            else if let s = receptiveStep(.listening) { steps.append(s) }
-        case ..<40:
-            if writingDay, let w = writingStep(task: 1) { steps.append(w) }
-            else if let s = receptiveStep(order.0) { steps.append(s) }
-            if let s = speakingStep() { steps.append(s) }
-        default:
-            if writingDay, let w = writingStep(task: 2) {
-                steps.append(w)
-            } else {
-                if let s = receptiveStep(order.0) { steps.append(s) }
-                if let s = receptiveStep(order.1) { steps.append(s) }
-            }
-            if let s = speakingStep() { steps.append(s) }
-        }
+        if steps.isEmpty { add(.words, "Words", "Review due cards and learn new ones", min(10, length), nil) }
         return steps
     }
 
-    /// (first, second). The weaker skill comes first on 2 of every 3 days.
-    private static func receptiveOrder(index: Int, data: ProgressData) -> (Skill, Skill) {
-        let l = accuracy(.listening, data: data)
-        let r = accuracy(.reading, data: data)
-        var weaker: Skill? = nil
-        if let l, let r, abs(l - r) >= 0.08 { weaker = l < r ? .listening : .reading }
-        if let weaker {
-            let other: Skill = weaker == .listening ? .reading : .listening
-            return index % 3 == 1 ? (other, weaker) : (weaker, other)
+    /// New items first, then the ones practised longest ago. Remembers what this week already used.
+    private struct Picker {
+        var lastUsed: [String: Date]
+        private var clock: TimeInterval = 0
+
+        init(lastUsed: [String: Date]) { self.lastUsed = lastUsed }
+
+        mutating func next(_ items: [PlanCatalog.Item]) -> PlanCatalog.Item? {
+            let pick = items.first { lastUsed[$0.id] == nil }
+                ?? items.min { (lastUsed[$0.id] ?? .distantPast) < (lastUsed[$1.id] ?? .distantPast) }
+            if let pick {
+                clock += 1
+                lastUsed[pick.id] = Date.distantFuture.addingTimeInterval(clock - 1_000_000)
+            }
+            return pick
         }
-        return index % 2 == 0 ? (.listening, .reading) : (.reading, .listening)
-    }
-
-    private static func accuracy(_ skill: Skill, data: ProgressData) -> Double? {
-        let recent = data.attempts.filter { $0.skill == skill }.sorted { $0.date > $1.date }.prefix(5)
-        let total = recent.reduce(0) { $0 + $1.total }
-        guard total > 0 else { return nil }
-        return Double(recent.reduce(0) { $0 + $1.correct }) / Double(total)
-    }
-
-    /// First item never practised, otherwise the one practised longest ago.
-    private static func next(_ ids: [String], data: ProgressData) -> String? {
-        if let fresh = ids.first(where: { data.lastUsedItems[$0] == nil }) { return fresh }
-        return ids.min { (data.lastUsedItems[$0] ?? .distantPast) < (data.lastUsedItems[$1] ?? .distantPast) }
     }
 }

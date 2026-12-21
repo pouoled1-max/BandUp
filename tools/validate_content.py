@@ -49,8 +49,14 @@ def normalize(raw: str) -> str:
     return " ".join(words)
 
 
+NUMBER_WORDS = set("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen "
+                   "twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million and".split())
+
+
 def counted_words(raw: str) -> int:
-    tokens = raw.replace("\n", " ").split(" ")
+    tokens = raw.replace("\n", " ").replace("-", " ").split(" ") if raw.lower().replace("-", " ").split() and set(raw.lower().replace("-", " ").split()) <= NUMBER_WORDS else raw.replace("\n", " ").split(" ")
+    if set(t.lower() for t in tokens if t) <= NUMBER_WORDS:
+        return 0  # a number written in words counts as a number
     return len([t for t in tokens if t and not all(c.isdigit() or c in ":.,£$%" for c in t)])
 
 
@@ -130,7 +136,7 @@ def check_sets(sets, source_text, label, expect_total):
                     if "______" not in q["prompt"]:
                         warn(f"{qid}: typed question has no ______ gap")
     nums = sorted(numbers)
-    if nums != list(range(1, expect_total + 1)):
+    if expect_total and nums != list(range(1, expect_total + 1)):
         err(f"{label}: question numbers are not 1-{expect_total}: {nums}")
     print(f"{label}: {len(sets)} sets, {len(numbers)} questions")
     if mcq_total:
@@ -139,6 +145,27 @@ def check_sets(sets, source_text, label, expect_total):
             err(f"{label}: correct option is the longest too often ({longest_hits}/{mcq_total})")
     if tfng_counts:
         print(f"  T/F/NG and Y/N/NG answers: {dict(tfng_counts)}")
+
+
+def passage_text(p):
+    return "\n\n".join(x["text"] for x in p["paragraphs"])
+
+
+def script_text(p):
+    return "\n".join(line["text"] for line in p["lines"])
+
+
+MAP_KINDS = {"floor", "room", "desk", "entrance", "grass", "path", "water", "trees", "field", "road", "building", "paved"}
+
+
+def check_map(m, where):
+    if not m.get("summary"):
+        err(f"{where}: map needs a spoken summary for VoiceOver")
+    for s in m["shapes"]:
+        if s["kind"] not in MAP_KINDS:
+            err(f"{where}: unknown map shape {s['kind']}")
+        if s["x"] < 0 or s["y"] < 0 or s["x"] + s["w"] > 100 or s["y"] + s["h"] > m["height"]:
+            err(f"{where}: shape {s} is outside the map")
 
 
 reading = load("reading.json")
@@ -152,7 +179,8 @@ if reading is not None:
         for k in ("id", "title", "topic", "minutes", "paragraphs", "groups"):
             if k not in p:
                 err(f"reading passage missing {k}")
-    check_sets(reading, lambda p: "\n\n".join(x["text"] for x in p["paragraphs"]), "Reading", 40)
+    for t in sorted({p["test"] for p in reading}):
+        check_sets([p for p in reading if p["test"] == t], passage_text, f"Reading test {t}", 40)
     for p in reading:
         words = sum(len(x["text"].split()) for x in p["paragraphs"])
         print(f"  {p['id']} '{p['title']}': {words} words")
@@ -160,12 +188,15 @@ if reading is not None:
 if listening is not None:
     for part in listening:
         for line in part["lines"]:
-            if line["voice"] not in {"narrator", "gb-f", "gb-m", "gb-m2", "gb-f2", "au-f", "au-m", "us-f", "us-m", "ie-f", "ie-m", "za-f", "in-m"}:
+            if line["voice"] not in {"narrator", "gb-f", "gb-m", "gb-m2", "gb-f2", "au-f", "au-m", "us-f", "us-m", "ie-f", "ie-m", "za-f", "in-m", "in-f"}:
                 err(f"{part['id']}: unknown voice {line['voice']}")
-    check_sets(listening, lambda p: "\n".join(l["text"] for l in p["lines"]), "Listening", 40)
-    parts = sorted(p["part"] for p in listening)
-    if parts != [1, 2, 3, 4]:
-        warn(f"listening parts are {parts}")
+    for t in sorted({p["test"] for p in listening}):
+        group = [p for p in listening if p["test"] == t]
+        check_sets(group, script_text, f"Listening test {t}", 40)
+        if sorted(p["part"] for p in group) != [1, 2, 3, 4]:
+            err(f"listening test {t} does not have parts 1-4")
+        for p in group:
+            print(f"  {p['id']} '{p['title']}': {len(script_text(p).split())} words")
 
 if writing is not None:
     ids = Counter(t["id"] for t in writing)
@@ -176,8 +207,12 @@ if writing is not None:
         if t["task"] not in (1, 2):
             err(f"{t['id']}: task must be 1 or 2")
         c = t.get("chart")
-        if t["task"] == 1 and not c:
-            err(f"{t['id']}: Task 1 needs a chart")
+        if t["task"] == 1 and not (c or t.get("process") or t.get("maps")):
+            err(f"{t['id']}: Task 1 needs a chart, process or maps")
+        for m in t.get("maps") or []:
+            check_map(m, t["id"])
+        if not t.get("model"):
+            err(f"{t['id']}: no model answer")
         if c:
             if c["type"] not in ("bar", "line", "pie", "table"):
                 err(f"{t['id']}: chart type {c['type']}")
@@ -215,6 +250,31 @@ if vocab is not None:
             if not v.get(k):
                 err(f"vocab {v.get('word')}: missing {k}")
     print(f"Vocabulary: {len(vocab)} words")
+
+for part in listening or []:
+    for g in part["groups"]:
+        if g.get("map"):
+            check_map(g["map"], part["id"])
+            if {k["key"] for k in g["map"]["markers"]} != {o["key"] for o in g["sharedOptions"]}:
+                err(f"{part['id']}: map letters and options differ")
+
+placement = load("placement.json")
+if placement is not None:
+    check_sets([placement["listening"]], script_text, "Placement listening", 5)
+    check_sets([placement["reading"]], passage_text, "Placement reading", 5)
+
+quotes = load("quotes.json")
+if quotes is not None:
+    for a, b in zip(quotes, quotes[1:]):
+        if a["lang"] == b["lang"]:
+            err("quotes: Arabic and English should take turns")
+    print(f"Quotes: {len(quotes)} days")
+
+LIMITS = {"listening tests": (len({p["test"] for p in listening or []}), 3), "reading passages": (len(reading or []), 3), "writing prompts": (len(writing or []), 10),
+          "speaking sets": (len(speaking["part1"]) + len(speaking["part2"]) if speaking else 0, 30), "words": (len(vocab or []), 200)}
+for name, (have, need) in LIMITS.items():
+    if have < need:
+        err(f"only {have} {name}, need {need}")
 
 for w in warnings:
     print("warning:", w)

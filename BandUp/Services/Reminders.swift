@@ -1,11 +1,17 @@
 import Foundation
 import UserNotifications
 
-/// Local notifications only (they work with SideStore; server push does not).
-/// Schedules the next 14 days so reminders keep coming even if the app is not opened.
+/// Local notifications only (they work with SideStore, server push does not).
+/// Schedules the next 14 days, so reminders keep coming even if the app is not opened.
 enum Reminders {
-    private static let dailyPrefix = "daily-"
-    private static let nudgePrefix = "nudge-"
+    private static let prefixes = ["daily-", "nudge-"]
+
+    struct Planned: Equatable {
+        var id: String
+        var title: String
+        var body: String
+        var fire: DateComponents
+    }
 
     static func requestPermission(_ done: @escaping (Bool) -> Void) {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
@@ -13,54 +19,68 @@ enum Reminders {
         }
     }
 
-    static func reschedule(settings: AppSettings, todayCompleted: Bool) {
-        let center = UNUserNotificationCenter.current()
-        center.getPendingNotificationRequests { pending in
-            let ours = pending.map(\.identifier).filter { $0.hasPrefix(dailyPrefix) || $0.hasPrefix(nudgePrefix) }
-            center.removePendingNotificationRequests(withIdentifiers: ours)
-            guard settings.reminderEnabled else { return }
+    /// Pure, so it can be tested.
+    static func plan(settings: AppSettings, week: WeekPlan?, todayCompleted: Bool, streakSafe: Bool, streak: Int,
+                     now: Date = Date(), calendar cal: Calendar = .current) -> [Planned] {
+        guard settings.reminderEnabled else { return [] }
+        let base = settings.practiceTimes.sorted()
+        var out: [Planned] = []
 
-            let cal = Calendar.current
-            let now = Date()
-            let minutes = settings.sessionMinutes
+        func at(_ day: Date, _ minutes: Int) -> DateComponents {
+            var c = cal.dateComponents([.year, .month, .day], from: day)
+            c.hour = minutes / 60
+            c.minute = minutes % 60
+            return c
+        }
 
-            for offset in 0..<14 {
-                guard let day = cal.date(byAdding: .day, value: offset, to: cal.startOfDay(for: now)) else { continue }
-                let key = Day.key(day)
-                if offset == 0 && todayCompleted { continue }
-
-                // Daily reminder
-                var comps = cal.dateComponents([.year, .month, .day], from: day)
-                comps.hour = settings.reminderHour
-                comps.minute = settings.reminderMinute
-                if let fire = cal.date(from: comps), fire > now {
-                    let c = UNMutableNotificationContent()
-                    c.title = "Today's session is ready"
-                    c.body = "About \(minutes) minutes. Words, practice and you're done."
-                    c.sound = .default
-                    add(center, id: dailyPrefix + key, content: c, comps: comps)
+        for offset in 0..<14 {
+            guard let day = cal.date(byAdding: .day, value: offset, to: cal.startOfDay(for: now)) else { continue }
+            if offset == 0 && todayCompleted { continue }
+            let key = Day.key(day)
+            let batches = week?.day(key)?.batches ?? []
+            // Days that grew since the times were chosen get an extra reminder for each extra batch.
+            var times = base
+            while times.count < batches.count, let last = times.last, last + 90 <= 23 * 60 { times.append(last + 90) }
+            for (i, minutes) in times.enumerated() {
+                let comps = at(day, minutes)
+                guard let fire = cal.date(from: comps), fire > now else { continue }
+                let title: String, body: String
+                if batches.indices.contains(i) {
+                    title = times.count > 1 ? "Batch \(i + 1) is ready" : "Today's batch is ready"
+                    body = "\(batches[i].summary), about \(batches[i].minutes) minutes."
+                } else {
+                    title = "Time to practise"
+                    body = "One batch, about \(min(40, max(10, settings.sessionMinutes))) minutes."
                 }
-
-                // Evening nudge to keep the streak
-                if settings.streakNudge {
-                    var n = comps
-                    let laterHour = max(21, min(settings.reminderHour + 2, 23))
-                    n.hour = laterHour
-                    n.minute = laterHour == settings.reminderHour ? min(settings.reminderMinute + 30, 59) : 30
-                    if let fire = cal.date(from: n), fire > now {
-                        let c = UNMutableNotificationContent()
-                        c.title = "Keep your streak"
-                        c.body = "A short session still counts. Open BandUp and finish today."
-                        c.sound = .default
-                        add(center, id: nudgePrefix + key, content: c, comps: n)
-                    }
+                out.append(Planned(id: "daily-\(key)-\(i)", title: title, body: body, fire: comps))
+            }
+            if settings.streakNudge, !(offset == 0 && streakSafe) {
+                let last = times.last ?? 20 * 60
+                let minutes = min(max(21 * 60 + 30, last + 90), 23 * 60 + 15)
+                let comps = at(day, minutes)
+                if minutes > last, let fire = cal.date(from: comps), fire > now {
+                    let safe = offset == 0 && streak > 1
+                    out.append(Planned(id: "nudge-\(key)", title: safe ? "Keep your \(streak)-day streak" : "Keep your streak",
+                                       body: "One short batch is enough for today.", fire: comps))
                 }
             }
         }
+        return Array(out.prefix(60))   // iOS keeps at most 64
     }
 
-    private static func add(_ center: UNUserNotificationCenter, id: String, content: UNMutableNotificationContent, comps: DateComponents) {
-        let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
-        center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+    static func reschedule(settings: AppSettings, week: WeekPlan?, todayCompleted: Bool, streakSafe: Bool, streak: Int) {
+        let planned = plan(settings: settings, week: week, todayCompleted: todayCompleted, streakSafe: streakSafe, streak: streak)
+        let center = UNUserNotificationCenter.current()
+        center.getPendingNotificationRequests { pending in
+            let ours = pending.map(\.identifier).filter { id in prefixes.contains { id.hasPrefix($0) } }
+            center.removePendingNotificationRequests(withIdentifiers: ours)
+            for p in planned {
+                let c = UNMutableNotificationContent()
+                c.title = p.title
+                c.body = p.body
+                c.sound = .default
+                center.add(UNNotificationRequest(identifier: p.id, content: c, trigger: UNCalendarNotificationTrigger(dateMatching: p.fire, repeats: false)))
+            }
+        }
     }
 }

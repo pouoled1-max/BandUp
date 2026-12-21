@@ -1,0 +1,288 @@
+{
+ "listening": {
+  "id": "place-l",
+  "test": 0,
+  "part": 1,
+  "title": "A message about a study visit",
+  "topic": "Placement",
+  "context": "A college officer leaves a message for a student.",
+  "lines": [
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "Hello, this is Karen Finch from the international office. I'm calling about your study visit to Leeds next month.",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "First, the date. We had you down for the third of June, but the museum is closed that Monday, so we've moved everything to the fifth. That's a Wednesday.",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "You'll be travelling by coach rather than by train, because it's cheaper and it stops right outside the hotel. Please be at the main gate by quarter to eight.",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "Lunch is included, but you'll need some money for dinner. We suggest about fifteen pounds. And do bring your student card. Without it, the museum will charge you the full price.",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "One last thing. Several people have asked whether they can take photographs. The museum has no objection in principle, but some of the older documents are damaged by light, so you mustn't use a flash. If you have any questions, it's best to email me, since I'm rarely at my desk this week.",
+    "pause": null
+   }
+  ],
+  "groups": [
+   {
+    "kind": "Note Completion",
+    "style": "text",
+    "instructions": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "wordLimit": 1,
+    "sharedOptions": null,
+    "map": null,
+    "questions": [
+     {
+      "id": "place-l-q1",
+      "number": 1,
+      "prompt": "New date of visit: ______ June",
+      "options": null,
+      "answers": [
+       "5",
+       "5th",
+       "fifth",
+       "five"
+      ],
+      "explanation": "The visit was moved from the third to the fifth.",
+      "evidence": "so we've moved everything to the fifth"
+     },
+     {
+      "id": "place-l-q2",
+      "number": 2,
+      "prompt": "Travel by ______",
+      "options": null,
+      "answers": [
+       "coach",
+       "bus"
+      ],
+      "explanation": "It is cheaper than the train.",
+      "evidence": "You'll be travelling by coach rather than by train"
+     },
+     {
+      "id": "place-l-q3",
+      "number": 3,
+      "prompt": "Bring: a student ______",
+      "options": null,
+      "answers": [
+       "card"
+      ],
+      "explanation": "Without it, you pay the full price.",
+      "evidence": "do bring your student card"
+     }
+    ]
+   },
+   {
+    "kind": "Multiple Choice",
+    "style": "choice",
+    "instructions": "Choose the correct answer.",
+    "wordLimit": null,
+    "sharedOptions": null,
+    "map": null,
+    "questions": [
+     {
+      "id": "place-l-q4",
+      "number": 4,
+      "prompt": "What does the speaker say about photographs?",
+      "options": [
+       {
+        "key": "A",
+        "text": "They are not allowed anywhere in the museum."
+       },
+       {
+        "key": "B",
+        "text": "They are allowed if visitors do not use a flash."
+       },
+       {
+        "key": "C",
+        "text": "Visitors must ask for permission before they take one."
+       }
+      ],
+      "answers": [
+       "B"
+      ],
+      "explanation": "There is no objection in principle, but a flash is not allowed.",
+      "evidence": "so you mustn't use a flash"
+     },
+     {
+      "id": "place-l-q5",
+      "number": 5,
+      "prompt": "How should students contact Karen?",
+      "options": [
+       {
+        "key": "A",
+        "text": "by email"
+       },
+       {
+        "key": "B",
+        "text": "by phone"
+       },
+       {
+        "key": "C",
+        "text": "in person at her office"
+       }
+      ],
+      "answers": [
+       "A"
+      ],
+      "explanation": "She is rarely at her desk this week.",
+      "evidence": "it's best to email me, since I'm rarely at my desk this week"
+     }
+    ]
+   }
+  ]
+ },
+ "reading": {
+  "id": "place-r",
+  "test": 0,
+  "title": "The Price of a Quick Answer",
+  "subtitle": null,
+  "topic": "Placement",
+  "minutes": 20,
+  "paragraphs": [
+   {
+    "label": null,
+    "text": "Two hundred years ago, a question about a distant city might have taken months to answer. Today it takes seconds. It would be natural to suppose that such easy access to facts has made us better informed, and in many respects it has. Yet some psychologists have suggested that it also changes how we remember. In one series of experiments, people who believed that a piece of information had been saved on a computer were less likely to recall the information itself, although they were often able to say where it had been stored."
+   },
+   {
+    "label": null,
+    "text": "This need not be a cause for alarm. People have always relied on others to remember things for them: a husband may know the family's birthdays while his wife knows when the bills are due. What is new is the scale. A more serious concern is that finding an answer can easily be mistaken for understanding it. Volunteers who had just used the internet to look up one topic went on to overestimate their knowledge of quite different topics, which they had not looked up at all. The ease of the search, it seems, had been confused with the depth of their own learning."
+   }
+  ],
+  "groups": [
+   {
+    "kind": "True / False / Not Given",
+    "style": "choice",
+    "instructions": "Do the statements agree with the information in the passage?",
+    "wordLimit": null,
+    "sharedOptions": [
+     {
+      "key": "TRUE",
+      "text": "TRUE"
+     },
+     {
+      "key": "FALSE",
+      "text": "FALSE"
+     },
+     {
+      "key": "NOT GIVEN",
+      "text": "NOT GIVEN"
+     }
+    ],
+    "map": null,
+    "questions": [
+     {
+      "id": "place-r-q1",
+      "number": 1,
+      "prompt": "In the experiments, people often remembered where information was stored.",
+      "options": null,
+      "answers": [
+       "TRUE"
+      ],
+      "explanation": "They \"were often able to say where it had been stored\".",
+      "evidence": "they were often able to say where it had been stored"
+     },
+     {
+      "id": "place-r-q2",
+      "number": 2,
+      "prompt": "The writer believes that relying on others to remember facts is a modern habit.",
+      "options": null,
+      "answers": [
+       "FALSE"
+      ],
+      "explanation": "\"People have always relied on others to remember things for them.\"",
+      "evidence": "People have always relied on others to remember things for them"
+     },
+     {
+      "id": "place-r-q3",
+      "number": 3,
+      "prompt": "Older volunteers used the internet less than younger ones.",
+      "options": null,
+      "answers": [
+       "NOT GIVEN"
+      ],
+      "explanation": "The age of the volunteers is not mentioned.",
+      "evidence": "Volunteers who had just used the internet"
+     }
+    ]
+   },
+   {
+    "kind": "Multiple Choice",
+    "style": "choice",
+    "instructions": "Choose the correct answer.",
+    "wordLimit": null,
+    "sharedOptions": null,
+    "map": null,
+    "questions": [
+     {
+      "id": "place-r-q4",
+      "number": 4,
+      "prompt": "What worries the writer most?",
+      "options": [
+       {
+        "key": "A",
+        "text": "Families no longer share the job of remembering important dates."
+       },
+       {
+        "key": "B",
+        "text": "Information saved on computers is often inaccurate."
+       },
+       {
+        "key": "C",
+        "text": "People may think they understand more than they do."
+       }
+      ],
+      "answers": [
+       "C"
+      ],
+      "explanation": "\"Finding an answer can easily be mistaken for understanding it.\"",
+      "evidence": "finding an answer can easily be mistaken for understanding it"
+     },
+     {
+      "id": "place-r-q5",
+      "number": 5,
+      "prompt": "After looking up one topic, the volunteers",
+      "options": [
+       {
+        "key": "A",
+        "text": "felt too confident about unrelated subjects."
+       },
+       {
+        "key": "B",
+        "text": "remembered that topic for longer than expected."
+       },
+       {
+        "key": "C",
+        "text": "wanted to learn about several other topics."
+       }
+      ],
+      "answers": [
+       "A"
+      ],
+      "explanation": "They overestimated their knowledge of other topics.",
+      "evidence": "went on to overestimate their knowledge of quite different topics"
+     }
+    ]
+   }
+  ]
+ },
+ "writingPrompt": "Some people prefer to study in the morning, while others work better at night. Which do you prefer, and why? Give at least two reasons.",
+ "writingMinWords": 80,
+ "writingMinutes": 8,
+ "speakingPrompt": "Describe a subject you enjoy studying. Say what it is, how you became interested in it, and why it matters to you.",
+ "speakingSeconds": 60
+}

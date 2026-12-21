@@ -1,0 +1,19 @@
+@part place-l | 0 | 1 | A message about a study visit | Placement | A college officer leaves a message for a student.
+gb-f Officer: Hello, this is Karen Finch from the international office. I'm calling about your study visit to Leeds next month.
+gb-f Officer: First, the date. We had you down for the third of June, but the museum is closed that Monday, so we've moved everything to the fifth. That's a Wednesday.
+gb-f Officer: You'll be travelling by coach rather than by train, because it's cheaper and it stops right outside the hotel. Please be at the main gate by quarter to eight.
+gb-f Officer: Lunch is included, but you'll need some money for dinner. We suggest about fifteen pounds. And do bring your student card. Without it, the museum will charge you the full price.
+gb-f Officer: One last thing. Several people have asked whether they can take photographs. The museum has no objection in principle, but some of the older documents are damaged by light, so you mustn't use a flash. If you have any questions, it's best to email me, since I'm rarely at my desk this week.
+@group Note Completion | text | 1 | Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.
+1 | New date of visit: ______ June | 5 / 5th / fifth / five | The visit was moved from the third to the fifth. | so we've moved everything to the fifth
+2 | Travel by ______ | coach / bus | It is cheaper than the train. | You'll be travelling by coach rather than by train
+3 | Bring: a student ______ | card | Without it, you pay the full price. | do bring your student card
+@group Multiple Choice | choice | | Choose the correct answer.
+4 | What does the speaker say about photographs? | B | There is no objection in principle, but a flash is not allowed. | so you mustn't use a flash
+A) They are not allowed anywhere in the museum.
+B) They are allowed if visitors do not use a flash.
+C) Visitors must ask for permission before they take one.
+5 | How should students contact Karen? | A | She is rarely at her desk this week. | it's best to email me, since I'm rarely at my desk this week
+A) by email
+B) by phone
+C) in person at her office

@@ -1,0 +1,208 @@
+@part lt3-1 | 3 | 1 | Renting a van | Daily life | A woman phones a hire company to rent a van for moving house.
+N15: Part one. You will hear a woman phoning a hire company to rent a van. First, you have some time to look at questions one to six.
+N1: Now listen carefully and answer questions one to six.
+gb-m Agent: Kingsway Van Hire, good morning.
+us-f Woman: Hello. I'm moving house next month, and I'd like to rent a van, please.
+gb-m Agent: Certainly. What size were you thinking of? We have small, medium and large.
+us-f Woman: I've got a one-bedroom apartment. I thought a small one might do.
+gb-m Agent: Have you got any large furniture? A sofa, for example?
+us-f Woman: Yes, a sofa, and a double bed.
+gb-m Agent: Then I'd recommend the medium. A sofa won't fit in the small one.
+us-f Woman: OK, medium it is.
+gb-m Agent: And what date is that for?
+us-f Woman: I get the keys on Friday the eighteenth, but I won't be moving until the Saturday, so that's the nineteenth of May.
+gb-m Agent: The nineteenth. That's fine. Is that just for the one day?
+us-f Woman: Could I keep it until Sunday evening? It'll take me a while to unload everything.
+gb-m Agent: Of course. So that's two days. The price is sixty-five pounds a day, but at weekends there's a special offer: two days for a hundred and ten pounds.
+us-f Woman: A hundred and ten for the weekend. That's great. Does that include fuel?
+gb-m Agent: No, the van comes with a full tank, and you fill it up before you bring it back. But insurance is included in the price.
+us-f Woman: Good. That was going to be my next question.
+gb-m Agent: Now, could I take your name?
+us-f Woman: It's Rachel Whitlock. That's W, H, I, T, L, O, C, K.
+gb-m Agent: Thank you. And how long have you had your driving licence? You need to have held it for at least two years.
+us-f Woman: Oh, much longer than that. I've had it for nine years.
+gb-m Agent: Perfect.
+N15: Before you hear the rest of the conversation, you have some time to look at questions seven to ten.
+N1: Now listen and answer questions seven to ten.
+gb-m Agent: Would you like to add any extra equipment? Most people who are moving take a trolley.
+us-f Woman: What's that for exactly?
+gb-m Agent: It's for heavy things, like a fridge or a washing machine. It's eight pounds.
+us-f Woman: Yes, I'll definitely need that. What about blankets, to stop the furniture getting scratched?
+gb-m Agent: You'll find a set of blankets in every van, at no extra cost.
+us-f Woman: Excellent. And boxes?
+gb-m Agent: We sell those, but to be honest, the supermarket will usually give them to you for nothing.
+us-f Woman: That's a good tip, thank you. So, just the trolley. Where do I collect the van?
+gb-m Agent: Not from this office, I'm afraid. We're on the High Street, and there's no parking. The vans are kept at our depot on Mill Lane, behind the hospital.
+us-f Woman: Mill Lane. I know it. And what time can I pick it up?
+gb-m Agent: The depot opens at half past seven, but it's always busy then. If you come at eight, you won't have to wait.
+us-f Woman: Eight o'clock, then. And do I pay now?
+gb-m Agent: We just take a deposit of fifty pounds today, and you'll get that back when you return the van. You pay the rest when you collect it.
+us-f Woman: That's fine. I'll give you my card number.
+N1: That is the end of part one.
+@group Form Completion | text | 2 | Complete the booking form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.
+1 | Size of van: ______ | medium | A sofa won't fit in the small van, so she takes the medium. | OK, medium it is.
+2 | Start date: Saturday ______ May | 19 / 19th / nineteenth / nineteen | She gets the keys on the 18th but moves on the 19th. | so that's the nineteenth of May
+3 | Total price for the weekend: £ ______ | 110 / hundred and ten / one hundred and ten | £65 is the price for a single day. The weekend offer is £110. | two days for a hundred and ten pounds
+4 | Included in the price: ______ | insurance | Fuel is not included, but insurance is. | insurance is included in the price
+5 | Name: Rachel ______ | Whitlock | The name is spelled W-H-I-T-L-O-C-K. | That's W, H, I, T, L, O, C, K.
+6 | Has had a driving licence for ______ years | 9 / nine | Two years is the minimum. She has had hers for nine. | I've had it for nine years.
+@group Multiple Choice | choice | | Choose the correct letter, A, B or C.
+7 | What extra equipment does the woman decide to rent? | B | Blankets are free and she can get boxes elsewhere, "so, just the trolley". | So, just the trolley.
+A) a set of blankets for the furniture
+B) a trolley
+C) some boxes
+8 | Where will she collect the van? | C | The office is on the High Street, but the vans are at the depot. | The vans are kept at our depot on Mill Lane
+A) from the office in the High Street
+B) from the hospital car park
+C) from a depot in Mill Lane
+9 | What time does she agree to arrive? | A | The depot opens at 7.30, but it is busy then. | Eight o'clock, then.
+A) 8.00
+B) 7.30
+C) 8.30
+10 | What must she pay today? | A | A £50 deposit now; the rest is paid at collection. | We just take a deposit of fifty pounds today
+A) a deposit
+B) the full cost of the rental
+C) half of the price
+
+@part lt3-2 | 3 | 2 | The Greenfield food festival | Community | An organiser gives information about a weekend food festival in a park.
+N15: Part two. You will hear a local radio interview with the organiser of a food festival. First, you have some time to look at questions eleven to fifteen.
+N1: Now listen carefully and answer questions eleven to fifteen.
+gb-f Presenter: With me this morning is Marcus Bell, who's organising this year's Greenfield food festival. Marcus, it's the festival's tenth birthday, isn't it?
+gb-m Marcus: It is, and it's grown a lot. It began as a small farmers' market with just six stalls. Then a local chef offered to give a cooking lesson, two hundred people turned up, and we realised we had something bigger on our hands.
+gb-f Presenter: And what's different this year?
+gb-m Marcus: Well, the music stage is back, as always. The big change is that we've moved from September to June. We had heavy rain three years running, and we couldn't face a fourth.
+gb-f Presenter: Very wise. And what about tickets?
+gb-m Marcus: Entry used to be free, but costs have gone up, so we now charge five pounds for adults. Children under twelve still get in for nothing. If you buy online before Friday, it's four pounds instead of five.
+gb-f Presenter: I hear you're trying to cut down on rubbish.
+gb-m Marcus: We are. Last year we recycled a lot of plastic, but we'd rather not have it at all. So this year, food will be served on plates that you return afterwards. You pay a pound when you get your food, and you get it back with the plate.
+gb-f Presenter: And how should people get there?
+gb-m Marcus: Please don't drive if you can help it. The car park only has eighty spaces, and those are mostly for disabled visitors. The railway station is a long walk away, but there'll be a free bus from the town hall every fifteen minutes.
+N15: Before you hear the rest of the interview, you have some time to look at the map and questions sixteen to twenty.
+N1: Now listen and answer questions sixteen to twenty.
+gb-f Presenter: Could you tell us where everything is? People can follow this on the map on our website.
+gb-m Marcus: Sure. You come in through the main gate, which is on the south side of the park, at the bottom of the map. The main path runs straight up from there to the lake in the middle.
+gb-m Marcus: The cooking school is the first thing you'll see. It's just inside the gate, on the left of the main path.
+gb-m Marcus: The street food stalls are the most popular part, so we've given them the most space. Go up to the lake and turn right. They're on the east side, between the lake and the edge of the park.
+gb-m Marcus: The music stage is on the far side of the lake. It's directly north of the water, so the sound carries across nicely.
+gb-m Marcus: For families, the children's area is in the north-west corner of the park. It's under the trees, so there's plenty of shade.
+gb-m Marcus: And the farmers' market, where it all began, is on the west side, between the lake and the edge of the park. So it's straight across the water from the street food.
+gb-f Presenter: Wonderful. Marcus, thank you very much.
+N1: That is the end of part two.
+@group Multiple Choice | choice | | Choose the correct letter, A, B or C.
+11 | The festival began as | A | It started with six market stalls. The cooking lesson came later. | It began as a small farmers' market
+A) a market for local farmers.
+B) a cooking lesson by a chef.
+C) an outdoor music event.
+12 | What is new this year? | C | The stage returns "as always". The date is the big change. | we've moved from September to June
+A) There will be live music.
+B) There will be more food stalls than before.
+C) It will be held in a different month.
+13 | How much does an adult ticket cost if you buy it online before Friday? | B | The full price is £5, reduced to £4 online. | it's four pounds instead of five
+A) nothing
+B) £4
+C) £5
+14 | How is the festival reducing waste this year? | A | They recycled plastic last year. This year the plates are returned. | food will be served on plates that you return afterwards
+A) by using plates that can be returned
+B) by recycling all plastic plates and cups
+C) by asking visitors to bring their own plates
+15 | What is the best way to reach the festival? | C | Parking is limited and the station is a long walk away. | there'll be a free bus from the town hall every fifteen minutes
+A) by car
+B) by train
+C) by bus
+@group Map Labelling | select | | Label the map below. Choose the correct letter, A–G, for each place.
+@map park
+@opts A=A;B=B;C=C;D=D;E=E;F=F;G=G
+16 | cooking school | B | Just inside the gate, on the left of the main path. | It's just inside the gate, on the left of the main path.
+17 | street food stalls | F | Turn right at the lake: the east side. | They're on the east side, between the lake and the edge of the park.
+18 | music stage | D | Directly north of the lake, on the far side from the gate. | It's directly north of the water
+19 | children's area | C | The north-west corner, top left on the map. | the children's area is in the north-west corner of the park
+20 | farmers' market | A | On the west side, across the water from the street food. | is on the west side, between the lake and the edge of the park
+
+@part lt3-3 | 3 | 3 | Choosing a case study | Business | Two business students, Hannah and Omar, plan a case study on a bicycle company.
+N15: Part three. You will hear two business students, Hannah and Omar, planning a case study about a bicycle company. First, you have some time to look at questions twenty-one to twenty-five.
+N1: Now listen carefully and answer questions twenty-one to twenty-five.
+gb-f Hannah: Omar, have you got a minute? We need to agree on the company for our case study.
+us-m Omar: Sure. I've been reading about that bicycle company, Pedalworks. I think it's perfect.
+gb-f Hannah: I thought you wanted to do a big international brand.
+us-m Omar: I did, but everybody chooses those. And with a big brand, you can only use what they publish. Pedalworks is twenty minutes from here, and the owner has agreed to talk to us.
+gb-f Hannah: Oh, that makes a real difference. OK, I'm convinced. So what's the story?
+us-m Omar: It started in nineteen ninety-eight as a repair shop. For years they made a small profit fixing bikes. Then, about ten years ago, sales of cheap bikes on the internet nearly finished them off.
+gb-f Hannah: Because people stopped repairing their old bikes?
+us-m Omar: Exactly. It was cheaper to buy a new one. So the owner did something unusual. She didn't cut her prices, and she didn't open more shops. She started building electric cargo bikes for businesses.
+gb-f Hannah: Like the ones the bakery uses for deliveries?
+us-m Omar: That's one of theirs. Now about seventy per cent of what they earn comes from companies, not from ordinary cyclists.
+gb-f Hannah: That's a big change. So was it the product that made the difference?
+us-m Omar: That's what I assumed. But when I spoke to the owner on the phone, she said other firms make similar bikes, and some are better. What companies really pay for is the service. If a bike breaks down, someone comes to fix it the same day.
+gb-f Hannah: So her old repair business turned out to be her biggest strength. I like that. That should be the centre of our case study.
+us-m Omar: I agree. What are you worried about? You've got that look.
+gb-f Hannah: It's the word limit. We've only got two thousand words, and there's so much here. I don't think finding information will be a problem. It's what to leave out.
+N15: Before you hear the rest of the conversation, you have some time to look at questions twenty-six to thirty.
+N1: Now listen and answer questions twenty-six to thirty.
+us-m Omar: Let's go through the sections, then. What about the company's history?
+gb-f Hannah: Keep it very short. One paragraph is enough. The reader only needs the basic facts.
+us-m Omar: OK. And the market? You know, who their competitors are?
+gb-f Hannah: I think a table would be best for that. We can compare four or five firms without using many words.
+us-m Omar: Good idea. Then there's the interview with the owner. I've written twelve questions.
+gb-f Hannah: Can we send them to Doctor Ellis first? He offered to check them, and he's done hundreds of interviews.
+us-m Omar: Fine, I'll email them to him tonight. What about the financial results?
+gb-f Hannah: Has the owner given us any figures?
+us-m Omar: Not yet. She has to ask her accountant. So we'll have to leave that section until later.
+gb-f Hannah: That's all right. We've got three weeks. And the last section, the recommendations?
+us-m Omar: I'm not sure we should write that separately. Could we each do our own list first, and then see where we agree?
+gb-f Hannah: Yes, let's do that. We'll compare our ideas next Thursday.
+N1: That is the end of part three.
+@group Multiple Choice | choice | | Choose the correct letter, A, B or C.
+21 | Omar suggests Pedalworks mainly because | B | With big brands you can only use published information, but this owner will talk to them. | the owner has agreed to talk to us
+A) it is a well-known international brand.
+B) the owner is willing to be interviewed.
+C) no other students have ever heard of it.
+22 | About ten years ago, the company was in trouble because | C | Cheap bikes sold online made repairs less attractive. | sales of cheap bikes on the internet nearly finished them off
+A) its repair prices had become too high.
+B) a larger repair shop opened nearby.
+C) people were buying cheap bikes online.
+23 | How did the owner respond? | A | She didn't cut prices or open more shops. | She started building electric cargo bikes for businesses.
+A) She created a new product for businesses.
+B) She reduced her prices to attract customers.
+C) She opened more shops in other towns.
+24 | According to the owner, companies choose Pedalworks because of | B | Other firms make similar or better bikes. Companies pay for service. | What companies really pay for is the service.
+A) the design of its bikes.
+B) its repair service.
+C) its low prices.
+25 | What is Hannah concerned about? | C | She has plenty of information. The problem is what to leave out. | It's the word limit.
+A) finding enough information
+B) getting on with the owner
+C) keeping to the word limit
+@group Matching | select | | What do the students decide about each section? Choose FIVE answers from the list, A–G.
+@opts A=present it as a table;B=ask an expert to check it;C=make their own lists first;D=wait for more information;E=keep it brief;F=remove it completely;G=add photographs to it
+26 | the company's history | E | One paragraph is enough. | Keep it very short.
+27 | the market | A | They can compare several firms without many words. | I think a table would be best for that.
+28 | the interview questions | B | Doctor Ellis has done hundreds of interviews and will check them. | Can we send them to Doctor Ellis first?
+29 | the financial results | D | The owner has to ask her accountant, so they must wait. | we'll have to leave that section until later
+30 | the recommendations | C | Each student makes a list and then they compare. | Could we each do our own list first
+
+@part lt3-4 | 3 | 4 | The psychology of waiting | Psychology | Part of a lecture in a business psychology course.
+N20: Part four. You will hear part of a lecture about the psychology of queues. First, you have some time to look at questions thirty-one to forty.
+N1: Now listen carefully and answer questions thirty-one to forty.
+gb-f Lecturer: Today we're going to look at something we all do and nearly all dislike: waiting in a queue. It may sound like a small subject, but for shops, hospitals and airports it matters a great deal, because it affects how customers feel about the whole service.
+gb-f Lecturer: The first thing to understand is that there's a difference between how long people wait and how long they think they wait. In surveys, people usually guess that they've waited longer than they really have. So a business can improve things in two ways: by making the wait shorter, or by making it feel shorter.
+gb-f Lecturer: There's a well-known story about an airport in Houston. Passengers complained about waiting for their luggage. Managers hired more staff, and the wait fell to eight minutes, but the complaints continued. So they tried something else. They moved the arrival gates further away, so that passengers had to walk for six minutes before they reached the baggage hall. The complaints almost disappeared.
+gb-f Lecturer: What does this tell us? That time when we're busy passes more quickly than time when we have nothing to do. Walking feels better than standing still.
+gb-f Lecturer: The same idea explains why there are often mirrors beside lifts in tall buildings. People look at themselves, or at each other, and they hardly notice the delay.
+gb-f Lecturer: The second principle is uncertainty. A wait of unknown length feels much longer than one we can predict. That's why many stations have screens showing when the next train will arrive. The train doesn't come any sooner, but passengers feel calmer.
+gb-f Lecturer: Some theme parks go a step further. The signs in their queues show a time that's a little too long. If the sign says forty minutes and you reach the front in thirty, you feel pleased, even though you've been standing there for half an hour.
+gb-f Lecturer: The third principle, and perhaps the strongest, is fairness. People become angry when somebody who arrived after them is served before them. This is the main advantage of the single line that you see in banks and post offices, where one queue leads to several counters. It isn't always faster, but nobody can choose the wrong line.
+gb-f Lecturer: Of course, there are situations in which people accept an unfair queue. In a hospital emergency department, patients with serious injuries are seen first, and most people agree with that, as long as someone explains the reason. Without an explanation, they become impatient very quickly.
+gb-f Lecturer: Finally, the end of the wait matters more than the beginning. If a slow queue suddenly speeds up in the last few minutes, people remember the experience as a positive one. Our memory of an event depends heavily on how it finishes.
+gb-f Lecturer: So what's happening now? Many businesses are trying to remove the physical queue altogether. Customers join a virtual queue on their phone and receive a message when it's their turn. But research on this is still at an early stage, and there's some evidence that people check their phones so often that they feel they're still waiting.
+N1: That is the end of part four.
+@group Note Completion | text | 1 | Complete the notes below. Write ONE WORD ONLY for each answer.
+31 | People usually think they have waited ______ than they really have. | longer | In surveys, people guess that the wait was longer than it was. | people usually guess that they've waited longer than they really have
+32 | Houston airport: passengers complained about waiting for their ______. | luggage / baggage | "Passengers complained about waiting for their luggage." | Passengers complained about waiting for their luggage.
+33 | Solution: passengers had to ______ for six minutes. | walk | The gates were moved further away. | passengers had to walk for six minutes
+34 | Many tall buildings have ______ next to the lifts. | mirrors | They keep people busy, so the delay is less noticeable. | there are often mirrors beside lifts in tall buildings
+35 | Stations use ______ to show when trains will arrive. | screens | They reduce uncertainty. | many stations have screens showing when the next train will arrive
+36 | Theme parks may show a waiting time that is too ______. | long | Visitors are pleased when the real wait is shorter than the sign. | show a time that's a little too long
+37 | The strongest principle is ______. | fairness | "The third principle, and perhaps the strongest, is fairness." | The third principle, and perhaps the strongest, is fairness.
+38 | Hospital patients accept waiting if they are given a ______. | reason | Most people agree "as long as someone explains the reason". | as long as someone explains the reason
+39 | The ______ of a wait has the greatest effect on how we remember it. | end | "The end of the wait matters more than the beginning." | the end of the wait matters more than the beginning
+40 | Some customers now join a ______ queue on their phone. | virtual | They receive a message when it is their turn. | Customers join a virtual queue on their phone

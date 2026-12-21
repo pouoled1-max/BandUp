@@ -15,7 +15,7 @@ struct ReadingSessionView: View {
     @State private var now = Date()
     @State private var confirmSubmit = false
     @State private var confirmQuit = false
-    @State private var addedWord: String?
+    @State private var picked: PickedWord?
 
     private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     private var limit: TimeInterval { TimeInterval(passage.minutes * 60) }
@@ -54,16 +54,7 @@ struct ReadingSessionView: View {
             Button("Leave without saving", role: .destructive) { dismiss() }
             Button("Stay", role: .cancel) {}
         }
-        .overlay(alignment: .bottom) {
-            if let word = addedWord {
-                Text("“\(word)” added to Words")
-                    .font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, 16).padding(.vertical, 10)
-                    .background(.thinMaterial, in: Capsule())
-                    .padding(.bottom, 24)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
-            }
-        }
+        .sheet(item: $picked) { WordSheet(picked: $0, hideMeaning: sheet.mode == .test && isRunning) }
         .onAppear(perform: screenshotSetup)
     }
 
@@ -84,6 +75,7 @@ struct ReadingSessionView: View {
                 Menu {
                     Button("Clear my highlights", systemImage: "eraser") { progress.clearHighlights(passage.id) }
                 } label: { Image(systemName: "ellipsis.circle") }
+                    .accessibilityLabel("Options")
             }
         }
     }
@@ -94,14 +86,12 @@ struct ReadingSessionView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(passage.topic.uppercased()).font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
+                    Text("TEST \(passage.test ?? 1) · \(passage.topic.uppercased())").font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
                     Text(passage.title).font(.title2.weight(.bold))
                     if let s = passage.subtitle { Text(s).foregroundStyle(.secondary) }
                     Text("\(passage.questions.count) questions · \(passage.minutes) min")
                         .font(.subheadline).foregroundStyle(.secondary)
-                    HStack {
-                        ForEach(Array(Set(passage.groups.map(\.kind))).sorted(), id: \.self) { Tag(text: $0) }
-                    }
+                    FlowTags(tags: passage.groups.map(\.kind))
                 }
                 .card()
                 ModePicker { mode in start(mode) }
@@ -109,7 +99,7 @@ struct ReadingSessionView: View {
                     Text("Last time: \(last.correct)/\(last.total) · \(last.date.formatted(date: .abbreviated, time: .omitted))")
                         .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
                 }
-                Text("Tip: select any word in the passage to look it up, highlight it, or add it to your Words.")
+                Text("Tap a word in the passage to save it to your Words. Press and hold to select and highlight.")
                     .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
             }
             .padding(16)
@@ -138,17 +128,10 @@ struct ReadingSessionView: View {
             .padding(.vertical, 8)
 
             ZStack {
-                PassageTextView(
-                    passage: passage,
-                    highlights: progress.highlights(passage.id),
-                    evidence: [],
-                    onHighlight: { progress.addHighlight($0, passageId: passage.id) },
-                    onAddWord: { word, context in
-                        progress.addCustomWord(word, context: context)
-                        withAnimation { addedWord = word }
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) { withAnimation { addedWord = nil } }
-                    }
-                )
+                WordTextView(text: PassageRenderer.render(passage, highlights: progress.highlights(passage.id)),
+                             scrolls: true,
+                             onHighlight: { progress.addHighlight($0, passageId: passage.id) },
+                             onTapWord: { picked = $0 })
                 .opacity(pane == 0 ? 1 : 0)
                 .allowsHitTesting(pane == 0)
 
@@ -184,9 +167,12 @@ struct ReadingSessionView: View {
     }
 
     private func screenshotSetup() {
-        guard let shot = Screenshot.current else { return }
-        if shot == "reading" {
+        guard let shot = Screenshot.current, case .intro = phase else { return }
+        if shot == "reading" || shot == "reading-word" {
             start(.practice)
+            if shot == "reading-word" {
+                picked = PickedWord(word: "evaporation", sentence: "Because the water travels under the surface, very little of it is lost to evaporation, even in the hottest months.")
+            }
         } else if shot == "reading-review" {
             start(.test)
             for (i, q) in passage.questions.enumerated() where i % 4 != 1 {
@@ -222,52 +208,26 @@ struct ModePicker: View {
     }
 }
 
-// MARK: - Passage text (UIKit for selection, Look Up, highlights)
-
-struct PassageTextView: UIViewRepresentable {
-    let passage: ReadingPassage
-    let highlights: [NSRange]
-    let evidence: [String]
-    var onHighlight: (NSRange) -> Void
-    var onAddWord: (String, String) -> Void
-
-    func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
-
-    func makeUIView(context: Context) -> UITextView {
-        let tv = UITextView()
-        tv.isEditable = false
-        tv.isSelectable = true
-        tv.backgroundColor = .clear
-        tv.textContainerInset = UIEdgeInsets(top: 12, left: 14, bottom: 60, right: 14)
-        tv.delegate = context.coordinator
-        tv.attributedText = Self.render(passage, highlights: highlights, evidence: evidence)
-        context.coordinator.signature = signature
-        return tv
+/// Small labels that wrap onto new lines.
+struct FlowTags: View {
+    let tags: [String]
+    var body: some View {
+        var seen = Set<String>()
+        let unique = tags.filter { seen.insert($0).inserted }
+        return VStack(alignment: .leading, spacing: 6) {
+            ForEach(unique, id: \.self) { Tag(text: $0) }
+        }
+        .padding(.top, 2)
     }
+}
 
-    func updateUIView(_ tv: UITextView, context: Context) {
-        context.coordinator.parent = self
-        guard context.coordinator.signature != signature else { return }
-        context.coordinator.signature = signature
-        let offset = tv.contentOffset
-        tv.attributedText = Self.render(passage, highlights: highlights, evidence: evidence)
-        tv.selectedRange = NSRange(location: 0, length: 0)
-        tv.layoutIfNeeded()
-        tv.setContentOffset(offset, animated: false)
-    }
-
-    private var signature: String {
-        passage.id + highlights.map { "\($0.location):\($0.length)" }.joined(separator: ",") + evidence.joined()
-    }
-
-    static func render(_ p: ReadingPassage, highlights: [NSRange], evidence: [String]) -> NSAttributedString {
+enum PassageRenderer {
+    static func render(_ p: ReadingPassage, highlights: [NSRange]) -> NSAttributedString {
         let accent = UIColor(named: "AccentColor") ?? .systemTeal
-        let bodyDescriptor = UIFontDescriptor.preferredFontDescriptor(withTextStyle: .body).withDesign(.serif)
-            ?? UIFontDescriptor.preferredFontDescriptor(withTextStyle: .body)
-        let body = UIFont(descriptor: bodyDescriptor, size: 0)
+        let descriptor = UIFontDescriptor.preferredFontDescriptor(withTextStyle: .body)
+        let body = UIFont(descriptor: descriptor.withDesign(.serif) ?? descriptor, size: 0)
         let titleFont = UIFont.preferredFont(forTextStyle: .title2).withWeight(.bold)
         let labelFont = UIFont.preferredFont(forTextStyle: .body).withWeight(.bold)
-
         let para = NSMutableParagraphStyle()
         para.lineSpacing = 5
         para.paragraphSpacing = 14
@@ -285,61 +245,9 @@ struct PassageTextView: UIViewRepresentable {
             let end = i == p.paragraphs.count - 1 ? "" : "\n"
             out.append(NSAttributedString(string: paragraph.text + end, attributes: [.font: body, .foregroundColor: UIColor.label, .paragraphStyle: para]))
         }
-
-        let length = out.length
-        for r in highlights where r.location >= 0 && r.location + r.length <= length {
+        for r in highlights where r.location >= 0 && r.location + r.length <= out.length {
             out.addAttribute(.backgroundColor, value: UIColor.systemYellow.withAlphaComponent(0.35), range: r)
         }
-        let ns = out.string as NSString
-        for e in evidence where !e.isEmpty {
-            let r = ns.range(of: e)
-            if r.location != NSNotFound {
-                out.addAttribute(.backgroundColor, value: accent.withAlphaComponent(0.18), range: r)
-                out.addAttribute(.underlineStyle, value: NSUnderlineStyle.single.rawValue, range: r)
-            }
-        }
         return out
-    }
-
-    final class Coordinator: NSObject, UITextViewDelegate {
-        var parent: PassageTextView
-        var signature = ""
-        init(parent: PassageTextView) { self.parent = parent }
-
-        func textView(_ textView: UITextView, editMenuForTextIn range: NSRange, suggestedActions: [UIMenuElement]) -> UIMenu? {
-            guard range.length > 0 else { return nil }
-            let ns = textView.attributedText.string as NSString
-            let selected = ns.substring(with: range).trimmingCharacters(in: .whitespacesAndNewlines)
-            var actions: [UIMenuElement] = [
-                UIAction(title: "Highlight", image: UIImage(systemName: "highlighter")) { [weak self] _ in
-                    self?.parent.onHighlight(range)
-                }
-            ]
-            if !selected.isEmpty, selected.split(separator: " ").count <= 3 {
-                let context = Self.sentence(in: ns, containing: range)
-                actions.append(UIAction(title: "Add to Words", image: UIImage(systemName: "plus.rectangle.on.rectangle")) { [weak self] _ in
-                    self?.parent.onAddWord(selected, context)
-                })
-            }
-            return UIMenu(children: actions + suggestedActions)
-        }
-
-        static func sentence(in text: NSString, containing range: NSRange) -> String {
-            var found = ""
-            text.enumerateSubstrings(in: NSRange(location: 0, length: text.length), options: .bySentences) { sub, r, _, stop in
-                if NSLocationInRange(range.location, r) {
-                    found = (sub ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-                    stop.pointee = true
-                }
-            }
-            return found
-        }
-    }
-}
-
-extension UIFont {
-    func withWeight(_ weight: UIFont.Weight) -> UIFont {
-        let d = fontDescriptor.addingAttributes([.traits: [UIFontDescriptor.TraitKey.weight: weight]])
-        return UIFont(descriptor: d, size: 0)
     }
 }

@@ -2,7 +2,8 @@ name: Build IPA
 
 on:
   push:
-    branches: [main]
+    branches: [main, v2]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -13,39 +14,67 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  ipa:
-    name: Build unsigned IPA (for SideStore)
+  test:
+    name: Content check and unit tests
     runs-on: macos-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-
       - uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: latest-stable
 
-      - name: Tools
+      - name: Check every question, map and model answer
         run: |
-          brew install xcodegen
-          xcodebuild -version
+          python3 tools/build_content.py
+          git diff --exit-code BandUp/Resources/Content
           python3 tools/validate_content.py
 
       - name: Generate Xcode project
-        run: xcodegen generate
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Unit tests
+        run: |
+          UDID=$(python3 tools/pick_simulator.py)
+          xcodebuild test \
+            -project BandUp.xcodeproj -scheme BandUp \
+            -destination "platform=iOS Simulator,id=$UDID" \
+            -derivedDataPath testbuild \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee test.log | grep -E "error:|Test Suite '.*' (passed|failed)|Executed|\*\* TEST" || true
+          grep -q "\*\* TEST SUCCEEDED \*\*" test.log
+
+      - name: Show errors
+        if: failure()
+        run: grep -E "error:|failed -|Fatal|crash" test.log | sort -u | head -120 || true
+
+  ipa:
+    name: Build unsigned IPA (for SideStore)
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen ldid
+          xcodebuild -version
+          xcodegen generate
 
       - name: Build (device, unsigned)
         run: |
-          set -o pipefail
           xcodebuild \
-            -project BandUp.xcodeproj \
-            -scheme BandUp \
-            -configuration Release \
-            -sdk iphoneos \
-            -destination 'generic/platform=iOS' \
+            -project BandUp.xcodeproj -scheme BandUp -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
-            build 2>&1 | tee build.log | grep -E "error:|warning: |\*\* BUILD" || true
-          test -d build/Build/Products/Release-iphoneos/BandUp.app
+            build 2>&1 | tee build.log | grep -E "error:|\*\* BUILD" || true
+          grep -q "\*\* BUILD SUCCEEDED \*\*" build.log
 
       - name: Show compile errors
         if: failure()
@@ -55,6 +84,10 @@ jobs:
         run: |
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/BandUp.app Payload/
+          # The app group (shared with the widget) is the only entitlement. SideStore reads it from here when it signs.
+          ldid -SBandUpWidget/BandUpWidget.entitlements Payload/BandUp.app/PlugIns/BandUpWidget.appex/BandUpWidget
+          ldid -SBandUp/BandUp.entitlements Payload/BandUp.app/BandUp
+          python3 tools/check_app.py Payload/BandUp.app
           zip -qry BandUp.ipa Payload
           ls -lh BandUp.ipa
 
@@ -63,24 +96,12 @@ jobs:
           name: BandUp-ipa
           path: BandUp.ipa
 
-      - name: Publish release (direct download link for the iPhone)
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: build-${{ github.run_number }}
-          name: BandUp build ${{ github.run_number }}
-          body: |
-            Open this page on your iPhone, tap BandUp.ipa, then open it with SideStore.
-            Commit: ${{ github.sha }}
-          files: BandUp.ipa
-          make_latest: true
-
   screenshots:
     name: Simulator screenshots (design check)
     runs-on: macos-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-
       - uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: latest-stable
@@ -92,33 +113,22 @@ jobs:
 
       - name: Build for simulator
         run: |
-          set -o pipefail
           xcodebuild \
-            -project BandUp.xcodeproj \
-            -scheme BandUp \
-            -configuration Debug \
-            -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath simbuild \
-            CODE_SIGNING_ALLOWED=NO \
+            -project BandUp.xcodeproj -scheme BandUp -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath simbuild CODE_SIGNING_ALLOWED=NO \
             build 2>&1 | tee simbuild.log | grep -E "error:|\*\* BUILD" || true
-          test -d simbuild/Build/Products/Debug-iphonesimulator/BandUp.app
+          grep -q "\*\* BUILD SUCCEEDED \*\*" simbuild.log
 
       - name: Take screenshots
         run: bash tools/screenshots.sh simbuild/Build/Products/Debug-iphonesimulator/BandUp.app shots
 
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: screenshots
-          path: shots
-
       - name: Pack screenshots
         if: always()
-        run: cd shots && zip -q ../screenshots.zip *.png && cd .. && ls -lh screenshots.zip
+        run: cd shots && zip -q ../screenshots.zip * && cd .. && ls -lh screenshots.zip
 
       - name: Publish screenshots (design review)
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: screenshots
@@ -127,4 +137,38 @@ jobs:
           prerelease: true
           make_latest: false
           files: screenshots.zip
+          overwrite_files: true
+
+  release:
+    name: Publish
+    needs: [test, ipa]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: BandUp-ipa
+
+      - name: Release (direct download link for the iPhone)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: BandUp build ${{ github.run_number }}
+          body: |
+            Open this page on your iPhone, tap BandUp.ipa, then open it with SideStore.
+            Commit: ${{ github.sha }}
+          files: BandUp.ipa
+          make_latest: true
+
+      - name: Preview (other branches)
+        if: github.ref != 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: preview
+          name: BandUp preview
+          body: Test build from the ${{ github.ref_name }} branch. Commit ${{ github.sha }}.
+          files: BandUp.ipa
+          prerelease: true
+          make_latest: false
           overwrite_files: true

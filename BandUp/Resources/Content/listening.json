@@ -1,278 +1,4277 @@
 [
-  {
-    "id": "l1",
-    "part": 1,
-    "title": "Booking a holiday course",
-    "context": "A woman phones a community centre to book a summer course for her son.",
-    "lines": [
-      {"speaker": null, "voice": "narrator", "text": "Part one. You will hear a woman phoning a community centre to book a holiday course for her son. First, you have some time to look at questions one to five.", "pause": 15},
-      {"speaker": null, "voice": "narrator", "text": "Now listen carefully and answer questions one to five.", "pause": 1},
-      {"speaker": "Receptionist", "voice": "gb-m", "text": "Good morning, Riverside Community Centre. How can I help?", "pause": null},
-      {"speaker": "Woman", "voice": "au-f", "text": "Oh, hello. I'm calling about the holiday courses for children. I saw that you're running some over the summer.", "pause": null},
-      {"speaker": "Receptionist", "voice": "gb-m", "text": "That's right. We've got art, drama and photography this year. Which one were you interested in?", "pause": null},
-      {"speaker": "Woman", "voice": "au-f", "text": "Well, my son did the drama course last year and enjoyed it, but this time he's really keen on photography.", "pause": null},
-      {"speaker": "Receptionist", "voice": "gb-m", "text": "So that's the junior photography course. Lovely. Let me take some details. What's your son's name?", "pause": null},
-      {"speaker": "Woman", "voice": "au-f", "text": "It's Leo. Leo Marsden.", "pause": null},
-      {"speaker": "Receptionist", "voice": "gb-m", "text": "Could you spell the surname for me?", "pause": null},
-      {"speaker": "Woman", "voice": "au-f", "text": "Yes, it's M, A, R, S, D, E, N.", "pause": null},
-      {"speaker": "Receptionist", "voice": "gb-m", "text": "Thank you. And how old is Leo?", "pause": null},
-      {"speaker": "Woman", "voice": "au-f", "text": "He's eleven now. He was ten when he did the drama course, so he's moved up an age group.", "pause": null},
-      {"speaker": "Receptionist", "voice": "gb-m", "text": "That's fine. The junior courses are for children from nine to thirteen. Now, the photography course runs on two days a week. It used to be Mondays and Wednesdays, but this year it's on Tuesdays and Thursdays.", "pause": null},
-      {"speaker": "Woman", "voice": "au-f", "text": "Tuesdays and Thursdays. That actually works better for us.", "pause": null},
-      {"speaker": "Receptionist", "voice": "gb-m", "text": "And the first session is on the fourteenth of July.", "pause": null},
-      {"speaker": "Woman", "voice": "au-f", "text": "Not the seventh? I'm sure the leaflet said the seventh.", "pause": null},
-      {"speaker": "Receptionist", "voice": "gb-m", "text": "The leaflet was printed before we changed it, I'm afraid. It's definitely the fourteenth now.", "pause": null},
-      {"speaker": null, "voice": "narrator", "text": "Before you hear the rest of the conversation, you have some time to look at questions six to ten.", "pause": 15},
-      {"speaker": null, "voice": "narrator", "text": "Now listen and answer questions six to ten.", "pause": 1},
-      {"speaker": "Receptionist", "voice": "gb-m", "text": "Can I take a contact number for you?", "pause": null},
-      {"speaker": "Woman", "voice": "au-f", "text": "Of course. My mobile is 0 7 9 4 3, 5 1 6, 2 8 0.", "pause": null},
-      {"speaker": "Receptionist", "voice": "gb-m", "text": "0 7 9 4 3, 5 1 6, 2 8 0. Thank you. Now, the children spend quite a lot of time outside, so they'll need a water bottle, and they should also bring a notebook to write down ideas for their pictures.", "pause": null},
-      {"speaker": "Woman", "voice": "au-f", "text": "What about a camera? He hasn't got one of his own.", "pause": null},
-      {"speaker": "Receptionist", "voice": "gb-m", "text": "No need. We provide cameras for everyone, and they stay here at the centre.", "pause": null},
-      {"speaker": "Woman", "voice": "au-f", "text": "That's a relief. And how much does it cost?", "pause": null},
-      {"speaker": "Receptionist", "voice": "gb-m", "text": "It's fifty-two pounds a week, but there's a discount that brings it down to forty-five pounds if you're a member of the library here.", "pause": null},
-      {"speaker": "Woman", "voice": "au-f", "text": "Oh, we are. We joined the library last year.", "pause": null},
-      {"speaker": "Receptionist", "voice": "gb-m", "text": "Then it's forty-five pounds a week. And just for our records, could I ask how you heard about the course? Was it from our website?", "pause": null},
-      {"speaker": "Woman", "voice": "au-f", "text": "Actually, no. My neighbour's daughter did it last summer and told me all about it.", "pause": null},
-      {"speaker": "Receptionist", "voice": "gb-m", "text": "Lovely, I'll put that down. You'll get an email confirming everything later today.", "pause": null},
-      {"speaker": null, "voice": "narrator", "text": "That is the end of part one.", "pause": 1}
-    ],
-    "groups": [
-      {
-        "kind": "Form Completion",
-        "style": "text",
-        "instructions": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
-        "wordLimit": 1,
-        "sharedOptions": null,
-        "questions": [
-          {"id": "l1-q1", "number": 1, "prompt": "Course: Junior ______ course", "options": null, "answers": ["photography"], "explanation": "Last year was drama; this time he is keen on photography.", "evidence": "So that's the junior photography course."},
-          {"id": "l1-q2", "number": 2, "prompt": "Child's name: Leo ______", "options": null, "answers": ["Marsden"], "explanation": "The surname is spelled M-A-R-S-D-E-N. Spelling must be exact.", "evidence": "Yes, it's M, A, R, S, D, E, N."},
-          {"id": "l1-q3", "number": 3, "prompt": "Age: ______", "options": null, "answers": ["11", "eleven"], "explanation": "He is eleven now. Ten was his age last year — a typical trap.", "evidence": "He's eleven now."},
-          {"id": "l1-q4", "number": 4, "prompt": "Days: Tuesdays and ______", "options": null, "answers": ["Thursdays", "Thursday"], "explanation": "Mondays and Wednesdays was the old timetable. This year it is Tuesdays and Thursdays.", "evidence": "this year it's on Tuesdays and Thursdays"},
-          {"id": "l1-q5", "number": 5, "prompt": "Start date: ______ July", "options": null, "answers": ["14", "14th", "fourteenth", "fourteen"], "explanation": "The leaflet said the seventh, but the date was changed to the fourteenth.", "evidence": "It's definitely the fourteenth now."},
-          {"id": "l1-q6", "number": 6, "prompt": "Parent's mobile: ______", "options": null, "answers": ["07943 516 280", "07943516280", "07943 516280"], "explanation": "The number is 07943 516 280.", "evidence": "My mobile is 0 7 9 4 3, 5 1 6, 2 8 0."},
-          {"id": "l1-q7", "number": 7, "prompt": "Bring: a water bottle and a ______", "options": null, "answers": ["notebook"], "explanation": "Cameras are provided by the centre, so the answer is notebook.", "evidence": "they should also bring a notebook"},
-          {"id": "l1-q8", "number": 8, "prompt": "Cost per week: £ ______", "options": null, "answers": ["45", "forty-five"], "explanation": "The full price is £52, but library members pay £45.", "evidence": "Then it's forty-five pounds a week."},
-          {"id": "l1-q9", "number": 9, "prompt": "Discount for members of the ______", "options": null, "answers": ["library"], "explanation": "The discount is for members of the centre's library.", "evidence": "if you're a member of the library here"},
-          {"id": "l1-q10", "number": 10, "prompt": "Heard about the course from a ______", "options": null, "answers": ["neighbour", "neighbor"], "explanation": "Not the website — her neighbour's daughter told her.", "evidence": "My neighbour's daughter did it last summer"}
-        ]
-      }
+ {
+  "id": "l1",
+  "part": 1,
+  "title": "Booking a holiday course",
+  "context": "A woman phones a community centre to book a summer course for her son.",
+  "lines": [
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Part one. You will hear a woman phoning a community centre to book a holiday course for her son. First, you have some time to look at questions one to five.",
+    "pause": 15
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen carefully and answer questions one to five.",
+    "pause": 1
+   },
+   {
+    "speaker": "Receptionist",
+    "voice": "gb-m",
+    "text": "Good morning, Riverside Community Centre. How can I help?",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "au-f",
+    "text": "Oh, hello. I'm calling about the holiday courses for children. I saw that you're running some over the summer.",
+    "pause": null
+   },
+   {
+    "speaker": "Receptionist",
+    "voice": "gb-m",
+    "text": "That's right. We've got art, drama and photography this year. Which one were you interested in?",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "au-f",
+    "text": "Well, my son did the drama course last year and enjoyed it, but this time he's really keen on photography.",
+    "pause": null
+   },
+   {
+    "speaker": "Receptionist",
+    "voice": "gb-m",
+    "text": "So that's the junior photography course. Lovely. Let me take some details. What's your son's name?",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "au-f",
+    "text": "It's Leo. Leo Marsden.",
+    "pause": null
+   },
+   {
+    "speaker": "Receptionist",
+    "voice": "gb-m",
+    "text": "Could you spell the surname for me?",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "au-f",
+    "text": "Yes, it's M, A, R, S, D, E, N.",
+    "pause": null
+   },
+   {
+    "speaker": "Receptionist",
+    "voice": "gb-m",
+    "text": "Thank you. And how old is Leo?",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "au-f",
+    "text": "He's eleven now. He was ten when he did the drama course, so he's moved up an age group.",
+    "pause": null
+   },
+   {
+    "speaker": "Receptionist",
+    "voice": "gb-m",
+    "text": "That's fine. The junior courses are for children from nine to thirteen. Now, the photography course runs on two days a week. It used to be Mondays and Wednesdays, but this year it's on Tuesdays and Thursdays.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "au-f",
+    "text": "Tuesdays and Thursdays. That actually works better for us.",
+    "pause": null
+   },
+   {
+    "speaker": "Receptionist",
+    "voice": "gb-m",
+    "text": "And the first session is on the fourteenth of July.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "au-f",
+    "text": "Not the seventh? I'm sure the leaflet said the seventh.",
+    "pause": null
+   },
+   {
+    "speaker": "Receptionist",
+    "voice": "gb-m",
+    "text": "The leaflet was printed before we changed it, I'm afraid. It's definitely the fourteenth now.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Before you hear the rest of the conversation, you have some time to look at questions six to ten.",
+    "pause": 15
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen and answer questions six to ten.",
+    "pause": 1
+   },
+   {
+    "speaker": "Receptionist",
+    "voice": "gb-m",
+    "text": "Can I take a contact number for you?",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "au-f",
+    "text": "Of course. My mobile is 0 7 9 4 3, 5 1 6, 2 8 0.",
+    "pause": null
+   },
+   {
+    "speaker": "Receptionist",
+    "voice": "gb-m",
+    "text": "0 7 9 4 3, 5 1 6, 2 8 0. Thank you. Now, the children spend quite a lot of time outside, so they'll need a water bottle, and they should also bring a notebook to write down ideas for their pictures.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "au-f",
+    "text": "What about a camera? He hasn't got one of his own.",
+    "pause": null
+   },
+   {
+    "speaker": "Receptionist",
+    "voice": "gb-m",
+    "text": "No need. We provide cameras for everyone, and they stay here at the centre.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "au-f",
+    "text": "That's a relief. And how much does it cost?",
+    "pause": null
+   },
+   {
+    "speaker": "Receptionist",
+    "voice": "gb-m",
+    "text": "It's fifty-two pounds a week, but there's a discount that brings it down to forty-five pounds if you're a member of the library here.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "au-f",
+    "text": "Oh, we are. We joined the library last year.",
+    "pause": null
+   },
+   {
+    "speaker": "Receptionist",
+    "voice": "gb-m",
+    "text": "Then it's forty-five pounds a week. And just for our records, could I ask how you heard about the course? Was it from our website?",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "au-f",
+    "text": "Actually, no. My neighbour's daughter did it last summer and told me all about it.",
+    "pause": null
+   },
+   {
+    "speaker": "Receptionist",
+    "voice": "gb-m",
+    "text": "Lovely, I'll put that down. You'll get an email confirming everything later today.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "That is the end of part one.",
+    "pause": 1
+   }
+  ],
+  "groups": [
+   {
+    "kind": "Form Completion",
+    "style": "text",
+    "instructions": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+    "wordLimit": 1,
+    "sharedOptions": null,
+    "questions": [
+     {
+      "id": "l1-q1",
+      "number": 1,
+      "prompt": "Course: Junior ______ course",
+      "options": null,
+      "answers": [
+       "photography"
+      ],
+      "explanation": "Last year was drama; this time he is keen on photography.",
+      "evidence": "So that's the junior photography course."
+     },
+     {
+      "id": "l1-q2",
+      "number": 2,
+      "prompt": "Child's name: Leo ______",
+      "options": null,
+      "answers": [
+       "Marsden"
+      ],
+      "explanation": "The surname is spelled M-A-R-S-D-E-N. Spelling must be exact.",
+      "evidence": "Yes, it's M, A, R, S, D, E, N."
+     },
+     {
+      "id": "l1-q3",
+      "number": 3,
+      "prompt": "Age: ______",
+      "options": null,
+      "answers": [
+       "11",
+       "eleven"
+      ],
+      "explanation": "He is eleven now. Ten was his age last year — a typical trap.",
+      "evidence": "He's eleven now."
+     },
+     {
+      "id": "l1-q4",
+      "number": 4,
+      "prompt": "Days: Tuesdays and ______",
+      "options": null,
+      "answers": [
+       "Thursdays",
+       "Thursday"
+      ],
+      "explanation": "Mondays and Wednesdays was the old timetable. This year it is Tuesdays and Thursdays.",
+      "evidence": "this year it's on Tuesdays and Thursdays"
+     },
+     {
+      "id": "l1-q5",
+      "number": 5,
+      "prompt": "Start date: ______ July",
+      "options": null,
+      "answers": [
+       "14",
+       "14th",
+       "fourteenth",
+       "fourteen"
+      ],
+      "explanation": "The leaflet said the seventh, but the date was changed to the fourteenth.",
+      "evidence": "It's definitely the fourteenth now."
+     },
+     {
+      "id": "l1-q6",
+      "number": 6,
+      "prompt": "Parent's mobile: ______",
+      "options": null,
+      "answers": [
+       "07943 516 280",
+       "07943516280",
+       "07943 516280"
+      ],
+      "explanation": "The number is 07943 516 280.",
+      "evidence": "My mobile is 0 7 9 4 3, 5 1 6, 2 8 0."
+     },
+     {
+      "id": "l1-q7",
+      "number": 7,
+      "prompt": "Bring: a water bottle and a ______",
+      "options": null,
+      "answers": [
+       "notebook"
+      ],
+      "explanation": "Cameras are provided by the centre, so the answer is notebook.",
+      "evidence": "they should also bring a notebook"
+     },
+     {
+      "id": "l1-q8",
+      "number": 8,
+      "prompt": "Cost per week: £ ______",
+      "options": null,
+      "answers": [
+       "45",
+       "forty-five"
+      ],
+      "explanation": "The full price is £52, but library members pay £45.",
+      "evidence": "Then it's forty-five pounds a week."
+     },
+     {
+      "id": "l1-q9",
+      "number": 9,
+      "prompt": "Discount for members of the ______",
+      "options": null,
+      "answers": [
+       "library"
+      ],
+      "explanation": "The discount is for members of the centre's library.",
+      "evidence": "if you're a member of the library here"
+     },
+     {
+      "id": "l1-q10",
+      "number": 10,
+      "prompt": "Heard about the course from a ______",
+      "options": null,
+      "answers": [
+       "neighbour",
+       "neighbor"
+      ],
+      "explanation": "Not the website — her neighbour's daughter told her.",
+      "evidence": "My neighbour's daughter did it last summer"
+     }
     ]
-  },
-  {
-    "id": "l2",
-    "part": 2,
-    "title": "Volunteering at a nature reserve",
-    "context": "A ranger talks to new volunteers at Hollin Marsh Nature Reserve.",
-    "lines": [
-      {"speaker": null, "voice": "narrator", "text": "Part two. You will hear a ranger talking to a group of new volunteers at a nature reserve. First, you have some time to look at questions eleven to fourteen.", "pause": 15},
-      {"speaker": null, "voice": "narrator", "text": "Now listen carefully and answer questions eleven to fourteen.", "pause": 1},
-      {"speaker": "Ranger", "voice": "gb-f", "text": "Good morning, everyone, and welcome to Hollin Marsh. I'm Claire, the senior ranger, and I'll be looking after you during your first few weeks.", "pause": null},
-      {"speaker": "Ranger", "voice": "gb-f", "text": "Let me start with a little history. Many people assume the reserve was set up to protect birds, and it's true that we now have some rare species here. But that wasn't the original reason. Forty years ago this was farmland, and the town downstream was flooded almost every winter. The council bought the land so that the river could spread out here safely, and that's still one of the most important things the marsh does.", "pause": null},
-      {"speaker": "Ranger", "voice": "gb-f", "text": "Now, what will you actually be doing? Later on, some of you may lead school groups, and we always need help with our bird counts. But in your first month, almost all of your time will be spent on practical work: keeping the paths clear and cutting back plants that are growing too fast.", "pause": null},
-      {"speaker": "Ranger", "voice": "gb-f", "text": "A few rules. You don't need a uniform; just wear old clothes and strong boots. We'll give you a first-aid kit if you're working far from the centre, but the one rule we never relax is this: you must always work with at least one other person. Never go out on the reserve on your own.", "pause": null},
-      {"speaker": "Ranger", "voice": "gb-f", "text": "Finally, the café in the visitor centre. It's run by a local family, not by volunteers, and it stays open until five all year. What you'll be pleased to hear is that most of the vegetables they cook come from our own garden here on the reserve.", "pause": null},
-      {"speaker": null, "voice": "narrator", "text": "Before you hear the rest of the talk, you have some time to look at questions fifteen to twenty.", "pause": 15},
-      {"speaker": null, "voice": "narrator", "text": "Now listen and answer questions fifteen to twenty.", "pause": 1},
-      {"speaker": "Ranger", "voice": "gb-f", "text": "Let me take you round the main areas on the map. First, the reed beds walk. This is where our rarest birds nest, so dogs are not allowed there at any time of year, even on a lead.", "pause": null},
-      {"speaker": "Ranger", "voice": "gb-f", "text": "Next to it is the willow hide. You might think it would be busiest at dawn, but most visitors come in the afternoon. The old hide was badly damaged in a storm two winters ago, and the one you see now has just been rebuilt.", "pause": null},
-      {"speaker": "Ranger", "voice": "gb-f", "text": "From the hide, the boardwalk crosses the wettest part of the marsh. It's wide and completely flat, so it's suitable for wheelchair users and people with pushchairs.", "pause": null},
-      {"speaker": "Ranger", "voice": "gb-f", "text": "In the middle of the lake is the island. Visitors sometimes ask to go over there by themselves, but that isn't possible. The ground is uneven and the birds are easily disturbed, so it can only be visited with a member of staff.", "pause": null},
-      {"speaker": "Ranger", "voice": "gb-f", "text": "The river path runs along the eastern edge. Keep quiet there, because that's where you're most likely to see otters, especially in the evening.", "pause": null},
-      {"speaker": "Ranger", "voice": "gb-f", "text": "And lastly, the old pump house. It's a lovely building, and we hope to open it as a small museum next year, but at the moment it's closed while we check that the roof is safe.", "pause": null},
-      {"speaker": null, "voice": "narrator", "text": "That is the end of part two.", "pause": 1}
+   }
+  ],
+  "test": 1,
+  "topic": "Daily life"
+ },
+ {
+  "id": "l2",
+  "part": 2,
+  "title": "Volunteering at a nature reserve",
+  "context": "A ranger talks to new volunteers at Hollin Marsh Nature Reserve.",
+  "lines": [
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Part two. You will hear a ranger talking to a group of new volunteers at a nature reserve. First, you have some time to look at questions eleven to fourteen.",
+    "pause": 15
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen carefully and answer questions eleven to fourteen.",
+    "pause": 1
+   },
+   {
+    "speaker": "Ranger",
+    "voice": "gb-f",
+    "text": "Good morning, everyone, and welcome to Hollin Marsh. I'm Claire, the senior ranger, and I'll be looking after you during your first few weeks.",
+    "pause": null
+   },
+   {
+    "speaker": "Ranger",
+    "voice": "gb-f",
+    "text": "Let me start with a little history. Many people assume the reserve was set up to protect birds, and it's true that we now have some rare species here. But that wasn't the original reason. Forty years ago this was farmland, and the town downstream was flooded almost every winter. The council bought the land so that the river could spread out here safely, and that's still one of the most important things the marsh does.",
+    "pause": null
+   },
+   {
+    "speaker": "Ranger",
+    "voice": "gb-f",
+    "text": "Now, what will you actually be doing? Later on, some of you may lead school groups, and we always need help with our bird counts. But in your first month, almost all of your time will be spent on practical work: keeping the paths clear and cutting back plants that are growing too fast.",
+    "pause": null
+   },
+   {
+    "speaker": "Ranger",
+    "voice": "gb-f",
+    "text": "A few rules. You don't need a uniform; just wear old clothes and strong boots. We'll give you a first-aid kit if you're working far from the centre, but the one rule we never relax is this: you must always work with at least one other person. Never go out on the reserve on your own.",
+    "pause": null
+   },
+   {
+    "speaker": "Ranger",
+    "voice": "gb-f",
+    "text": "Finally, the café in the visitor centre. It's run by a local family, not by volunteers, and it stays open until five all year. What you'll be pleased to hear is that most of the vegetables they cook come from our own garden here on the reserve.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Before you hear the rest of the talk, you have some time to look at questions fifteen to twenty.",
+    "pause": 15
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen and answer questions fifteen to twenty.",
+    "pause": 1
+   },
+   {
+    "speaker": "Ranger",
+    "voice": "gb-f",
+    "text": "Let me take you round the main areas on the map. First, the reed beds walk. This is where our rarest birds nest, so dogs are not allowed there at any time of year, even on a lead.",
+    "pause": null
+   },
+   {
+    "speaker": "Ranger",
+    "voice": "gb-f",
+    "text": "Next to it is the willow hide. You might think it would be busiest at dawn, but most visitors come in the afternoon. The old hide was badly damaged in a storm two winters ago, and the one you see now has just been rebuilt.",
+    "pause": null
+   },
+   {
+    "speaker": "Ranger",
+    "voice": "gb-f",
+    "text": "From the hide, the boardwalk crosses the wettest part of the marsh. It's wide and completely flat, so it's suitable for wheelchair users and people with pushchairs.",
+    "pause": null
+   },
+   {
+    "speaker": "Ranger",
+    "voice": "gb-f",
+    "text": "In the middle of the lake is the island. Visitors sometimes ask to go over there by themselves, but that isn't possible. The ground is uneven and the birds are easily disturbed, so it can only be visited with a member of staff.",
+    "pause": null
+   },
+   {
+    "speaker": "Ranger",
+    "voice": "gb-f",
+    "text": "The river path runs along the eastern edge. Keep quiet there, because that's where you're most likely to see otters, especially in the evening.",
+    "pause": null
+   },
+   {
+    "speaker": "Ranger",
+    "voice": "gb-f",
+    "text": "And lastly, the old pump house. It's a lovely building, and we hope to open it as a small museum next year, but at the moment it's closed while we check that the roof is safe.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "That is the end of part two.",
+    "pause": 1
+   }
+  ],
+  "groups": [
+   {
+    "kind": "Multiple Choice",
+    "style": "choice",
+    "instructions": "Choose the correct letter, A, B or C.",
+    "wordLimit": null,
+    "sharedOptions": null,
+    "questions": [
+     {
+      "id": "l2-q11",
+      "number": 11,
+      "prompt": "Hollin Marsh was originally created in order to",
+      "options": [
+       {
+        "key": "A",
+        "text": "protect a rare species of bird."
+       },
+       {
+        "key": "B",
+        "text": "reduce flooding in the town."
+       },
+       {
+        "key": "C",
+        "text": "provide grazing land for farmers."
+       }
+      ],
+      "answers": [
+       "B"
+      ],
+      "explanation": "Birds are a common assumption, 'but that wasn't the original reason'. The land was bought so the river could spread out and stop the town flooding.",
+      "evidence": "The council bought the land so that the river could spread out here safely"
+     },
+     {
+      "id": "l2-q12",
+      "number": 12,
+      "prompt": "In their first month, new volunteers will mainly",
+      "options": [
+       {
+        "key": "A",
+        "text": "guide groups of school children."
+       },
+       {
+        "key": "B",
+        "text": "help to count the birds."
+       },
+       {
+        "key": "C",
+        "text": "clear paths and cut back plants."
+       }
+      ],
+      "answers": [
+       "C"
+      ],
+      "explanation": "School groups and bird counts come 'later on'. The first month is practical work on paths and plants.",
+      "evidence": "keeping the paths clear and cutting back plants that are growing too fast"
+     },
+     {
+      "id": "l2-q13",
+      "number": 13,
+      "prompt": "Volunteers must always",
+      "options": [
+       {
+        "key": "A",
+        "text": "work with another person."
+       },
+       {
+        "key": "B",
+        "text": "wear the reserve uniform."
+       },
+       {
+        "key": "C",
+        "text": "carry a first-aid kit."
+       }
+      ],
+      "answers": [
+       "A"
+      ],
+      "explanation": "No uniform is needed and the kit is only for work far from the centre. The rule 'we never relax' is working with at least one other person.",
+      "evidence": "you must always work with at least one other person"
+     },
+     {
+      "id": "l2-q14",
+      "number": 14,
+      "prompt": "What does the ranger say about the café?",
+      "options": [
+       {
+        "key": "A",
+        "text": "It uses vegetables grown on the reserve."
+       },
+       {
+        "key": "B",
+        "text": "It is run by a team of volunteers from the town."
+       },
+       {
+        "key": "C",
+        "text": "It closes earlier during the winter."
+       }
+      ],
+      "answers": [
+       "A"
+      ],
+      "explanation": "It is run by a local family and open until five all year. Most vegetables come from the reserve's own garden.",
+      "evidence": "most of the vegetables they cook come from our own garden here on the reserve"
+     }
+    ]
+   },
+   {
+    "kind": "Matching",
+    "style": "select",
+    "instructions": "What does the ranger say about each of the following places? Choose SIX answers from the list, A–G.",
+    "wordLimit": null,
+    "sharedOptions": [
+     {
+      "key": "A",
+      "text": "It is closed at present."
+     },
+     {
+      "key": "B",
+      "text": "It is suitable for wheelchair users."
+     },
+     {
+      "key": "C",
+      "text": "It is the best place to see otters."
+     },
+     {
+      "key": "D",
+      "text": "Visitors must be with a member of staff."
+     },
+     {
+      "key": "E",
+      "text": "It has just been rebuilt."
+     },
+     {
+      "key": "F",
+      "text": "Dogs are not allowed there."
+     },
+     {
+      "key": "G",
+      "text": "It is busiest early in the morning."
+     }
     ],
-    "groups": [
+    "questions": [
+     {
+      "id": "l2-q15",
+      "number": 15,
+      "prompt": "the reed beds walk",
+      "options": null,
+      "answers": [
+       "F"
+      ],
+      "explanation": "Rare birds nest there, so dogs are not allowed at any time.",
+      "evidence": "dogs are not allowed there at any time of year"
+     },
+     {
+      "id": "l2-q16",
+      "number": 16,
+      "prompt": "the willow hide",
+      "options": null,
+      "answers": [
+       "E"
+      ],
+      "explanation": "It was damaged in a storm and 'has just been rebuilt'. G is a trap: most visitors come in the afternoon, not at dawn.",
+      "evidence": "the one you see now has just been rebuilt"
+     },
+     {
+      "id": "l2-q17",
+      "number": 17,
+      "prompt": "the boardwalk",
+      "options": null,
+      "answers": [
+       "B"
+      ],
+      "explanation": "It is wide and flat, 'suitable for wheelchair users'.",
+      "evidence": "it's suitable for wheelchair users"
+     },
+     {
+      "id": "l2-q18",
+      "number": 18,
+      "prompt": "the island",
+      "options": null,
+      "answers": [
+       "D"
+      ],
+      "explanation": "It 'can only be visited with a member of staff'.",
+      "evidence": "it can only be visited with a member of staff"
+     },
+     {
+      "id": "l2-q19",
+      "number": 19,
+      "prompt": "the river path",
+      "options": null,
+      "answers": [
+       "C"
+      ],
+      "explanation": "That's where you are 'most likely to see otters'.",
+      "evidence": "that's where you're most likely to see otters"
+     },
+     {
+      "id": "l2-q20",
+      "number": 20,
+      "prompt": "the old pump house",
+      "options": null,
+      "answers": [
+       "A"
+      ],
+      "explanation": "It may become a museum next year, but 'at the moment it's closed'.",
+      "evidence": "at the moment it's closed while we check that the roof is safe"
+     }
+    ]
+   }
+  ],
+  "test": 1,
+  "topic": "Environment"
+ },
+ {
+  "id": "l3",
+  "part": 3,
+  "title": "Planning a presentation on food waste",
+  "context": "Two students, Maya and Tom, discuss their project with their tutor.",
+  "lines": [
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Part three. You will hear two students, Maya and Tom, talking to their tutor about a presentation on food waste. First, you have some time to look at questions twenty-one to twenty-five.",
+    "pause": 15
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen carefully and answer questions twenty-one to twenty-five.",
+    "pause": 1
+   },
+   {
+    "speaker": "Tutor",
+    "voice": "ie-f",
+    "text": "Come in, both of you. So, how's the food waste project going? Remind me why you chose that topic.",
+    "pause": null
+   },
+   {
+    "speaker": "Maya",
+    "voice": "us-f",
+    "text": "Well, it wasn't connected to our last assignment, and nobody suggested it to us. Tom and I both eat in the main canteen, and we just kept noticing how much food went in the bins at the end of lunch.",
+    "pause": null
+   },
+   {
+    "speaker": "Tom",
+    "voice": "gb-m",
+    "text": "Trays and trays of it. So we thought it would be worth finding out why.",
+    "pause": null
+   },
+   {
+    "speaker": "Tutor",
+    "voice": "ie-f",
+    "text": "Good. And you ran a survey. How did that go?",
+    "pause": null
+   },
+   {
+    "speaker": "Tom",
+    "voice": "gb-m",
+    "text": "Not brilliantly, at first. Plenty of people agreed to do it, and we think the questions were clear enough, but it had thirty questions. Most people gave up halfway through because it simply took too long.",
+    "pause": null
+   },
+   {
+    "speaker": "Maya",
+    "voice": "us-f",
+    "text": "So we cut it down to eight questions and ran it again, and that worked much better.",
+    "pause": null
+   },
+   {
+    "speaker": "Tutor",
+    "voice": "ie-f",
+    "text": "And did the canteen give you any figures?",
+    "pause": null
+   },
+   {
+    "speaker": "Maya",
+    "voice": "us-f",
+    "text": "They did. We expected the biggest problem to be food that goes past its date, or food that's cooked but never served. But actually, both of those are quite small. By far the largest amount is food that people take and then leave on their plates.",
+    "pause": null
+   },
+   {
+    "speaker": "Tutor",
+    "voice": "ie-f",
+    "text": "Interesting. And I see you're going to recommend smaller portions.",
+    "pause": null
+   },
+   {
+    "speaker": "Tom",
+    "voice": "gb-m",
+    "text": "Yes. We think students would be happy with that if they could go back for more.",
+    "pause": null
+   },
+   {
+    "speaker": "Tutor",
+    "voice": "ie-f",
+    "text": "It might work, and it would certainly save the canteen money. But I wouldn't present it as a solution until it's been tried out. I'd suggest proposing a trial for a few weeks first.",
+    "pause": null
+   },
+   {
+    "speaker": "Maya",
+    "voice": "us-f",
+    "text": "That makes sense. Actually, a university in Scotland did something similar last year. We could get in touch with them and ask how it went.",
+    "pause": null
+   },
+   {
+    "speaker": "Tom",
+    "voice": "gb-m",
+    "text": "Yes, let's email them this week. We were going to interview the kitchen staff again, but I think we've got enough from them already.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Before you hear the rest of the conversation, you have some time to look at questions twenty-six to thirty.",
+    "pause": 15
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen and answer questions twenty-six to thirty.",
+    "pause": 1
+   },
+   {
+    "speaker": "Tutor",
+    "voice": "ie-f",
+    "text": "Let's go through the structure of the presentation. How are you going to open?",
+    "pause": null
+   },
+   {
+    "speaker": "Maya",
+    "voice": "us-f",
+    "text": "We thought about starting with a short video of the bins, but it might be a bit unpleasant. So instead we'll ask the audience to guess how many kilos of food the canteen throws away each week.",
+    "pause": null
+   },
+   {
+    "speaker": "Tutor",
+    "voice": "ie-f",
+    "text": "That's a good way to get attention. Then the survey results?",
+    "pause": null
+   },
+   {
+    "speaker": "Tom",
+    "voice": "gb-m",
+    "text": "Yes. We had a long list of percentages, which was hard to follow, so we're going to put them into a chart instead.",
+    "pause": null
+   },
+   {
+    "speaker": "Tutor",
+    "voice": "ie-f",
+    "text": "And your visit to the kitchen?",
+    "pause": null
+   },
+   {
+    "speaker": "Maya",
+    "voice": "us-f",
+    "text": "The manager let us take pictures of the storage rooms, so we'll show some of those photographs. They explain the process better than we could in words.",
+    "pause": null
+   },
+   {
+    "speaker": "Tutor",
+    "voice": "ie-f",
+    "text": "You also have a section on the history of the canteen. Is that necessary?",
+    "pause": null
+   },
+   {
+    "speaker": "Tom",
+    "voice": "gb-m",
+    "text": "Honestly, probably not. It doesn't really connect to the rest, and we're short of time, so we'll take it out.",
+    "pause": null
+   },
+   {
+    "speaker": "Tutor",
+    "voice": "ie-f",
+    "text": "And finally, the recommendations.",
+    "pause": null
+   },
+   {
+    "speaker": "Maya",
+    "voice": "us-f",
+    "text": "For those, we'd like to use a few quotations from the interviews with the kitchen staff. Some of their comments were really powerful, and it shows the ideas come from the people who do the work.",
+    "pause": null
+   },
+   {
+    "speaker": "Tutor",
+    "voice": "ie-f",
+    "text": "Excellent. That sounds like a well-organised presentation.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "That is the end of part three.",
+    "pause": 1
+   }
+  ],
+  "groups": [
+   {
+    "kind": "Multiple Choice",
+    "style": "choice",
+    "instructions": "Choose the correct letter, A, B or C.",
+    "wordLimit": null,
+    "sharedOptions": null,
+    "questions": [
+     {
+      "id": "l3-q21",
+      "number": 21,
+      "prompt": "Why did the students choose food waste as their topic?",
+      "options": [
+       {
+        "key": "A",
+        "text": "The canteen manager suggested it."
+       },
+       {
+        "key": "B",
+        "text": "They had noticed how much food was thrown away."
+       },
+       {
+        "key": "C",
+        "text": "It followed on directly from their previous assignment."
+       }
+      ],
+      "answers": [
+       "B"
+      ],
+      "explanation": "Maya rules out A and C, then says they kept noticing how much food went in the bins.",
+      "evidence": "we just kept noticing how much food went in the bins at the end of lunch"
+     },
+     {
+      "id": "l3-q22",
+      "number": 22,
+      "prompt": "What was the problem with their first survey?",
+      "options": [
+       {
+        "key": "A",
+        "text": "Not enough people agreed to take part."
+       },
+       {
+        "key": "B",
+        "text": "Some questions were difficult to understand."
+       },
+       {
+        "key": "C",
+        "text": "It took people too long to complete."
+       }
+      ],
+      "answers": [
+       "C"
+      ],
+      "explanation": "Plenty of people agreed and the questions were clear; most gave up 'because it simply took too long'.",
+      "evidence": "Most people gave up halfway through because it simply took too long."
+     },
+     {
+      "id": "l3-q23",
+      "number": 23,
+      "prompt": "According to the canteen's figures, most waste comes from",
+      "options": [
+       {
+        "key": "A",
+        "text": "food left on customers' plates."
+       },
+       {
+        "key": "B",
+        "text": "food that has gone past its use-by date."
+       },
+       {
+        "key": "C",
+        "text": "food cooked but never served."
+       }
+      ],
+      "answers": [
+       "A"
+      ],
+      "explanation": "B and C were what they expected, but 'both of those are quite small'.",
+      "evidence": "By far the largest amount is food that people take and then leave on their plates."
+     },
+     {
+      "id": "l3-q24",
+      "number": 24,
+      "prompt": "What does the tutor say about serving smaller portions?",
+      "options": [
+       {
+        "key": "A",
+        "text": "Most students would probably be unhappy about it."
+       },
+       {
+        "key": "B",
+        "text": "It should be tested before it is recommended."
+       },
+       {
+        "key": "C",
+        "text": "It would cost the canteen too much."
+       }
+      ],
+      "answers": [
+       "B"
+      ],
+      "explanation": "She says it would save money, but it shouldn't be presented as a solution 'until it's been tried out'.",
+      "evidence": "I wouldn't present it as a solution until it's been tried out"
+     },
+     {
+      "id": "l3-q25",
+      "number": 25,
+      "prompt": "What will the students do next?",
+      "options": [
+       {
+        "key": "A",
+        "text": "interview the kitchen staff again"
+       },
+       {
+        "key": "B",
+        "text": "repeat their survey online"
+       },
+       {
+        "key": "C",
+        "text": "contact another university"
+       }
+      ],
+      "answers": [
+       "C"
+      ],
+      "explanation": "They will email a university in Scotland. Tom says they already have enough from the kitchen staff.",
+      "evidence": "Yes, let's email them this week."
+     }
+    ]
+   },
+   {
+    "kind": "Matching",
+    "style": "select",
+    "instructions": "What do the students decide to do in each section of the presentation? Choose FIVE answers from the list, A–F.",
+    "wordLimit": null,
+    "sharedOptions": [
+     {
+      "key": "A",
+      "text": "use a chart"
+     },
+     {
+      "key": "B",
+      "text": "show photographs"
+     },
+     {
+      "key": "C",
+      "text": "play a short video"
+     },
+     {
+      "key": "D",
+      "text": "include quotations"
+     },
+     {
+      "key": "E",
+      "text": "remove the section"
+     },
+     {
+      "key": "F",
+      "text": "ask the audience a question"
+     }
+    ],
+    "questions": [
+     {
+      "id": "l3-q26",
+      "number": 26,
+      "prompt": "Introduction",
+      "options": null,
+      "answers": [
+       "F"
+      ],
+      "explanation": "A video was considered but rejected. They will ask the audience to guess how much food is thrown away.",
+      "evidence": "we'll ask the audience to guess how many kilos of food the canteen throws away each week"
+     },
+     {
+      "id": "l3-q27",
+      "number": 27,
+      "prompt": "Survey results",
+      "options": null,
+      "answers": [
+       "A"
+      ],
+      "explanation": "The percentages will go 'into a chart instead'.",
+      "evidence": "we're going to put them into a chart instead"
+     },
+     {
+      "id": "l3-q28",
+      "number": 28,
+      "prompt": "Kitchen visit",
+      "options": null,
+      "answers": [
+       "B"
+      ],
+      "explanation": "They will show photographs of the storage rooms.",
+      "evidence": "we'll show some of those photographs"
+     },
+     {
+      "id": "l3-q29",
+      "number": 29,
+      "prompt": "History of the canteen",
+      "options": null,
+      "answers": [
+       "E"
+      ],
+      "explanation": "It doesn't connect to the rest, 'so we'll take it out'.",
+      "evidence": "so we'll take it out"
+     },
+     {
+      "id": "l3-q30",
+      "number": 30,
+      "prompt": "Recommendations",
+      "options": null,
+      "answers": [
+       "D"
+      ],
+      "explanation": "They will use quotations from the interviews with kitchen staff.",
+      "evidence": "we'd like to use a few quotations from the interviews with the kitchen staff"
+     }
+    ]
+   }
+  ],
+  "test": 1,
+  "topic": "Education"
+ },
+ {
+  "id": "l4",
+  "part": 4,
+  "title": "Urban heat islands",
+  "context": "Part of a lecture in an environmental science course.",
+  "lines": [
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Part four. You will hear part of a lecture about urban heat islands. First, you have some time to look at questions thirty-one to forty.",
+    "pause": 20
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen carefully and answer questions thirty-one to forty.",
+    "pause": 1
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-m",
+    "text": "Good afternoon. Today I want to look at a problem that affects almost every large city in the world: the urban heat island.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-m",
+    "text": "The basic idea is simple. Cities are usually warmer than the countryside around them. During the day the difference can be quite small, but it's often greatest at night, when rural areas cool down quickly and cities hold on to their heat.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-m",
+    "text": "So why does this happen? The first reason is the materials we build with. Dark surfaces, such as roads and roofs, absorb a great deal of heat from the sun during the day and release it slowly after dark.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-m",
+    "text": "The second reason is the lack of vegetation. Trees and other plants cool the air around them because water evaporates from their leaves. Scientists call the whole process evapotranspiration, but you can think of it simply as cooling through evaporation. Replace a park with a car park, and you lose that effect.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-m",
+    "text": "Third, there's the shape of the city itself. Tall buildings close together trap heat between them, and they also block the wind, which would otherwise carry warm air away.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-m",
+    "text": "And finally, cities produce heat directly. Vehicles, factories and air conditioning units all release waste heat into the streets. There's an irony here: the hotter the city gets, the more people use air conditioning, and the more heat is pumped outside.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-m",
+    "text": "What are the consequences? The most obvious is energy. On hot summer days, the demand for electricity rises sharply, mainly for cooling, and that can put serious pressure on power networks.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-m",
+    "text": "There are also important effects on health. When nights stay hot, the body has no chance to recover, and this is particularly dangerous for elderly people and anyone with heart problems.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-m",
+    "text": "Higher temperatures also speed up some of the chemical reactions that form smog, so heat islands can make air quality worse, especially in cities with heavy traffic.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-m",
+    "text": "Fortunately, there are solutions, and some of them are surprisingly cheap. One of the simplest is to paint roofs white or a light colour so that they reflect sunlight instead of absorbing it. In some trials, this has lowered temperatures inside buildings by several degrees.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-m",
+    "text": "Another approach is to bring vegetation back into the city. That can mean green roofs covered with plants, but it can also be as simple as planting trees along streets, which provide shade for pedestrians as well as cooling the air.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-m",
+    "text": "In the next part of the lecture, we'll look at how two cities have combined these ideas.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "That is the end of part four.",
+    "pause": 1
+   }
+  ],
+  "groups": [
+   {
+    "kind": "Note Completion",
+    "style": "text",
+    "instructions": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+    "wordLimit": 1,
+    "sharedOptions": null,
+    "questions": [
+     {
+      "id": "l4-q31",
+      "number": 31,
+      "prompt": "Cities are warmer than the countryside, especially at ______.",
+      "options": null,
+      "answers": [
+       "night"
+      ],
+      "explanation": "The difference is 'often greatest at night'.",
+      "evidence": "it's often greatest at night"
+     },
+     {
+      "id": "l4-q32",
+      "number": 32,
+      "prompt": "Dark surfaces such as roads and ______ absorb heat during the day.",
+      "options": null,
+      "answers": [
+       "roofs"
+      ],
+      "explanation": "'Dark surfaces, such as roads and roofs'.",
+      "evidence": "Dark surfaces, such as roads and roofs"
+     },
+     {
+      "id": "l4-q33",
+      "number": 33,
+      "prompt": "Fewer plants means less cooling through ______.",
+      "options": null,
+      "answers": [
+       "evaporation"
+      ],
+      "explanation": "'Cooling through evaporation.' Evapotranspiration is the scientific term, but the notes need one simple word.",
+      "evidence": "cooling through evaporation"
+     },
+     {
+      "id": "l4-q34",
+      "number": 34,
+      "prompt": "Tall buildings trap heat and block the ______.",
+      "options": null,
+      "answers": [
+       "wind"
+      ],
+      "explanation": "Buildings 'block the wind, which would otherwise carry warm air away'.",
+      "evidence": "they also block the wind"
+     },
+     {
+      "id": "l4-q35",
+      "number": 35,
+      "prompt": "Waste heat comes from vehicles, factories and air ______ units.",
+      "options": null,
+      "answers": [
+       "conditioning"
+      ],
+      "explanation": "'Vehicles, factories and air conditioning units'.",
+      "evidence": "Vehicles, factories and air conditioning units"
+     },
+     {
+      "id": "l4-q36",
+      "number": 36,
+      "prompt": "Effect: higher demand for ______ on hot days.",
+      "options": null,
+      "answers": [
+       "electricity"
+      ],
+      "explanation": "'The demand for electricity rises sharply.'",
+      "evidence": "the demand for electricity rises sharply"
+     },
+     {
+      "id": "l4-q37",
+      "number": 37,
+      "prompt": "Effect: risks to ______, especially for elderly people.",
+      "options": null,
+      "answers": [
+       "health"
+      ],
+      "explanation": "'There are also important effects on health.'",
+      "evidence": "There are also important effects on health."
+     },
+     {
+      "id": "l4-q38",
+      "number": 38,
+      "prompt": "Effect: worse air ______ in cities with heavy traffic.",
+      "options": null,
+      "answers": [
+       "quality"
+      ],
+      "explanation": "'Heat islands can make air quality worse.'",
+      "evidence": "heat islands can make air quality worse"
+     },
+     {
+      "id": "l4-q39",
+      "number": 39,
+      "prompt": "Solution: white roofs reflect ______.",
+      "options": null,
+      "answers": [
+       "sunlight"
+      ],
+      "explanation": "Roofs painted white 'reflect sunlight instead of absorbing it'.",
+      "evidence": "they reflect sunlight instead of absorbing it"
+     },
+     {
+      "id": "l4-q40",
+      "number": 40,
+      "prompt": "Solution: plant trees along ______ for shade and cooling.",
+      "options": null,
+      "answers": [
+       "streets"
+      ],
+      "explanation": "'Planting trees along streets.'",
+      "evidence": "planting trees along streets"
+     }
+    ]
+   }
+  ],
+  "test": 1,
+  "topic": "Environment"
+ },
+ {
+  "id": "lt2-1",
+  "test": 2,
+  "part": 1,
+  "title": "Lost property at the station",
+  "topic": "Daily life",
+  "context": "A man phones a railway lost property office about a bag he left on a train.",
+  "lines": [
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Part one. You will hear a man phoning a railway lost property office about a bag he left on a train. First, you have some time to look at questions one to five.",
+    "pause": 15.0
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen carefully and answer questions one to five.",
+    "pause": 1.0
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "Good afternoon, lost property. How can I help you?",
+    "pause": null
+   },
+   {
+    "speaker": "Man",
+    "voice": "us-m",
+    "text": "Hi. I think I left my bag on a train this morning, and I'm hoping somebody handed it in.",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "Right, let me fill in a form for you. Could I take your name first?",
+    "pause": null
+   },
+   {
+    "speaker": "Man",
+    "voice": "us-m",
+    "text": "Sure. It's Daniel Hewson.",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "Is that H, U, S, O, N?",
+    "pause": null
+   },
+   {
+    "speaker": "Man",
+    "voice": "us-m",
+    "text": "No, it's H, E, W, S, O, N.",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "Thank you. And which train were you on?",
+    "pause": null
+   },
+   {
+    "speaker": "Man",
+    "voice": "us-m",
+    "text": "I was going to Bristol. I got on at Oxford, a little after nine.",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "There are two around that time. Was it the nine ten or the nine forty?",
+    "pause": null
+   },
+   {
+    "speaker": "Man",
+    "voice": "us-m",
+    "text": "I wanted the nine ten, but I missed it by about a minute, so it was the nine forty.",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "And do you remember which carriage you were in?",
+    "pause": null
+   },
+   {
+    "speaker": "Man",
+    "voice": "us-m",
+    "text": "I'd reserved a seat in carriage B, but it was full of people, so I moved along to carriage F. It was much quieter.",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "Carriage F. Lovely. And where exactly did you put the bag? On the shelf above the seats?",
+    "pause": null
+   },
+   {
+    "speaker": "Man",
+    "voice": "us-m",
+    "text": "Usually I do, but it was quite heavy, so I pushed it under the seat. That's why I forgot it, I guess.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Before you hear the rest of the conversation, you have some time to look at questions six to ten.",
+    "pause": 15.0
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen and answer questions six to ten.",
+    "pause": 1.0
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "Now, can you describe the bag for me?",
+    "pause": null
+   },
+   {
+    "speaker": "Man",
+    "voice": "us-m",
+    "text": "It's a backpack, sort of medium size. It's dark green.",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "We've got a few green ones here. Is there anything on it that would help us recognise it?",
+    "pause": null
+   },
+   {
+    "speaker": "Man",
+    "voice": "us-m",
+    "text": "Yes, there's a small red ribbon tied to the zip. My daughter put it there so I could spot it at airports.",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "That's very helpful. And what was inside?",
+    "pause": null
+   },
+   {
+    "speaker": "Man",
+    "voice": "us-m",
+    "text": "Well, luckily my laptop was in my other bag. There was an umbrella, a book, and the important thing, which is my camera. It's nearly new.",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "And roughly how much is that worth? It's for the insurance section.",
+    "pause": null
+   },
+   {
+    "speaker": "Man",
+    "voice": "us-m",
+    "text": "I paid three hundred and fifty pounds for it, but it was in a sale. The normal price is four hundred and twenty.",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "We just need what you paid, so three hundred and fifty. One moment. Yes, I think we may have it. A bag like that was handed in by a cleaner at Bristol.",
+    "pause": null
+   },
+   {
+    "speaker": "Man",
+    "voice": "us-m",
+    "text": "Oh, that's fantastic. Can I come and pick it up today?",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "The office closes at five on weekdays, and it's half past four now, so I'd come tomorrow. On Saturdays we're open from ten until two.",
+    "pause": null
+   },
+   {
+    "speaker": "Man",
+    "voice": "us-m",
+    "text": "Tomorrow's Saturday, so I'll be there at ten. Do I need to bring anything?",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "Yes, we'll need to see your passport or another photo document. Your train ticket isn't enough, I'm afraid.",
+    "pause": null
+   },
+   {
+    "speaker": "Man",
+    "voice": "us-m",
+    "text": "I'll bring my passport, then. Is there a charge?",
+    "pause": null
+   },
+   {
+    "speaker": "Officer",
+    "voice": "gb-f",
+    "text": "There's a small fee of six pounds, and you can pay by card.",
+    "pause": null
+   },
+   {
+    "speaker": "Man",
+    "voice": "us-m",
+    "text": "No problem at all. Thank you so much for your help.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "That is the end of part one.",
+    "pause": 1.0
+   }
+  ],
+  "groups": [
+   {
+    "kind": "Form Completion",
+    "style": "text",
+    "instructions": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+    "wordLimit": 2,
+    "sharedOptions": null,
+    "map": null,
+    "questions": [
+     {
+      "id": "lt2-1-q1",
+      "number": 1,
+      "prompt": "Name: Daniel ______",
+      "options": null,
+      "answers": [
+       "Hewson"
+      ],
+      "explanation": "He corrects the officer's spelling: H-E-W-S-O-N.",
+      "evidence": "No, it's H, E, W, S, O, N."
+     },
+     {
+      "id": "lt2-1-q2",
+      "number": 2,
+      "prompt": "Departure time of train: ______",
+      "options": null,
+      "answers": [
+       "9.40",
+       "9:40",
+       "nine forty",
+       "940",
+       "09:40",
+       "9 40"
+      ],
+      "explanation": "He wanted the 9.10 but missed it.",
+      "evidence": "so it was the nine forty"
+     },
+     {
+      "id": "lt2-1-q3",
+      "number": 3,
+      "prompt": "Travelling from Oxford to ______",
+      "options": null,
+      "answers": [
+       "Bristol"
+      ],
+      "explanation": "He was going to Bristol.",
+      "evidence": "I was going to Bristol."
+     },
+     {
+      "id": "lt2-1-q4",
+      "number": 4,
+      "prompt": "Carriage: ______",
+      "options": null,
+      "answers": [
+       "F"
+      ],
+      "explanation": "His reservation was in B, but he moved to F because it was quieter.",
+      "evidence": "so I moved along to carriage F"
+     },
+     {
+      "id": "lt2-1-q5",
+      "number": 5,
+      "prompt": "Position of bag: under the ______",
+      "options": null,
+      "answers": [
+       "seat"
+      ],
+      "explanation": "Usually he uses the shelf, but the bag was heavy.",
+      "evidence": "I pushed it under the seat"
+     },
+     {
+      "id": "lt2-1-q6",
+      "number": 6,
+      "prompt": "Bag: medium backpack, colour ______",
+      "options": null,
+      "answers": [
+       "dark green",
+       "green"
+      ],
+      "explanation": "\"It's dark green.\"",
+      "evidence": "It's dark green."
+     },
+     {
+      "id": "lt2-1-q7",
+      "number": 7,
+      "prompt": "Special feature: a red ______ on the zip",
+      "options": null,
+      "answers": [
+       "ribbon"
+      ],
+      "explanation": "His daughter tied it there so he could spot the bag.",
+      "evidence": "there's a small red ribbon tied to the zip"
+     },
+     {
+      "id": "lt2-1-q8",
+      "number": 8,
+      "prompt": "Most valuable item inside: ______",
+      "options": null,
+      "answers": [
+       "camera",
+       "a camera"
+      ],
+      "explanation": "The laptop was in his other bag, so the camera is the important item.",
+      "evidence": "the important thing, which is my camera"
+     },
+     {
+      "id": "lt2-1-q9",
+      "number": 9,
+      "prompt": "Value of item: £ ______",
+      "options": null,
+      "answers": [
+       "350",
+       "three hundred and fifty"
+      ],
+      "explanation": "£420 is the normal price. The form needs what he paid.",
+      "evidence": "We just need what you paid, so three hundred and fifty."
+     },
+     {
+      "id": "lt2-1-q10",
+      "number": 10,
+      "prompt": "Must bring: his ______",
+      "options": null,
+      "answers": [
+       "passport"
+      ],
+      "explanation": "A train ticket is not enough.",
+      "evidence": "we'll need to see your passport or another photo document"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lt2-2",
+  "test": 2,
+  "part": 2,
+  "title": "A tour of the new city library",
+  "topic": "Community",
+  "context": "A librarian welcomes visitors to a new library and describes the ground floor.",
+  "lines": [
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Part two. You will hear a librarian speaking to a group of visitors on the opening day of a new city library. First, you have some time to look at questions eleven to fourteen.",
+    "pause": 15.0
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen carefully and answer questions eleven to fourteen.",
+    "pause": 1.0
+   },
+   {
+    "speaker": "Librarian",
+    "voice": "au-f",
+    "text": "Good morning, and welcome to the new Harbour Street Library. I'm Megan, and I'm the head librarian. Before I show you around, let me tell you a little about the building.",
+    "pause": null
+   },
+   {
+    "speaker": "Librarian",
+    "voice": "au-f",
+    "text": "People often ask why we moved. The old library wasn't falling down, and it was certainly in a good location. The trouble was that we simply ran out of room. By the end, half of our books were kept in a warehouse on the other side of town.",
+    "pause": null
+   },
+   {
+    "speaker": "Librarian",
+    "voice": "au-f",
+    "text": "The new building cost eleven million dollars. The council paid for part of it, and local companies gave a little, but I'm proud to say that the largest share came from a national lottery grant.",
+    "pause": null
+   },
+   {
+    "speaker": "Librarian",
+    "voice": "au-f",
+    "text": "Now, some of our services have changed. Borrowing is still free, of course, and you can still keep books for three weeks. What's new is that we no longer charge fines for late returns. We found that fines mostly stopped people from coming back.",
+    "pause": null
+   },
+   {
+    "speaker": "Librarian",
+    "voice": "au-f",
+    "text": "And if you'd like to help out, we're looking for volunteers. We have plenty of people for the children's story times, and the café is run by a private company. What we really need is people who can teach basic computer skills to older visitors, one to one.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Before you hear the rest of the talk, you have some time to look at the plan and questions fifteen to twenty.",
+    "pause": 15.0
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen and answer questions fifteen to twenty.",
+    "pause": 1.0
+   },
+   {
+    "speaker": "Librarian",
+    "voice": "au-f",
+    "text": "Right, let's look at the plan of the ground floor. We're standing at the main entrance, at the bottom of the plan, and the information desk is directly in front of us, in the centre of the hall.",
+    "pause": null
+   },
+   {
+    "speaker": "Librarian",
+    "voice": "au-f",
+    "text": "As you come in, the first room on your left is the children's library. It's right beside the entrance, so that parents with pushchairs don't have far to go.",
+    "pause": null
+   },
+   {
+    "speaker": "Librarian",
+    "voice": "au-f",
+    "text": "If you turn right as you come in, instead of left, you'll find the café. It's in the corner next to the entrance, and it gets the morning sun.",
+    "pause": null
+   },
+   {
+    "speaker": "Librarian",
+    "voice": "au-f",
+    "text": "Now, go past the information desk, and straight ahead of you, in the middle of the back wall, is the exhibition room. There's a display of old harbour photographs there this month.",
+    "pause": null
+   },
+   {
+    "speaker": "Librarian",
+    "voice": "au-f",
+    "text": "On the left side of the building, between the children's library and the back corner, is the computer room. It's the middle one of the three rooms on that side.",
+    "pause": null
+   },
+   {
+    "speaker": "Librarian",
+    "voice": "au-f",
+    "text": "The quiet study room is as far from the café as we could put it. It's in the far left corner, at the back of the building.",
+    "pause": null
+   },
+   {
+    "speaker": "Librarian",
+    "voice": "au-f",
+    "text": "And finally, the meeting room. That's at the back too, but on the opposite side, in the far right corner. You can book it online for up to three hours.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "That is the end of part two.",
+    "pause": 1.0
+   }
+  ],
+  "groups": [
+   {
+    "kind": "Multiple Choice",
+    "style": "choice",
+    "instructions": "Choose the correct letter, A, B or C.",
+    "wordLimit": null,
+    "sharedOptions": null,
+    "map": null,
+    "questions": [
+     {
+      "id": "lt2-2-q11",
+      "number": 11,
+      "prompt": "The library moved to a new building because the old one",
+      "options": [
+       {
+        "key": "A",
+        "text": "was in an unsafe condition."
+       },
+       {
+        "key": "B",
+        "text": "was too small."
+       },
+       {
+        "key": "C",
+        "text": "was hard for people to get to."
+       }
+      ],
+      "answers": [
+       "B"
+      ],
+      "explanation": "Its location was good and it \"wasn't falling down\". They ran out of room.",
+      "evidence": "we simply ran out of room"
+     },
+     {
+      "id": "lt2-2-q12",
+      "number": 12,
+      "prompt": "Most of the money for the new library came from",
+      "options": [
+       {
+        "key": "A",
+        "text": "the city council's own budget."
+       },
+       {
+        "key": "B",
+        "text": "donations from companies."
+       },
+       {
+        "key": "C",
+        "text": "a national grant."
+       }
+      ],
+      "answers": [
+       "C"
+      ],
+      "explanation": "The council and companies gave part of it, but the largest share was a lottery grant.",
+      "evidence": "the largest share came from a national lottery grant"
+     },
+     {
+      "id": "lt2-2-q13",
+      "number": 13,
+      "prompt": "What has changed at the new library?",
+      "options": [
+       {
+        "key": "A",
+        "text": "There are no fines for late books."
+       },
+       {
+        "key": "B",
+        "text": "Books can be borrowed for a longer time."
+       },
+       {
+        "key": "C",
+        "text": "It has become free to borrow books."
+       }
+      ],
+      "answers": [
+       "A"
+      ],
+      "explanation": "Borrowing was already free and the three-week period is the same.",
+      "evidence": "we no longer charge fines for late returns"
+     },
+     {
+      "id": "lt2-2-q14",
+      "number": 14,
+      "prompt": "Volunteers are needed to",
+      "options": [
+       {
+        "key": "A",
+        "text": "read stories to young children."
+       },
+       {
+        "key": "B",
+        "text": "help older people use computers."
+       },
+       {
+        "key": "C",
+        "text": "serve visitors in the café."
+       }
+      ],
+      "answers": [
+       "B"
+      ],
+      "explanation": "Story times have enough helpers and a company runs the café.",
+      "evidence": "What we really need is people who can teach basic computer skills"
+     }
+    ]
+   },
+   {
+    "kind": "Map Labelling",
+    "style": "select",
+    "instructions": "Label the plan below. Choose the correct letter, A–H, for each place.",
+    "wordLimit": null,
+    "sharedOptions": [
+     {
+      "key": "A",
+      "text": "A"
+     },
+     {
+      "key": "B",
+      "text": "B"
+     },
+     {
+      "key": "C",
+      "text": "C"
+     },
+     {
+      "key": "D",
+      "text": "D"
+     },
+     {
+      "key": "E",
+      "text": "E"
+     },
+     {
+      "key": "F",
+      "text": "F"
+     },
+     {
+      "key": "G",
+      "text": "G"
+     },
+     {
+      "key": "H",
+      "text": "H"
+     }
+    ],
+    "map": {
+     "title": "Harbour Street Library, ground floor",
+     "height": 86,
+     "compass": false,
+     "summary": "Plan of a rectangular hall. The main entrance is at the bottom in the centre, with the information desk in front of it. Rooms on the left wall from front to back: A, B, C. On the back wall in the middle: D, with E in front of it. Rooms on the right wall from back to front: F, G, H.",
+     "shapes": [
       {
-        "kind": "Multiple Choice",
-        "style": "choice",
-        "instructions": "Choose the correct letter, A, B or C.",
-        "wordLimit": null,
-        "sharedOptions": null,
-        "questions": [
-          {"id": "l2-q11", "number": 11, "prompt": "Hollin Marsh was originally created in order to", "options": [
-            {"key": "A", "text": "protect a rare species of bird."},
-            {"key": "B", "text": "reduce flooding in the town."},
-            {"key": "C", "text": "provide grazing land for farmers."}
-          ], "answers": ["B"], "explanation": "Birds are a common assumption, 'but that wasn't the original reason'. The land was bought so the river could spread out and stop the town flooding.", "evidence": "The council bought the land so that the river could spread out here safely"},
-          {"id": "l2-q12", "number": 12, "prompt": "In their first month, new volunteers will mainly", "options": [
-            {"key": "A", "text": "guide groups of school children."},
-            {"key": "B", "text": "help to count the birds."},
-            {"key": "C", "text": "clear paths and cut back plants."}
-          ], "answers": ["C"], "explanation": "School groups and bird counts come 'later on'. The first month is practical work on paths and plants.", "evidence": "keeping the paths clear and cutting back plants that are growing too fast"},
-          {"id": "l2-q13", "number": 13, "prompt": "Volunteers must always", "options": [
-            {"key": "A", "text": "work with another person."},
-            {"key": "B", "text": "wear the reserve uniform."},
-            {"key": "C", "text": "carry a first-aid kit."}
-          ], "answers": ["A"], "explanation": "No uniform is needed and the kit is only for work far from the centre. The rule 'we never relax' is working with at least one other person.", "evidence": "you must always work with at least one other person"},
-          {"id": "l2-q14", "number": 14, "prompt": "What does the ranger say about the café?", "options": [
-            {"key": "A", "text": "It uses vegetables grown on the reserve."},
-            {"key": "B", "text": "It is run by a team of volunteers from the town."},
-            {"key": "C", "text": "It closes earlier during the winter."}
-          ], "answers": ["A"], "explanation": "It is run by a local family and open until five all year. Most vegetables come from the reserve's own garden.", "evidence": "most of the vegetables they cook come from our own garden here on the reserve"}
-        ]
+       "kind": "floor",
+       "x": 0,
+       "y": 0,
+       "w": 100,
+       "h": 80,
+       "label": null
       },
       {
-        "kind": "Matching",
-        "style": "select",
-        "instructions": "What does the ranger say about each of the following places? Choose SIX answers from the list, A–G.",
-        "wordLimit": null,
-        "sharedOptions": [
-          {"key": "A", "text": "It is closed at present."},
-          {"key": "B", "text": "It is suitable for wheelchair users."},
-          {"key": "C", "text": "It is the best place to see otters."},
-          {"key": "D", "text": "Visitors must be with a member of staff."},
-          {"key": "E", "text": "It has just been rebuilt."},
-          {"key": "F", "text": "Dogs are not allowed there."},
-          {"key": "G", "text": "It is busiest early in the morning."}
-        ],
-        "questions": [
-          {"id": "l2-q15", "number": 15, "prompt": "the reed beds walk", "options": null, "answers": ["F"], "explanation": "Rare birds nest there, so dogs are not allowed at any time.", "evidence": "dogs are not allowed there at any time of year"},
-          {"id": "l2-q16", "number": 16, "prompt": "the willow hide", "options": null, "answers": ["E"], "explanation": "It was damaged in a storm and 'has just been rebuilt'. G is a trap: most visitors come in the afternoon, not at dawn.", "evidence": "the one you see now has just been rebuilt"},
-          {"id": "l2-q17", "number": 17, "prompt": "the boardwalk", "options": null, "answers": ["B"], "explanation": "It is wide and flat, 'suitable for wheelchair users'.", "evidence": "it's suitable for wheelchair users"},
-          {"id": "l2-q18", "number": 18, "prompt": "the island", "options": null, "answers": ["D"], "explanation": "It 'can only be visited with a member of staff'.", "evidence": "it can only be visited with a member of staff"},
-          {"id": "l2-q19", "number": 19, "prompt": "the river path", "options": null, "answers": ["C"], "explanation": "That's where you are 'most likely to see otters'.", "evidence": "that's where you're most likely to see otters"},
-          {"id": "l2-q20", "number": 20, "prompt": "the old pump house", "options": null, "answers": ["A"], "explanation": "It may become a museum next year, but 'at the moment it's closed'.", "evidence": "at the moment it's closed while we check that the roof is safe"}
-        ]
-      }
-    ]
-  },
-  {
-    "id": "l3",
-    "part": 3,
-    "title": "Planning a presentation on food waste",
-    "context": "Two students, Maya and Tom, discuss their project with their tutor.",
-    "lines": [
-      {"speaker": null, "voice": "narrator", "text": "Part three. You will hear two students, Maya and Tom, talking to their tutor about a presentation on food waste. First, you have some time to look at questions twenty-one to twenty-five.", "pause": 15},
-      {"speaker": null, "voice": "narrator", "text": "Now listen carefully and answer questions twenty-one to twenty-five.", "pause": 1},
-      {"speaker": "Tutor", "voice": "ie-f", "text": "Come in, both of you. So, how's the food waste project going? Remind me why you chose that topic.", "pause": null},
-      {"speaker": "Maya", "voice": "us-f", "text": "Well, it wasn't connected to our last assignment, and nobody suggested it to us. Tom and I both eat in the main canteen, and we just kept noticing how much food went in the bins at the end of lunch.", "pause": null},
-      {"speaker": "Tom", "voice": "gb-m", "text": "Trays and trays of it. So we thought it would be worth finding out why.", "pause": null},
-      {"speaker": "Tutor", "voice": "ie-f", "text": "Good. And you ran a survey. How did that go?", "pause": null},
-      {"speaker": "Tom", "voice": "gb-m", "text": "Not brilliantly, at first. Plenty of people agreed to do it, and we think the questions were clear enough, but it had thirty questions. Most people gave up halfway through because it simply took too long.", "pause": null},
-      {"speaker": "Maya", "voice": "us-f", "text": "So we cut it down to eight questions and ran it again, and that worked much better.", "pause": null},
-      {"speaker": "Tutor", "voice": "ie-f", "text": "And did the canteen give you any figures?", "pause": null},
-      {"speaker": "Maya", "voice": "us-f", "text": "They did. We expected the biggest problem to be food that goes past its date, or food that's cooked but never served. But actually, both of those are quite small. By far the largest amount is food that people take and then leave on their plates.", "pause": null},
-      {"speaker": "Tutor", "voice": "ie-f", "text": "Interesting. And I see you're going to recommend smaller portions.", "pause": null},
-      {"speaker": "Tom", "voice": "gb-m", "text": "Yes. We think students would be happy with that if they could go back for more.", "pause": null},
-      {"speaker": "Tutor", "voice": "ie-f", "text": "It might work, and it would certainly save the canteen money. But I wouldn't present it as a solution until it's been tried out. I'd suggest proposing a trial for a few weeks first.", "pause": null},
-      {"speaker": "Maya", "voice": "us-f", "text": "That makes sense. Actually, a university in Scotland did something similar last year. We could get in touch with them and ask how it went.", "pause": null},
-      {"speaker": "Tom", "voice": "gb-m", "text": "Yes, let's email them this week. We were going to interview the kitchen staff again, but I think we've got enough from them already.", "pause": null},
-      {"speaker": null, "voice": "narrator", "text": "Before you hear the rest of the conversation, you have some time to look at questions twenty-six to thirty.", "pause": 15},
-      {"speaker": null, "voice": "narrator", "text": "Now listen and answer questions twenty-six to thirty.", "pause": 1},
-      {"speaker": "Tutor", "voice": "ie-f", "text": "Let's go through the structure of the presentation. How are you going to open?", "pause": null},
-      {"speaker": "Maya", "voice": "us-f", "text": "We thought about starting with a short video of the bins, but it might be a bit unpleasant. So instead we'll ask the audience to guess how many kilos of food the canteen throws away each week.", "pause": null},
-      {"speaker": "Tutor", "voice": "ie-f", "text": "That's a good way to get attention. Then the survey results?", "pause": null},
-      {"speaker": "Tom", "voice": "gb-m", "text": "Yes. We had a long list of percentages, which was hard to follow, so we're going to put them into a chart instead.", "pause": null},
-      {"speaker": "Tutor", "voice": "ie-f", "text": "And your visit to the kitchen?", "pause": null},
-      {"speaker": "Maya", "voice": "us-f", "text": "The manager let us take pictures of the storage rooms, so we'll show some of those photographs. They explain the process better than we could in words.", "pause": null},
-      {"speaker": "Tutor", "voice": "ie-f", "text": "You also have a section on the history of the canteen. Is that necessary?", "pause": null},
-      {"speaker": "Tom", "voice": "gb-m", "text": "Honestly, probably not. It doesn't really connect to the rest, and we're short of time, so we'll take it out.", "pause": null},
-      {"speaker": "Tutor", "voice": "ie-f", "text": "And finally, the recommendations.", "pause": null},
-      {"speaker": "Maya", "voice": "us-f", "text": "For those, we'd like to use a few quotations from the interviews with the kitchen staff. Some of their comments were really powerful, and it shows the ideas come from the people who do the work.", "pause": null},
-      {"speaker": "Tutor", "voice": "ie-f", "text": "Excellent. That sounds like a well-organised presentation.", "pause": null},
-      {"speaker": null, "voice": "narrator", "text": "That is the end of part three.", "pause": 1}
-    ],
-    "groups": [
-      {
-        "kind": "Multiple Choice",
-        "style": "choice",
-        "instructions": "Choose the correct letter, A, B or C.",
-        "wordLimit": null,
-        "sharedOptions": null,
-        "questions": [
-          {"id": "l3-q21", "number": 21, "prompt": "Why did the students choose food waste as their topic?", "options": [
-            {"key": "A", "text": "The canteen manager suggested it."},
-            {"key": "B", "text": "They had noticed how much food was thrown away."},
-            {"key": "C", "text": "It followed on directly from their previous assignment."}
-          ], "answers": ["B"], "explanation": "Maya rules out A and C, then says they kept noticing how much food went in the bins.", "evidence": "we just kept noticing how much food went in the bins at the end of lunch"},
-          {"id": "l3-q22", "number": 22, "prompt": "What was the problem with their first survey?", "options": [
-            {"key": "A", "text": "Not enough people agreed to take part."},
-            {"key": "B", "text": "Some questions were difficult to understand."},
-            {"key": "C", "text": "It took people too long to complete."}
-          ], "answers": ["C"], "explanation": "Plenty of people agreed and the questions were clear; most gave up 'because it simply took too long'.", "evidence": "Most people gave up halfway through because it simply took too long."},
-          {"id": "l3-q23", "number": 23, "prompt": "According to the canteen's figures, most waste comes from", "options": [
-            {"key": "A", "text": "food left on customers' plates."},
-            {"key": "B", "text": "food that has gone past its use-by date."},
-            {"key": "C", "text": "food cooked but never served."}
-          ], "answers": ["A"], "explanation": "B and C were what they expected, but 'both of those are quite small'.", "evidence": "By far the largest amount is food that people take and then leave on their plates."},
-          {"id": "l3-q24", "number": 24, "prompt": "What does the tutor say about serving smaller portions?", "options": [
-            {"key": "A", "text": "Most students would probably be unhappy about it."},
-            {"key": "B", "text": "It should be tested before it is recommended."},
-            {"key": "C", "text": "It would cost the canteen too much."}
-          ], "answers": ["B"], "explanation": "She says it would save money, but it shouldn't be presented as a solution 'until it's been tried out'.", "evidence": "I wouldn't present it as a solution until it's been tried out"},
-          {"id": "l3-q25", "number": 25, "prompt": "What will the students do next?", "options": [
-            {"key": "A", "text": "interview the kitchen staff again"},
-            {"key": "B", "text": "repeat their survey online"},
-            {"key": "C", "text": "contact another university"}
-          ], "answers": ["C"], "explanation": "They will email a university in Scotland. Tom says they already have enough from the kitchen staff.", "evidence": "Yes, let's email them this week."}
-        ]
+       "kind": "room",
+       "x": 0,
+       "y": 0,
+       "w": 28,
+       "h": 25,
+       "label": null
       },
       {
-        "kind": "Matching",
-        "style": "select",
-        "instructions": "What do the students decide to do in each section of the presentation? Choose FIVE answers from the list, A–F.",
-        "wordLimit": null,
-        "sharedOptions": [
-          {"key": "A", "text": "use a chart"},
-          {"key": "B", "text": "show photographs"},
-          {"key": "C", "text": "play a short video"},
-          {"key": "D", "text": "include quotations"},
-          {"key": "E", "text": "remove the section"},
-          {"key": "F", "text": "ask the audience a question"}
-        ],
-        "questions": [
-          {"id": "l3-q26", "number": 26, "prompt": "Introduction", "options": null, "answers": ["F"], "explanation": "A video was considered but rejected. They will ask the audience to guess how much food is thrown away.", "evidence": "we'll ask the audience to guess how many kilos of food the canteen throws away each week"},
-          {"id": "l3-q27", "number": 27, "prompt": "Survey results", "options": null, "answers": ["A"], "explanation": "The percentages will go 'into a chart instead'.", "evidence": "we're going to put them into a chart instead"},
-          {"id": "l3-q28", "number": 28, "prompt": "Kitchen visit", "options": null, "answers": ["B"], "explanation": "They will show photographs of the storage rooms.", "evidence": "we'll show some of those photographs"},
-          {"id": "l3-q29", "number": 29, "prompt": "History of the canteen", "options": null, "answers": ["E"], "explanation": "It doesn't connect to the rest, 'so we'll take it out'.", "evidence": "so we'll take it out"},
-          {"id": "l3-q30", "number": 30, "prompt": "Recommendations", "options": null, "answers": ["D"], "explanation": "They will use quotations from the interviews with kitchen staff.", "evidence": "we'd like to use a few quotations from the interviews with the kitchen staff"}
-        ]
-      }
-    ]
-  },
-  {
-    "id": "l4",
-    "part": 4,
-    "title": "Urban heat islands",
-    "context": "Part of a lecture in an environmental science course.",
-    "lines": [
-      {"speaker": null, "voice": "narrator", "text": "Part four. You will hear part of a lecture about urban heat islands. First, you have some time to look at questions thirty-one to forty.", "pause": 20},
-      {"speaker": null, "voice": "narrator", "text": "Now listen carefully and answer questions thirty-one to forty.", "pause": 1},
-      {"speaker": "Lecturer", "voice": "gb-m", "text": "Good afternoon. Today I want to look at a problem that affects almost every large city in the world: the urban heat island.", "pause": null},
-      {"speaker": "Lecturer", "voice": "gb-m", "text": "The basic idea is simple. Cities are usually warmer than the countryside around them. During the day the difference can be quite small, but it's often greatest at night, when rural areas cool down quickly and cities hold on to their heat.", "pause": null},
-      {"speaker": "Lecturer", "voice": "gb-m", "text": "So why does this happen? The first reason is the materials we build with. Dark surfaces, such as roads and roofs, absorb a great deal of heat from the sun during the day and release it slowly after dark.", "pause": null},
-      {"speaker": "Lecturer", "voice": "gb-m", "text": "The second reason is the lack of vegetation. Trees and other plants cool the air around them because water evaporates from their leaves. Scientists call the whole process evapotranspiration, but you can think of it simply as cooling through evaporation. Replace a park with a car park, and you lose that effect.", "pause": null},
-      {"speaker": "Lecturer", "voice": "gb-m", "text": "Third, there's the shape of the city itself. Tall buildings close together trap heat between them, and they also block the wind, which would otherwise carry warm air away.", "pause": null},
-      {"speaker": "Lecturer", "voice": "gb-m", "text": "And finally, cities produce heat directly. Vehicles, factories and air conditioning units all release waste heat into the streets. There's an irony here: the hotter the city gets, the more people use air conditioning, and the more heat is pumped outside.", "pause": null},
-      {"speaker": "Lecturer", "voice": "gb-m", "text": "What are the consequences? The most obvious is energy. On hot summer days, the demand for electricity rises sharply, mainly for cooling, and that can put serious pressure on power networks.", "pause": null},
-      {"speaker": "Lecturer", "voice": "gb-m", "text": "There are also important effects on health. When nights stay hot, the body has no chance to recover, and this is particularly dangerous for elderly people and anyone with heart problems.", "pause": null},
-      {"speaker": "Lecturer", "voice": "gb-m", "text": "Higher temperatures also speed up some of the chemical reactions that form smog, so heat islands can make air quality worse, especially in cities with heavy traffic.", "pause": null},
-      {"speaker": "Lecturer", "voice": "gb-m", "text": "Fortunately, there are solutions, and some of them are surprisingly cheap. One of the simplest is to paint roofs white or a light colour so that they reflect sunlight instead of absorbing it. In some trials, this has lowered temperatures inside buildings by several degrees.", "pause": null},
-      {"speaker": "Lecturer", "voice": "gb-m", "text": "Another approach is to bring vegetation back into the city. That can mean green roofs covered with plants, but it can also be as simple as planting trees along streets, which provide shade for pedestrians as well as cooling the air.", "pause": null},
-      {"speaker": "Lecturer", "voice": "gb-m", "text": "In the next part of the lecture, we'll look at how two cities have combined these ideas.", "pause": null},
-      {"speaker": null, "voice": "narrator", "text": "That is the end of part four.", "pause": 1}
-    ],
-    "groups": [
+       "kind": "room",
+       "x": 0,
+       "y": 27,
+       "w": 28,
+       "h": 25,
+       "label": null
+      },
       {
-        "kind": "Note Completion",
-        "style": "text",
-        "instructions": "Complete the notes below. Write ONE WORD ONLY for each answer.",
-        "wordLimit": 1,
-        "sharedOptions": null,
-        "questions": [
-          {"id": "l4-q31", "number": 31, "prompt": "Cities are warmer than the countryside, especially at ______.", "options": null, "answers": ["night"], "explanation": "The difference is 'often greatest at night'.", "evidence": "it's often greatest at night"},
-          {"id": "l4-q32", "number": 32, "prompt": "Dark surfaces such as roads and ______ absorb heat during the day.", "options": null, "answers": ["roofs"], "explanation": "'Dark surfaces, such as roads and roofs'.", "evidence": "Dark surfaces, such as roads and roofs"},
-          {"id": "l4-q33", "number": 33, "prompt": "Fewer plants means less cooling through ______.", "options": null, "answers": ["evaporation"], "explanation": "'Cooling through evaporation.' Evapotranspiration is the scientific term, but the notes need one simple word.", "evidence": "cooling through evaporation"},
-          {"id": "l4-q34", "number": 34, "prompt": "Tall buildings trap heat and block the ______.", "options": null, "answers": ["wind"], "explanation": "Buildings 'block the wind, which would otherwise carry warm air away'.", "evidence": "they also block the wind"},
-          {"id": "l4-q35", "number": 35, "prompt": "Waste heat comes from vehicles, factories and air ______ units.", "options": null, "answers": ["conditioning"], "explanation": "'Vehicles, factories and air conditioning units'.", "evidence": "Vehicles, factories and air conditioning units"},
-          {"id": "l4-q36", "number": 36, "prompt": "Effect: higher demand for ______ on hot days.", "options": null, "answers": ["electricity"], "explanation": "'The demand for electricity rises sharply.'", "evidence": "the demand for electricity rises sharply"},
-          {"id": "l4-q37", "number": 37, "prompt": "Effect: risks to ______, especially for elderly people.", "options": null, "answers": ["health"], "explanation": "'There are also important effects on health.'", "evidence": "There are also important effects on health."},
-          {"id": "l4-q38", "number": 38, "prompt": "Effect: worse air ______ in cities with heavy traffic.", "options": null, "answers": ["quality"], "explanation": "'Heat islands can make air quality worse.'", "evidence": "heat islands can make air quality worse"},
-          {"id": "l4-q39", "number": 39, "prompt": "Solution: white roofs reflect ______.", "options": null, "answers": ["sunlight"], "explanation": "Roofs painted white 'reflect sunlight instead of absorbing it'.", "evidence": "they reflect sunlight instead of absorbing it"},
-          {"id": "l4-q40", "number": 40, "prompt": "Solution: plant trees along ______ for shade and cooling.", "options": null, "answers": ["streets"], "explanation": "'Planting trees along streets.'", "evidence": "planting trees along streets"}
-        ]
+       "kind": "room",
+       "x": 0,
+       "y": 54,
+       "w": 28,
+       "h": 26,
+       "label": null
+      },
+      {
+       "kind": "room",
+       "x": 35,
+       "y": 0,
+       "w": 30,
+       "h": 18,
+       "label": null
+      },
+      {
+       "kind": "room",
+       "x": 38,
+       "y": 24,
+       "w": 24,
+       "h": 11,
+       "label": null
+      },
+      {
+       "kind": "room",
+       "x": 72,
+       "y": 0,
+       "w": 28,
+       "h": 25,
+       "label": null
+      },
+      {
+       "kind": "room",
+       "x": 72,
+       "y": 27,
+       "w": 28,
+       "h": 25,
+       "label": null
+      },
+      {
+       "kind": "room",
+       "x": 72,
+       "y": 54,
+       "w": 28,
+       "h": 26,
+       "label": null
+      },
+      {
+       "kind": "desk",
+       "x": 37,
+       "y": 44,
+       "w": 26,
+       "h": 11,
+       "label": "Information"
+      },
+      {
+       "kind": "entrance",
+       "x": 40,
+       "y": 78,
+       "w": 20,
+       "h": 8,
+       "label": "Entrance"
       }
+     ],
+     "markers": [
+      {
+       "key": "A",
+       "x": 14,
+       "y": 67
+      },
+      {
+       "key": "B",
+       "x": 14,
+       "y": 39.5
+      },
+      {
+       "key": "C",
+       "x": 14,
+       "y": 12.5
+      },
+      {
+       "key": "D",
+       "x": 50,
+       "y": 9
+      },
+      {
+       "key": "E",
+       "x": 50,
+       "y": 29.5
+      },
+      {
+       "key": "F",
+       "x": 86,
+       "y": 12.5
+      },
+      {
+       "key": "G",
+       "x": 86,
+       "y": 39.5
+      },
+      {
+       "key": "H",
+       "x": 86,
+       "y": 67
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "lt2-2-q15",
+      "number": 15,
+      "prompt": "children's library",
+      "options": null,
+      "answers": [
+       "A"
+      ],
+      "explanation": "It is the first room on the left as you come in, beside the entrance.",
+      "evidence": "the first room on your left is the children's library"
+     },
+     {
+      "id": "lt2-2-q16",
+      "number": 16,
+      "prompt": "café",
+      "options": null,
+      "answers": [
+       "H"
+      ],
+      "explanation": "Turn right at the entrance: the corner next to the entrance.",
+      "evidence": "It's in the corner next to the entrance"
+     },
+     {
+      "id": "lt2-2-q17",
+      "number": 17,
+      "prompt": "exhibition room",
+      "options": null,
+      "answers": [
+       "D"
+      ],
+      "explanation": "Straight ahead past the desk, in the middle of the back wall.",
+      "evidence": "in the middle of the back wall, is the exhibition room"
+     },
+     {
+      "id": "lt2-2-q18",
+      "number": 18,
+      "prompt": "computer room",
+      "options": null,
+      "answers": [
+       "B"
+      ],
+      "explanation": "The middle room of the three on the left side.",
+      "evidence": "It's the middle one of the three rooms on that side."
+     },
+     {
+      "id": "lt2-2-q19",
+      "number": 19,
+      "prompt": "quiet study room",
+      "options": null,
+      "answers": [
+       "C"
+      ],
+      "explanation": "The far left corner at the back.",
+      "evidence": "It's in the far left corner, at the back of the building."
+     },
+     {
+      "id": "lt2-2-q20",
+      "number": 20,
+      "prompt": "meeting room",
+      "options": null,
+      "answers": [
+       "F"
+      ],
+      "explanation": "At the back on the opposite side: the far right corner.",
+      "evidence": "in the far right corner"
+     }
     ]
-  }
+   }
+  ]
+ },
+ {
+  "id": "lt2-3",
+  "test": 2,
+  "part": 3,
+  "title": "A project on student sleep",
+  "topic": "Psychology",
+  "context": "Two psychology students, Priya and Ben, discuss their sleep study with their supervisor.",
+  "lines": [
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Part three. You will hear two psychology students, Priya and Ben, talking to their supervisor about a study of student sleep. First, you have some time to look at questions twenty-one to twenty-five.",
+    "pause": 15.0
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen carefully and answer questions twenty-one to twenty-five.",
+    "pause": 1.0
+   },
+   {
+    "speaker": "Supervisor",
+    "voice": "gb-m",
+    "text": "Hello, both of you. So, your proposal on student sleep. I enjoyed it. What made you pick that subject?",
+    "pause": null
+   },
+   {
+    "speaker": "Priya",
+    "voice": "in-f",
+    "text": "Well, there's been a lot in the news about it, and Ben is always tired. But really it was a lecture last term. Doctor Marsh mentioned that nearly all the research is about teenagers, and hardly anyone has looked at university students living away from home.",
+    "pause": null
+   },
+   {
+    "speaker": "Ben",
+    "voice": "au-m",
+    "text": "So we thought there was a gap we could fill.",
+    "pause": null
+   },
+   {
+    "speaker": "Supervisor",
+    "voice": "gb-m",
+    "text": "Good reason. Now, how will you measure sleep? You had three possibilities in the proposal.",
+    "pause": null
+   },
+   {
+    "speaker": "Ben",
+    "voice": "au-m",
+    "text": "Yes. The sleep laboratory would give the best data, but it costs too much. And we thought about wearable trackers, but we'd only be able to borrow five of them.",
+    "pause": null
+   },
+   {
+    "speaker": "Priya",
+    "voice": "in-f",
+    "text": "So we've decided on a sleep diary. People fill it in each morning, and we can have as many people as we like.",
+    "pause": null
+   },
+   {
+    "speaker": "Supervisor",
+    "voice": "gb-m",
+    "text": "That's sensible, although you do need to be aware of its weakness.",
+    "pause": null
+   },
+   {
+    "speaker": "Priya",
+    "voice": "in-f",
+    "text": "You mean that people won't bother to fill it in?",
+    "pause": null
+   },
+   {
+    "speaker": "Supervisor",
+    "voice": "gb-m",
+    "text": "Not so much that. Most do, if you remind them. The difficulty is that people are not very good at judging how long they've slept. They usually think it's less than it really is.",
+    "pause": null
+   },
+   {
+    "speaker": "Ben",
+    "voice": "au-m",
+    "text": "So we should mention that when we discuss the results.",
+    "pause": null
+   },
+   {
+    "speaker": "Supervisor",
+    "voice": "gb-m",
+    "text": "Exactly. And who are you going to ask? You've written first-year students.",
+    "pause": null
+   },
+   {
+    "speaker": "Priya",
+    "voice": "in-f",
+    "text": "We did think about comparing first years with final years, but we've changed our minds. We'd like to look at first years only, and compare people living in halls with people in private flats.",
+    "pause": null
+   },
+   {
+    "speaker": "Supervisor",
+    "voice": "gb-m",
+    "text": "That's a cleaner comparison. And how long will it last?",
+    "pause": null
+   },
+   {
+    "speaker": "Ben",
+    "voice": "au-m",
+    "text": "We said one week, but then we realised that a single week might not be typical, especially if there's a deadline. A month seems a lot to ask of people, so we're going for two weeks.",
+    "pause": null
+   },
+   {
+    "speaker": "Supervisor",
+    "voice": "gb-m",
+    "text": "I think that's about right.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Before you hear the rest of the conversation, you have some time to look at questions twenty-six to thirty.",
+    "pause": 15.0
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen and answer questions twenty-six to thirty.",
+    "pause": 1.0
+   },
+   {
+    "speaker": "Supervisor",
+    "voice": "gb-m",
+    "text": "Let's divide up the work, then. Who's writing the background section, on earlier research?",
+    "pause": null
+   },
+   {
+    "speaker": "Priya",
+    "voice": "in-f",
+    "text": "I'll do that. I've already read about a dozen of the papers.",
+    "pause": null
+   },
+   {
+    "speaker": "Supervisor",
+    "voice": "gb-m",
+    "text": "And the ethics form? That has to be in by the end of next week.",
+    "pause": null
+   },
+   {
+    "speaker": "Ben",
+    "voice": "au-m",
+    "text": "I can take that. I did one for my last project, so I know how it works.",
+    "pause": null
+   },
+   {
+    "speaker": "Supervisor",
+    "voice": "gb-m",
+    "text": "Good. Then there's finding people to take part.",
+    "pause": null
+   },
+   {
+    "speaker": "Priya",
+    "voice": "in-f",
+    "text": "That's a big job. I think we both need to do it. I can speak to people in halls, and Ben knows more people in flats.",
+    "pause": null
+   },
+   {
+    "speaker": "Ben",
+    "voice": "au-m",
+    "text": "Agreed. We'll share that one.",
+    "pause": null
+   },
+   {
+    "speaker": "Supervisor",
+    "voice": "gb-m",
+    "text": "And the statistics?",
+    "pause": null
+   },
+   {
+    "speaker": "Ben",
+    "voice": "au-m",
+    "text": "Priya's much better at statistics than I am, but she's got the background section as well, so I said I'd have a go.",
+    "pause": null
+   },
+   {
+    "speaker": "Priya",
+    "voice": "in-f",
+    "text": "Actually, Ben, I'd rather do it. I enjoy it, and it'll be quicker.",
+    "pause": null
+   },
+   {
+    "speaker": "Ben",
+    "voice": "au-m",
+    "text": "Well, if you're sure. I won't argue. You do the statistics, then.",
+    "pause": null
+   },
+   {
+    "speaker": "Supervisor",
+    "voice": "gb-m",
+    "text": "And the poster, for the department exhibition?",
+    "pause": null
+   },
+   {
+    "speaker": "Priya",
+    "voice": "in-f",
+    "text": "Neither of us is any good at design.",
+    "pause": null
+   },
+   {
+    "speaker": "Supervisor",
+    "voice": "gb-m",
+    "text": "The department has a technician, Louise, who makes posters for students. You send her the text and she does the rest.",
+    "pause": null
+   },
+   {
+    "speaker": "Ben",
+    "voice": "au-m",
+    "text": "Oh, perfect. Let's ask her to do it.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "That is the end of part three.",
+    "pause": 1.0
+   }
+  ],
+  "groups": [
+   {
+    "kind": "Multiple Choice",
+    "style": "choice",
+    "instructions": "Choose the correct letter, A, B or C.",
+    "wordLimit": null,
+    "sharedOptions": null,
+    "map": null,
+    "questions": [
+     {
+      "id": "lt2-3-q21",
+      "number": 21,
+      "prompt": "Why did the students choose to study sleep?",
+      "options": [
+       {
+        "key": "A",
+        "text": "Ben has a personal problem with sleep."
+       },
+       {
+        "key": "B",
+        "text": "They read several news reports about it."
+       },
+       {
+        "key": "C",
+        "text": "A lecturer pointed out a lack of research."
+       }
+      ],
+      "answers": [
+       "C"
+      ],
+      "explanation": "The news and Ben's tiredness are mentioned, but \"really it was a lecture\".",
+      "evidence": "But really it was a lecture last term."
+     },
+     {
+      "id": "lt2-3-q22",
+      "number": 22,
+      "prompt": "Why did they reject the sleep laboratory?",
+      "options": [
+       {
+        "key": "A",
+        "text": "It would be too expensive."
+       },
+       {
+        "key": "B",
+        "text": "It could take only five people."
+       },
+       {
+        "key": "C",
+        "text": "Its results would be less reliable."
+       }
+      ],
+      "answers": [
+       "A"
+      ],
+      "explanation": "It would give the best data, but it costs too much.",
+      "evidence": "it costs too much"
+     },
+     {
+      "id": "lt2-3-q23",
+      "number": 23,
+      "prompt": "What does the supervisor say is the main weakness of a sleep diary?",
+      "options": [
+       {
+        "key": "A",
+        "text": "People often forget to complete it."
+       },
+       {
+        "key": "B",
+        "text": "People judge their own sleep inaccurately."
+       },
+       {
+        "key": "C",
+        "text": "People find it unpleasant to use every morning."
+       }
+      ],
+      "answers": [
+       "B"
+      ],
+      "explanation": "He says most people do fill it in. The difficulty is judging sleep length.",
+      "evidence": "people are not very good at judging how long they've slept"
+     },
+     {
+      "id": "lt2-3-q24",
+      "number": 24,
+      "prompt": "The study will compare",
+      "options": [
+       {
+        "key": "A",
+        "text": "first-year students and final-year students."
+       },
+       {
+        "key": "B",
+        "text": "students living in two types of accommodation."
+       },
+       {
+        "key": "C",
+        "text": "university students and teenagers at home."
+       }
+      ],
+      "answers": [
+       "B"
+      ],
+      "explanation": "They changed their minds about final years.",
+      "evidence": "compare people living in halls with people in private flats"
+     },
+     {
+      "id": "lt2-3-q25",
+      "number": 25,
+      "prompt": "The study will last for",
+      "options": [
+       {
+        "key": "A",
+        "text": "two weeks."
+       },
+       {
+        "key": "B",
+        "text": "one week."
+       },
+       {
+        "key": "C",
+        "text": "one month."
+       }
+      ],
+      "answers": [
+       "A"
+      ],
+      "explanation": "One week might not be typical and a month is too much to ask.",
+      "evidence": "so we're going for two weeks"
+     }
+    ]
+   },
+   {
+    "kind": "Matching",
+    "style": "select",
+    "instructions": "Who will do each of the following tasks? Choose the correct letter, A–D. You may use any letter more than once.",
+    "wordLimit": null,
+    "sharedOptions": [
+     {
+      "key": "A",
+      "text": "Priya"
+     },
+     {
+      "key": "B",
+      "text": "Ben"
+     },
+     {
+      "key": "C",
+      "text": "both students"
+     },
+     {
+      "key": "D",
+      "text": "someone else"
+     }
+    ],
+    "map": null,
+    "questions": [
+     {
+      "id": "lt2-3-q26",
+      "number": 26,
+      "prompt": "write the background section",
+      "options": null,
+      "answers": [
+       "A"
+      ],
+      "explanation": "Priya has already read about a dozen papers.",
+      "evidence": "I'll do that. I've already read about a dozen of the papers."
+     },
+     {
+      "id": "lt2-3-q27",
+      "number": 27,
+      "prompt": "complete the ethics form",
+      "options": null,
+      "answers": [
+       "B"
+      ],
+      "explanation": "Ben has done one before.",
+      "evidence": "I can take that. I did one for my last project"
+     },
+     {
+      "id": "lt2-3-q28",
+      "number": 28,
+      "prompt": "find people to take part",
+      "options": null,
+      "answers": [
+       "C"
+      ],
+      "explanation": "They will share this job.",
+      "evidence": "We'll share that one."
+     },
+     {
+      "id": "lt2-3-q29",
+      "number": 29,
+      "prompt": "analyse the statistics",
+      "options": null,
+      "answers": [
+       "A"
+      ],
+      "explanation": "Ben offered first, but Priya would rather do it and he agrees.",
+      "evidence": "You do the statistics, then."
+     },
+     {
+      "id": "lt2-3-q30",
+      "number": 30,
+      "prompt": "design the poster",
+      "options": null,
+      "answers": [
+       "D"
+      ],
+      "explanation": "Louise, the department technician, will make it.",
+      "evidence": "The department has a technician, Louise, who makes posters for students."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lt2-4",
+  "test": 2,
+  "part": 4,
+  "title": "Seed banks",
+  "topic": "Environment",
+  "context": "Part of a lecture in a plant science course.",
+  "lines": [
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Part four. You will hear part of a lecture about seed banks. First, you have some time to look at questions thirty-one to forty.",
+    "pause": 20.0
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen carefully and answer questions thirty-one to forty.",
+    "pause": 1.0
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "ie-f",
+    "text": "Good morning. In today's lecture I'm going to talk about seed banks: what they are, how they work, and why they matter.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "ie-f",
+    "text": "A seed bank is a store of seeds, kept as a kind of insurance against disaster. If a plant disappears from the wild, or a crop is destroyed by disease, the seeds in the bank mean that it can be grown again.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "ie-f",
+    "text": "There are well over a thousand seed collections around the world. Most of them concentrate on food crops, but some, such as the Millennium Seed Bank in England, specialise in wild plants.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "ie-f",
+    "text": "So how does it work? When seeds arrive, they are first cleaned, and then a sample is examined by X-ray. This shows whether the seeds are full or empty, without damaging them.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "ie-f",
+    "text": "The next step is the most important one. The seeds are dried slowly in a special room. Moisture is the great enemy of stored seeds. If there's too much water inside a seed when it's frozen, ice forms and kills it.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "ie-f",
+    "text": "Once they're dry, the seeds are sealed in containers, usually made of glass or foil, and stored at about minus twenty degrees. In these conditions, many kinds of seed can survive for decades, and some for centuries.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "ie-f",
+    "text": "But a seed bank isn't a museum. Every ten years or so, a few seeds are taken out and planted to test them. If fewer than about three quarters of them grow, the whole collection has to be replaced with fresh seeds.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "ie-f",
+    "text": "Now, the best known seed bank is probably the Svalbard Global Seed Vault, which opened in two thousand and eight. It's on a Norwegian island, deep inside a mountain. The location was chosen because the ground there is permanently frozen, so the seeds should stay cold even if the electricity fails.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "ie-f",
+    "text": "Svalbard works a little like a safety deposit box. Countries send copies of their seeds, but they remain the owner of them. Nobody else is allowed to open the boxes.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "ie-f",
+    "text": "The first country to ask for seeds back, or rather the first organisation, was a research centre from Syria. It had lost access to its own collection because of the war. In two thousand and fifteen it withdrew seeds from Svalbard, planted them in Lebanon and Morocco, and later returned new copies to the vault.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "ie-f",
+    "text": "There are limits, of course. Some seeds can't be dried at all. Many tropical trees, and also crops such as cocoa and avocado, have seeds that die when they lose water. For these plants, scientists have to keep living collections, in gardens or in laboratories.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "ie-f",
+    "text": "And there's a deeper criticism. A seed in a freezer has stopped evolving, while the world outside keeps changing. That's why most experts say that seed banks should support the protection of natural habitats, and never replace it.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "That is the end of part four.",
+    "pause": 1.0
+   }
+  ],
+  "groups": [
+   {
+    "kind": "Note Completion",
+    "style": "text",
+    "instructions": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+    "wordLimit": 1,
+    "sharedOptions": null,
+    "map": null,
+    "questions": [
+     {
+      "id": "lt2-4-q31",
+      "number": 31,
+      "prompt": "Purpose: seeds are kept as a type of ______ against disaster.",
+      "options": null,
+      "answers": [
+       "insurance"
+      ],
+      "explanation": "\"A kind of insurance against disaster.\"",
+      "evidence": "kept as a kind of insurance against disaster"
+     },
+     {
+      "id": "lt2-4-q32",
+      "number": 32,
+      "prompt": "The Millennium Seed Bank specialises in ______ plants.",
+      "options": null,
+      "answers": [
+       "wild"
+      ],
+      "explanation": "Most collections hold food crops, but this one specialises in wild plants.",
+      "evidence": "specialise in wild plants"
+     },
+     {
+      "id": "lt2-4-q33",
+      "number": 33,
+      "prompt": "X-rays show whether seeds are full or ______.",
+      "options": null,
+      "answers": [
+       "empty"
+      ],
+      "explanation": "The X-ray checks this without damaging the seed.",
+      "evidence": "This shows whether the seeds are full or empty"
+     },
+     {
+      "id": "lt2-4-q34",
+      "number": 34,
+      "prompt": "Seeds must be dry, because ______ can form inside them and kill them.",
+      "options": null,
+      "answers": [
+       "ice"
+      ],
+      "explanation": "Water inside a frozen seed becomes ice.",
+      "evidence": "ice forms and kills it"
+     },
+     {
+      "id": "lt2-4-q35",
+      "number": 35,
+      "prompt": "Containers are made of ______ or foil.",
+      "options": null,
+      "answers": [
+       "glass"
+      ],
+      "explanation": "\"Usually made of glass or foil.\"",
+      "evidence": "usually made of glass or foil"
+     },
+     {
+      "id": "lt2-4-q36",
+      "number": 36,
+      "prompt": "Every ten years, some seeds are ______ to test them.",
+      "options": null,
+      "answers": [
+       "planted"
+      ],
+      "explanation": "A few are taken out and planted.",
+      "evidence": "a few seeds are taken out and planted to test them"
+     },
+     {
+      "id": "lt2-4-q37",
+      "number": 37,
+      "prompt": "The Svalbard vault is inside a ______.",
+      "options": null,
+      "answers": [
+       "mountain"
+      ],
+      "explanation": "It is \"deep inside a mountain\".",
+      "evidence": "deep inside a mountain"
+     },
+     {
+      "id": "lt2-4-q38",
+      "number": 38,
+      "prompt": "Seeds stay cold there even without ______.",
+      "options": null,
+      "answers": [
+       "electricity"
+      ],
+      "explanation": "The ground is permanently frozen.",
+      "evidence": "the seeds should stay cold even if the electricity fails"
+     },
+     {
+      "id": "lt2-4-q39",
+      "number": 39,
+      "prompt": "Seeds of some crops, such as avocado and ______, cannot be dried.",
+      "options": null,
+      "answers": [
+       "cocoa"
+      ],
+      "explanation": "Cocoa and avocado seeds die when they lose water.",
+      "evidence": "crops such as cocoa and avocado"
+     },
+     {
+      "id": "lt2-4-q40",
+      "number": 40,
+      "prompt": "Seed banks should not replace the protection of natural ______.",
+      "options": null,
+      "answers": [
+       "habitats"
+      ],
+      "explanation": "They should support the protection of habitats, never replace it.",
+      "evidence": "support the protection of natural habitats"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lt3-1",
+  "test": 3,
+  "part": 1,
+  "title": "Renting a van",
+  "topic": "Daily life",
+  "context": "A woman phones a hire company to rent a van for moving house.",
+  "lines": [
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Part one. You will hear a woman phoning a hire company to rent a van. First, you have some time to look at questions one to six.",
+    "pause": 15.0
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen carefully and answer questions one to six.",
+    "pause": 1.0
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "Kingsway Van Hire, good morning.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "Hello. I'm moving house next month, and I'd like to rent a van, please.",
+    "pause": null
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "Certainly. What size were you thinking of? We have small, medium and large.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "I've got a one-bedroom apartment. I thought a small one might do.",
+    "pause": null
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "Have you got any large furniture? A sofa, for example?",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "Yes, a sofa, and a double bed.",
+    "pause": null
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "Then I'd recommend the medium. A sofa won't fit in the small one.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "OK, medium it is.",
+    "pause": null
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "And what date is that for?",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "I get the keys on Friday the eighteenth, but I won't be moving until the Saturday, so that's the nineteenth of May.",
+    "pause": null
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "The nineteenth. That's fine. Is that just for the one day?",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "Could I keep it until Sunday evening? It'll take me a while to unload everything.",
+    "pause": null
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "Of course. So that's two days. The price is sixty-five pounds a day, but at weekends there's a special offer: two days for a hundred and ten pounds.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "A hundred and ten for the weekend. That's great. Does that include fuel?",
+    "pause": null
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "No, the van comes with a full tank, and you fill it up before you bring it back. But insurance is included in the price.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "Good. That was going to be my next question.",
+    "pause": null
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "Now, could I take your name?",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "It's Rachel Whitlock. That's W, H, I, T, L, O, C, K.",
+    "pause": null
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "Thank you. And how long have you had your driving licence? You need to have held it for at least two years.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "Oh, much longer than that. I've had it for nine years.",
+    "pause": null
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "Perfect.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Before you hear the rest of the conversation, you have some time to look at questions seven to ten.",
+    "pause": 15.0
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen and answer questions seven to ten.",
+    "pause": 1.0
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "Would you like to add any extra equipment? Most people who are moving take a trolley.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "What's that for exactly?",
+    "pause": null
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "It's for heavy things, like a fridge or a washing machine. It's eight pounds.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "Yes, I'll definitely need that. What about blankets, to stop the furniture getting scratched?",
+    "pause": null
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "You'll find a set of blankets in every van, at no extra cost.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "Excellent. And boxes?",
+    "pause": null
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "We sell those, but to be honest, the supermarket will usually give them to you for nothing.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "That's a good tip, thank you. So, just the trolley. Where do I collect the van?",
+    "pause": null
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "Not from this office, I'm afraid. We're on the High Street, and there's no parking. The vans are kept at our depot on Mill Lane, behind the hospital.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "Mill Lane. I know it. And what time can I pick it up?",
+    "pause": null
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "The depot opens at half past seven, but it's always busy then. If you come at eight, you won't have to wait.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "Eight o'clock, then. And do I pay now?",
+    "pause": null
+   },
+   {
+    "speaker": "Agent",
+    "voice": "gb-m",
+    "text": "We just take a deposit of fifty pounds today, and you'll get that back when you return the van. You pay the rest when you collect it.",
+    "pause": null
+   },
+   {
+    "speaker": "Woman",
+    "voice": "us-f",
+    "text": "That's fine. I'll give you my card number.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "That is the end of part one.",
+    "pause": 1.0
+   }
+  ],
+  "groups": [
+   {
+    "kind": "Form Completion",
+    "style": "text",
+    "instructions": "Complete the booking form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+    "wordLimit": 2,
+    "sharedOptions": null,
+    "map": null,
+    "questions": [
+     {
+      "id": "lt3-1-q1",
+      "number": 1,
+      "prompt": "Size of van: ______",
+      "options": null,
+      "answers": [
+       "medium"
+      ],
+      "explanation": "A sofa won't fit in the small van, so she takes the medium.",
+      "evidence": "OK, medium it is."
+     },
+     {
+      "id": "lt3-1-q2",
+      "number": 2,
+      "prompt": "Start date: Saturday ______ May",
+      "options": null,
+      "answers": [
+       "19",
+       "19th",
+       "nineteenth",
+       "nineteen"
+      ],
+      "explanation": "She gets the keys on the 18th but moves on the 19th.",
+      "evidence": "so that's the nineteenth of May"
+     },
+     {
+      "id": "lt3-1-q3",
+      "number": 3,
+      "prompt": "Total price for the weekend: £ ______",
+      "options": null,
+      "answers": [
+       "110",
+       "hundred and ten",
+       "one hundred and ten"
+      ],
+      "explanation": "£65 is the price for a single day. The weekend offer is £110.",
+      "evidence": "two days for a hundred and ten pounds"
+     },
+     {
+      "id": "lt3-1-q4",
+      "number": 4,
+      "prompt": "Included in the price: ______",
+      "options": null,
+      "answers": [
+       "insurance"
+      ],
+      "explanation": "Fuel is not included, but insurance is.",
+      "evidence": "insurance is included in the price"
+     },
+     {
+      "id": "lt3-1-q5",
+      "number": 5,
+      "prompt": "Name: Rachel ______",
+      "options": null,
+      "answers": [
+       "Whitlock"
+      ],
+      "explanation": "The name is spelled W-H-I-T-L-O-C-K.",
+      "evidence": "That's W, H, I, T, L, O, C, K."
+     },
+     {
+      "id": "lt3-1-q6",
+      "number": 6,
+      "prompt": "Has had a driving licence for ______ years",
+      "options": null,
+      "answers": [
+       "9",
+       "nine"
+      ],
+      "explanation": "Two years is the minimum. She has had hers for nine.",
+      "evidence": "I've had it for nine years."
+     }
+    ]
+   },
+   {
+    "kind": "Multiple Choice",
+    "style": "choice",
+    "instructions": "Choose the correct letter, A, B or C.",
+    "wordLimit": null,
+    "sharedOptions": null,
+    "map": null,
+    "questions": [
+     {
+      "id": "lt3-1-q7",
+      "number": 7,
+      "prompt": "What extra equipment does the woman decide to rent?",
+      "options": [
+       {
+        "key": "A",
+        "text": "a set of blankets for the furniture"
+       },
+       {
+        "key": "B",
+        "text": "a trolley"
+       },
+       {
+        "key": "C",
+        "text": "some boxes"
+       }
+      ],
+      "answers": [
+       "B"
+      ],
+      "explanation": "Blankets are free and she can get boxes elsewhere, \"so, just the trolley\".",
+      "evidence": "So, just the trolley."
+     },
+     {
+      "id": "lt3-1-q8",
+      "number": 8,
+      "prompt": "Where will she collect the van?",
+      "options": [
+       {
+        "key": "A",
+        "text": "from the office in the High Street"
+       },
+       {
+        "key": "B",
+        "text": "from the hospital car park"
+       },
+       {
+        "key": "C",
+        "text": "from a depot in Mill Lane"
+       }
+      ],
+      "answers": [
+       "C"
+      ],
+      "explanation": "The office is on the High Street, but the vans are at the depot.",
+      "evidence": "The vans are kept at our depot on Mill Lane"
+     },
+     {
+      "id": "lt3-1-q9",
+      "number": 9,
+      "prompt": "What time does she agree to arrive?",
+      "options": [
+       {
+        "key": "A",
+        "text": "8.00"
+       },
+       {
+        "key": "B",
+        "text": "7.30"
+       },
+       {
+        "key": "C",
+        "text": "8.30"
+       }
+      ],
+      "answers": [
+       "A"
+      ],
+      "explanation": "The depot opens at 7.30, but it is busy then.",
+      "evidence": "Eight o'clock, then."
+     },
+     {
+      "id": "lt3-1-q10",
+      "number": 10,
+      "prompt": "What must she pay today?",
+      "options": [
+       {
+        "key": "A",
+        "text": "a deposit"
+       },
+       {
+        "key": "B",
+        "text": "the full cost of the rental"
+       },
+       {
+        "key": "C",
+        "text": "half of the price"
+       }
+      ],
+      "answers": [
+       "A"
+      ],
+      "explanation": "A £50 deposit now; the rest is paid at collection.",
+      "evidence": "We just take a deposit of fifty pounds today"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lt3-2",
+  "test": 3,
+  "part": 2,
+  "title": "The Greenfield food festival",
+  "topic": "Community",
+  "context": "An organiser gives information about a weekend food festival in a park.",
+  "lines": [
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Part two. You will hear a local radio interview with the organiser of a food festival. First, you have some time to look at questions eleven to fifteen.",
+    "pause": 15.0
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen carefully and answer questions eleven to fifteen.",
+    "pause": 1.0
+   },
+   {
+    "speaker": "Presenter",
+    "voice": "gb-f",
+    "text": "With me this morning is Marcus Bell, who's organising this year's Greenfield food festival. Marcus, it's the festival's tenth birthday, isn't it?",
+    "pause": null
+   },
+   {
+    "speaker": "Marcus",
+    "voice": "gb-m",
+    "text": "It is, and it's grown a lot. It began as a small farmers' market with just six stalls. Then a local chef offered to give a cooking lesson, two hundred people turned up, and we realised we had something bigger on our hands.",
+    "pause": null
+   },
+   {
+    "speaker": "Presenter",
+    "voice": "gb-f",
+    "text": "And what's different this year?",
+    "pause": null
+   },
+   {
+    "speaker": "Marcus",
+    "voice": "gb-m",
+    "text": "Well, the music stage is back, as always. The big change is that we've moved from September to June. We had heavy rain three years running, and we couldn't face a fourth.",
+    "pause": null
+   },
+   {
+    "speaker": "Presenter",
+    "voice": "gb-f",
+    "text": "Very wise. And what about tickets?",
+    "pause": null
+   },
+   {
+    "speaker": "Marcus",
+    "voice": "gb-m",
+    "text": "Entry used to be free, but costs have gone up, so we now charge five pounds for adults. Children under twelve still get in for nothing. If you buy online before Friday, it's four pounds instead of five.",
+    "pause": null
+   },
+   {
+    "speaker": "Presenter",
+    "voice": "gb-f",
+    "text": "I hear you're trying to cut down on rubbish.",
+    "pause": null
+   },
+   {
+    "speaker": "Marcus",
+    "voice": "gb-m",
+    "text": "We are. Last year we recycled a lot of plastic, but we'd rather not have it at all. So this year, food will be served on plates that you return afterwards. You pay a pound when you get your food, and you get it back with the plate.",
+    "pause": null
+   },
+   {
+    "speaker": "Presenter",
+    "voice": "gb-f",
+    "text": "And how should people get there?",
+    "pause": null
+   },
+   {
+    "speaker": "Marcus",
+    "voice": "gb-m",
+    "text": "Please don't drive if you can help it. The car park only has eighty spaces, and those are mostly for disabled visitors. The railway station is a long walk away, but there'll be a free bus from the town hall every fifteen minutes.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Before you hear the rest of the interview, you have some time to look at the map and questions sixteen to twenty.",
+    "pause": 15.0
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen and answer questions sixteen to twenty.",
+    "pause": 1.0
+   },
+   {
+    "speaker": "Presenter",
+    "voice": "gb-f",
+    "text": "Could you tell us where everything is? People can follow this on the map on our website.",
+    "pause": null
+   },
+   {
+    "speaker": "Marcus",
+    "voice": "gb-m",
+    "text": "Sure. You come in through the main gate, which is on the south side of the park, at the bottom of the map. The main path runs straight up from there to the lake in the middle.",
+    "pause": null
+   },
+   {
+    "speaker": "Marcus",
+    "voice": "gb-m",
+    "text": "The cooking school is the first thing you'll see. It's just inside the gate, on the left of the main path.",
+    "pause": null
+   },
+   {
+    "speaker": "Marcus",
+    "voice": "gb-m",
+    "text": "The street food stalls are the most popular part, so we've given them the most space. Go up to the lake and turn right. They're on the east side, between the lake and the edge of the park.",
+    "pause": null
+   },
+   {
+    "speaker": "Marcus",
+    "voice": "gb-m",
+    "text": "The music stage is on the far side of the lake. It's directly north of the water, so the sound carries across nicely.",
+    "pause": null
+   },
+   {
+    "speaker": "Marcus",
+    "voice": "gb-m",
+    "text": "For families, the children's area is in the north-west corner of the park. It's under the trees, so there's plenty of shade.",
+    "pause": null
+   },
+   {
+    "speaker": "Marcus",
+    "voice": "gb-m",
+    "text": "And the farmers' market, where it all began, is on the west side, between the lake and the edge of the park. So it's straight across the water from the street food.",
+    "pause": null
+   },
+   {
+    "speaker": "Presenter",
+    "voice": "gb-f",
+    "text": "Wonderful. Marcus, thank you very much.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "That is the end of part two.",
+    "pause": 1.0
+   }
+  ],
+  "groups": [
+   {
+    "kind": "Multiple Choice",
+    "style": "choice",
+    "instructions": "Choose the correct letter, A, B or C.",
+    "wordLimit": null,
+    "sharedOptions": null,
+    "map": null,
+    "questions": [
+     {
+      "id": "lt3-2-q11",
+      "number": 11,
+      "prompt": "The festival began as",
+      "options": [
+       {
+        "key": "A",
+        "text": "a market for local farmers."
+       },
+       {
+        "key": "B",
+        "text": "a cooking lesson by a chef."
+       },
+       {
+        "key": "C",
+        "text": "an outdoor music event."
+       }
+      ],
+      "answers": [
+       "A"
+      ],
+      "explanation": "It started with six market stalls. The cooking lesson came later.",
+      "evidence": "It began as a small farmers' market"
+     },
+     {
+      "id": "lt3-2-q12",
+      "number": 12,
+      "prompt": "What is new this year?",
+      "options": [
+       {
+        "key": "A",
+        "text": "There will be live music."
+       },
+       {
+        "key": "B",
+        "text": "There will be more food stalls than before."
+       },
+       {
+        "key": "C",
+        "text": "It will be held in a different month."
+       }
+      ],
+      "answers": [
+       "C"
+      ],
+      "explanation": "The stage returns \"as always\". The date is the big change.",
+      "evidence": "we've moved from September to June"
+     },
+     {
+      "id": "lt3-2-q13",
+      "number": 13,
+      "prompt": "How much does an adult ticket cost if you buy it online before Friday?",
+      "options": [
+       {
+        "key": "A",
+        "text": "nothing"
+       },
+       {
+        "key": "B",
+        "text": "£4"
+       },
+       {
+        "key": "C",
+        "text": "£5"
+       }
+      ],
+      "answers": [
+       "B"
+      ],
+      "explanation": "The full price is £5, reduced to £4 online.",
+      "evidence": "it's four pounds instead of five"
+     },
+     {
+      "id": "lt3-2-q14",
+      "number": 14,
+      "prompt": "How is the festival reducing waste this year?",
+      "options": [
+       {
+        "key": "A",
+        "text": "by using plates that can be returned"
+       },
+       {
+        "key": "B",
+        "text": "by recycling all plastic plates and cups"
+       },
+       {
+        "key": "C",
+        "text": "by asking visitors to bring their own plates"
+       }
+      ],
+      "answers": [
+       "A"
+      ],
+      "explanation": "They recycled plastic last year. This year the plates are returned.",
+      "evidence": "food will be served on plates that you return afterwards"
+     },
+     {
+      "id": "lt3-2-q15",
+      "number": 15,
+      "prompt": "What is the best way to reach the festival?",
+      "options": [
+       {
+        "key": "A",
+        "text": "by car"
+       },
+       {
+        "key": "B",
+        "text": "by train"
+       },
+       {
+        "key": "C",
+        "text": "by bus"
+       }
+      ],
+      "answers": [
+       "C"
+      ],
+      "explanation": "Parking is limited and the station is a long walk away.",
+      "evidence": "there'll be a free bus from the town hall every fifteen minutes"
+     }
+    ]
+   },
+   {
+    "kind": "Map Labelling",
+    "style": "select",
+    "instructions": "Label the map below. Choose the correct letter, A–G, for each place.",
+    "wordLimit": null,
+    "sharedOptions": [
+     {
+      "key": "A",
+      "text": "A"
+     },
+     {
+      "key": "B",
+      "text": "B"
+     },
+     {
+      "key": "C",
+      "text": "C"
+     },
+     {
+      "key": "D",
+      "text": "D"
+     },
+     {
+      "key": "E",
+      "text": "E"
+     },
+     {
+      "key": "F",
+      "text": "F"
+     },
+     {
+      "key": "G",
+      "text": "G"
+     }
+    ],
+    "map": {
+     "title": "Greenfield Park",
+     "height": 100,
+     "compass": true,
+     "summary": "Map of a park with north at the top. The main gate is at the bottom in the centre. A path leads north to a lake in the middle. A is west of the lake, B is just inside the gate on the left of the path, C is the north-west corner, D is directly north of the lake, E is just inside the gate on the right, F is east of the lake and G is the north-east corner.",
+     "shapes": [
+      {
+       "kind": "grass",
+       "x": 0,
+       "y": 0,
+       "w": 100,
+       "h": 94,
+       "label": null
+      },
+      {
+       "kind": "path",
+       "x": 47,
+       "y": 60,
+       "w": 6,
+       "h": 34,
+       "label": null
+      },
+      {
+       "kind": "water",
+       "x": 33,
+       "y": 36,
+       "w": 34,
+       "h": 25,
+       "label": "Lake"
+      },
+      {
+       "kind": "entrance",
+       "x": 38,
+       "y": 92,
+       "w": 24,
+       "h": 8,
+       "label": "Main gate"
+      }
+     ],
+     "markers": [
+      {
+       "key": "A",
+       "x": 15,
+       "y": 48
+      },
+      {
+       "key": "B",
+       "x": 31,
+       "y": 82
+      },
+      {
+       "key": "C",
+       "x": 14,
+       "y": 13
+      },
+      {
+       "key": "D",
+       "x": 50,
+       "y": 22
+      },
+      {
+       "key": "E",
+       "x": 69,
+       "y": 82
+      },
+      {
+       "key": "F",
+       "x": 85,
+       "y": 48
+      },
+      {
+       "key": "G",
+       "x": 86,
+       "y": 13
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "lt3-2-q16",
+      "number": 16,
+      "prompt": "cooking school",
+      "options": null,
+      "answers": [
+       "B"
+      ],
+      "explanation": "Just inside the gate, on the left of the main path.",
+      "evidence": "It's just inside the gate, on the left of the main path."
+     },
+     {
+      "id": "lt3-2-q17",
+      "number": 17,
+      "prompt": "street food stalls",
+      "options": null,
+      "answers": [
+       "F"
+      ],
+      "explanation": "Turn right at the lake: the east side.",
+      "evidence": "They're on the east side, between the lake and the edge of the park."
+     },
+     {
+      "id": "lt3-2-q18",
+      "number": 18,
+      "prompt": "music stage",
+      "options": null,
+      "answers": [
+       "D"
+      ],
+      "explanation": "Directly north of the lake, on the far side from the gate.",
+      "evidence": "It's directly north of the water"
+     },
+     {
+      "id": "lt3-2-q19",
+      "number": 19,
+      "prompt": "children's area",
+      "options": null,
+      "answers": [
+       "C"
+      ],
+      "explanation": "The north-west corner, top left on the map.",
+      "evidence": "the children's area is in the north-west corner of the park"
+     },
+     {
+      "id": "lt3-2-q20",
+      "number": 20,
+      "prompt": "farmers' market",
+      "options": null,
+      "answers": [
+       "A"
+      ],
+      "explanation": "On the west side, across the water from the street food.",
+      "evidence": "is on the west side, between the lake and the edge of the park"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lt3-3",
+  "test": 3,
+  "part": 3,
+  "title": "Choosing a case study",
+  "topic": "Business",
+  "context": "Two business students, Hannah and Omar, plan a case study on a bicycle company.",
+  "lines": [
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Part three. You will hear two business students, Hannah and Omar, planning a case study about a bicycle company. First, you have some time to look at questions twenty-one to twenty-five.",
+    "pause": 15.0
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen carefully and answer questions twenty-one to twenty-five.",
+    "pause": 1.0
+   },
+   {
+    "speaker": "Hannah",
+    "voice": "gb-f",
+    "text": "Omar, have you got a minute? We need to agree on the company for our case study.",
+    "pause": null
+   },
+   {
+    "speaker": "Omar",
+    "voice": "us-m",
+    "text": "Sure. I've been reading about that bicycle company, Pedalworks. I think it's perfect.",
+    "pause": null
+   },
+   {
+    "speaker": "Hannah",
+    "voice": "gb-f",
+    "text": "I thought you wanted to do a big international brand.",
+    "pause": null
+   },
+   {
+    "speaker": "Omar",
+    "voice": "us-m",
+    "text": "I did, but everybody chooses those. And with a big brand, you can only use what they publish. Pedalworks is twenty minutes from here, and the owner has agreed to talk to us.",
+    "pause": null
+   },
+   {
+    "speaker": "Hannah",
+    "voice": "gb-f",
+    "text": "Oh, that makes a real difference. OK, I'm convinced. So what's the story?",
+    "pause": null
+   },
+   {
+    "speaker": "Omar",
+    "voice": "us-m",
+    "text": "It started in nineteen ninety-eight as a repair shop. For years they made a small profit fixing bikes. Then, about ten years ago, sales of cheap bikes on the internet nearly finished them off.",
+    "pause": null
+   },
+   {
+    "speaker": "Hannah",
+    "voice": "gb-f",
+    "text": "Because people stopped repairing their old bikes?",
+    "pause": null
+   },
+   {
+    "speaker": "Omar",
+    "voice": "us-m",
+    "text": "Exactly. It was cheaper to buy a new one. So the owner did something unusual. She didn't cut her prices, and she didn't open more shops. She started building electric cargo bikes for businesses.",
+    "pause": null
+   },
+   {
+    "speaker": "Hannah",
+    "voice": "gb-f",
+    "text": "Like the ones the bakery uses for deliveries?",
+    "pause": null
+   },
+   {
+    "speaker": "Omar",
+    "voice": "us-m",
+    "text": "That's one of theirs. Now about seventy per cent of what they earn comes from companies, not from ordinary cyclists.",
+    "pause": null
+   },
+   {
+    "speaker": "Hannah",
+    "voice": "gb-f",
+    "text": "That's a big change. So was it the product that made the difference?",
+    "pause": null
+   },
+   {
+    "speaker": "Omar",
+    "voice": "us-m",
+    "text": "That's what I assumed. But when I spoke to the owner on the phone, she said other firms make similar bikes, and some are better. What companies really pay for is the service. If a bike breaks down, someone comes to fix it the same day.",
+    "pause": null
+   },
+   {
+    "speaker": "Hannah",
+    "voice": "gb-f",
+    "text": "So her old repair business turned out to be her biggest strength. I like that. That should be the centre of our case study.",
+    "pause": null
+   },
+   {
+    "speaker": "Omar",
+    "voice": "us-m",
+    "text": "I agree. What are you worried about? You've got that look.",
+    "pause": null
+   },
+   {
+    "speaker": "Hannah",
+    "voice": "gb-f",
+    "text": "It's the word limit. We've only got two thousand words, and there's so much here. I don't think finding information will be a problem. It's what to leave out.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Before you hear the rest of the conversation, you have some time to look at questions twenty-six to thirty.",
+    "pause": 15.0
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen and answer questions twenty-six to thirty.",
+    "pause": 1.0
+   },
+   {
+    "speaker": "Omar",
+    "voice": "us-m",
+    "text": "Let's go through the sections, then. What about the company's history?",
+    "pause": null
+   },
+   {
+    "speaker": "Hannah",
+    "voice": "gb-f",
+    "text": "Keep it very short. One paragraph is enough. The reader only needs the basic facts.",
+    "pause": null
+   },
+   {
+    "speaker": "Omar",
+    "voice": "us-m",
+    "text": "OK. And the market? You know, who their competitors are?",
+    "pause": null
+   },
+   {
+    "speaker": "Hannah",
+    "voice": "gb-f",
+    "text": "I think a table would be best for that. We can compare four or five firms without using many words.",
+    "pause": null
+   },
+   {
+    "speaker": "Omar",
+    "voice": "us-m",
+    "text": "Good idea. Then there's the interview with the owner. I've written twelve questions.",
+    "pause": null
+   },
+   {
+    "speaker": "Hannah",
+    "voice": "gb-f",
+    "text": "Can we send them to Doctor Ellis first? He offered to check them, and he's done hundreds of interviews.",
+    "pause": null
+   },
+   {
+    "speaker": "Omar",
+    "voice": "us-m",
+    "text": "Fine, I'll email them to him tonight. What about the financial results?",
+    "pause": null
+   },
+   {
+    "speaker": "Hannah",
+    "voice": "gb-f",
+    "text": "Has the owner given us any figures?",
+    "pause": null
+   },
+   {
+    "speaker": "Omar",
+    "voice": "us-m",
+    "text": "Not yet. She has to ask her accountant. So we'll have to leave that section until later.",
+    "pause": null
+   },
+   {
+    "speaker": "Hannah",
+    "voice": "gb-f",
+    "text": "That's all right. We've got three weeks. And the last section, the recommendations?",
+    "pause": null
+   },
+   {
+    "speaker": "Omar",
+    "voice": "us-m",
+    "text": "I'm not sure we should write that separately. Could we each do our own list first, and then see where we agree?",
+    "pause": null
+   },
+   {
+    "speaker": "Hannah",
+    "voice": "gb-f",
+    "text": "Yes, let's do that. We'll compare our ideas next Thursday.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "That is the end of part three.",
+    "pause": 1.0
+   }
+  ],
+  "groups": [
+   {
+    "kind": "Multiple Choice",
+    "style": "choice",
+    "instructions": "Choose the correct letter, A, B or C.",
+    "wordLimit": null,
+    "sharedOptions": null,
+    "map": null,
+    "questions": [
+     {
+      "id": "lt3-3-q21",
+      "number": 21,
+      "prompt": "Omar suggests Pedalworks mainly because",
+      "options": [
+       {
+        "key": "A",
+        "text": "it is a well-known international brand."
+       },
+       {
+        "key": "B",
+        "text": "the owner is willing to be interviewed."
+       },
+       {
+        "key": "C",
+        "text": "no other students have ever heard of it."
+       }
+      ],
+      "answers": [
+       "B"
+      ],
+      "explanation": "With big brands you can only use published information, but this owner will talk to them.",
+      "evidence": "the owner has agreed to talk to us"
+     },
+     {
+      "id": "lt3-3-q22",
+      "number": 22,
+      "prompt": "About ten years ago, the company was in trouble because",
+      "options": [
+       {
+        "key": "A",
+        "text": "its repair prices had become too high."
+       },
+       {
+        "key": "B",
+        "text": "a larger repair shop opened nearby."
+       },
+       {
+        "key": "C",
+        "text": "people were buying cheap bikes online."
+       }
+      ],
+      "answers": [
+       "C"
+      ],
+      "explanation": "Cheap bikes sold online made repairs less attractive.",
+      "evidence": "sales of cheap bikes on the internet nearly finished them off"
+     },
+     {
+      "id": "lt3-3-q23",
+      "number": 23,
+      "prompt": "How did the owner respond?",
+      "options": [
+       {
+        "key": "A",
+        "text": "She created a new product for businesses."
+       },
+       {
+        "key": "B",
+        "text": "She reduced her prices to attract customers."
+       },
+       {
+        "key": "C",
+        "text": "She opened more shops in other towns."
+       }
+      ],
+      "answers": [
+       "A"
+      ],
+      "explanation": "She didn't cut prices or open more shops.",
+      "evidence": "She started building electric cargo bikes for businesses."
+     },
+     {
+      "id": "lt3-3-q24",
+      "number": 24,
+      "prompt": "According to the owner, companies choose Pedalworks because of",
+      "options": [
+       {
+        "key": "A",
+        "text": "the design of its bikes."
+       },
+       {
+        "key": "B",
+        "text": "its repair service."
+       },
+       {
+        "key": "C",
+        "text": "its low prices."
+       }
+      ],
+      "answers": [
+       "B"
+      ],
+      "explanation": "Other firms make similar or better bikes. Companies pay for service.",
+      "evidence": "What companies really pay for is the service."
+     },
+     {
+      "id": "lt3-3-q25",
+      "number": 25,
+      "prompt": "What is Hannah concerned about?",
+      "options": [
+       {
+        "key": "A",
+        "text": "finding enough information"
+       },
+       {
+        "key": "B",
+        "text": "getting on with the owner"
+       },
+       {
+        "key": "C",
+        "text": "keeping to the word limit"
+       }
+      ],
+      "answers": [
+       "C"
+      ],
+      "explanation": "She has plenty of information. The problem is what to leave out.",
+      "evidence": "It's the word limit."
+     }
+    ]
+   },
+   {
+    "kind": "Matching",
+    "style": "select",
+    "instructions": "What do the students decide about each section? Choose FIVE answers from the list, A–G.",
+    "wordLimit": null,
+    "sharedOptions": [
+     {
+      "key": "A",
+      "text": "present it as a table"
+     },
+     {
+      "key": "B",
+      "text": "ask an expert to check it"
+     },
+     {
+      "key": "C",
+      "text": "make their own lists first"
+     },
+     {
+      "key": "D",
+      "text": "wait for more information"
+     },
+     {
+      "key": "E",
+      "text": "keep it brief"
+     },
+     {
+      "key": "F",
+      "text": "remove it completely"
+     },
+     {
+      "key": "G",
+      "text": "add photographs to it"
+     }
+    ],
+    "map": null,
+    "questions": [
+     {
+      "id": "lt3-3-q26",
+      "number": 26,
+      "prompt": "the company's history",
+      "options": null,
+      "answers": [
+       "E"
+      ],
+      "explanation": "One paragraph is enough.",
+      "evidence": "Keep it very short."
+     },
+     {
+      "id": "lt3-3-q27",
+      "number": 27,
+      "prompt": "the market",
+      "options": null,
+      "answers": [
+       "A"
+      ],
+      "explanation": "They can compare several firms without many words.",
+      "evidence": "I think a table would be best for that."
+     },
+     {
+      "id": "lt3-3-q28",
+      "number": 28,
+      "prompt": "the interview questions",
+      "options": null,
+      "answers": [
+       "B"
+      ],
+      "explanation": "Doctor Ellis has done hundreds of interviews and will check them.",
+      "evidence": "Can we send them to Doctor Ellis first?"
+     },
+     {
+      "id": "lt3-3-q29",
+      "number": 29,
+      "prompt": "the financial results",
+      "options": null,
+      "answers": [
+       "D"
+      ],
+      "explanation": "The owner has to ask her accountant, so they must wait.",
+      "evidence": "we'll have to leave that section until later"
+     },
+     {
+      "id": "lt3-3-q30",
+      "number": 30,
+      "prompt": "the recommendations",
+      "options": null,
+      "answers": [
+       "C"
+      ],
+      "explanation": "Each student makes a list and then they compare.",
+      "evidence": "Could we each do our own list first"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lt3-4",
+  "test": 3,
+  "part": 4,
+  "title": "The psychology of waiting",
+  "topic": "Psychology",
+  "context": "Part of a lecture in a business psychology course.",
+  "lines": [
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Part four. You will hear part of a lecture about the psychology of queues. First, you have some time to look at questions thirty-one to forty.",
+    "pause": 20.0
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "Now listen carefully and answer questions thirty-one to forty.",
+    "pause": 1.0
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-f",
+    "text": "Today we're going to look at something we all do and nearly all dislike: waiting in a queue. It may sound like a small subject, but for shops, hospitals and airports it matters a great deal, because it affects how customers feel about the whole service.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-f",
+    "text": "The first thing to understand is that there's a difference between how long people wait and how long they think they wait. In surveys, people usually guess that they've waited longer than they really have. So a business can improve things in two ways: by making the wait shorter, or by making it feel shorter.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-f",
+    "text": "There's a well-known story about an airport in Houston. Passengers complained about waiting for their luggage. Managers hired more staff, and the wait fell to eight minutes, but the complaints continued. So they tried something else. They moved the arrival gates further away, so that passengers had to walk for six minutes before they reached the baggage hall. The complaints almost disappeared.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-f",
+    "text": "What does this tell us? That time when we're busy passes more quickly than time when we have nothing to do. Walking feels better than standing still.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-f",
+    "text": "The same idea explains why there are often mirrors beside lifts in tall buildings. People look at themselves, or at each other, and they hardly notice the delay.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-f",
+    "text": "The second principle is uncertainty. A wait of unknown length feels much longer than one we can predict. That's why many stations have screens showing when the next train will arrive. The train doesn't come any sooner, but passengers feel calmer.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-f",
+    "text": "Some theme parks go a step further. The signs in their queues show a time that's a little too long. If the sign says forty minutes and you reach the front in thirty, you feel pleased, even though you've been standing there for half an hour.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-f",
+    "text": "The third principle, and perhaps the strongest, is fairness. People become angry when somebody who arrived after them is served before them. This is the main advantage of the single line that you see in banks and post offices, where one queue leads to several counters. It isn't always faster, but nobody can choose the wrong line.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-f",
+    "text": "Of course, there are situations in which people accept an unfair queue. In a hospital emergency department, patients with serious injuries are seen first, and most people agree with that, as long as someone explains the reason. Without an explanation, they become impatient very quickly.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-f",
+    "text": "Finally, the end of the wait matters more than the beginning. If a slow queue suddenly speeds up in the last few minutes, people remember the experience as a positive one. Our memory of an event depends heavily on how it finishes.",
+    "pause": null
+   },
+   {
+    "speaker": "Lecturer",
+    "voice": "gb-f",
+    "text": "So what's happening now? Many businesses are trying to remove the physical queue altogether. Customers join a virtual queue on their phone and receive a message when it's their turn. But research on this is still at an early stage, and there's some evidence that people check their phones so often that they feel they're still waiting.",
+    "pause": null
+   },
+   {
+    "speaker": null,
+    "voice": "narrator",
+    "text": "That is the end of part four.",
+    "pause": 1.0
+   }
+  ],
+  "groups": [
+   {
+    "kind": "Note Completion",
+    "style": "text",
+    "instructions": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+    "wordLimit": 1,
+    "sharedOptions": null,
+    "map": null,
+    "questions": [
+     {
+      "id": "lt3-4-q31",
+      "number": 31,
+      "prompt": "People usually think they have waited ______ than they really have.",
+      "options": null,
+      "answers": [
+       "longer"
+      ],
+      "explanation": "In surveys, people guess that the wait was longer than it was.",
+      "evidence": "people usually guess that they've waited longer than they really have"
+     },
+     {
+      "id": "lt3-4-q32",
+      "number": 32,
+      "prompt": "Houston airport: passengers complained about waiting for their ______.",
+      "options": null,
+      "answers": [
+       "luggage",
+       "baggage"
+      ],
+      "explanation": "\"Passengers complained about waiting for their luggage.\"",
+      "evidence": "Passengers complained about waiting for their luggage."
+     },
+     {
+      "id": "lt3-4-q33",
+      "number": 33,
+      "prompt": "Solution: passengers had to ______ for six minutes.",
+      "options": null,
+      "answers": [
+       "walk"
+      ],
+      "explanation": "The gates were moved further away.",
+      "evidence": "passengers had to walk for six minutes"
+     },
+     {
+      "id": "lt3-4-q34",
+      "number": 34,
+      "prompt": "Many tall buildings have ______ next to the lifts.",
+      "options": null,
+      "answers": [
+       "mirrors"
+      ],
+      "explanation": "They keep people busy, so the delay is less noticeable.",
+      "evidence": "there are often mirrors beside lifts in tall buildings"
+     },
+     {
+      "id": "lt3-4-q35",
+      "number": 35,
+      "prompt": "Stations use ______ to show when trains will arrive.",
+      "options": null,
+      "answers": [
+       "screens"
+      ],
+      "explanation": "They reduce uncertainty.",
+      "evidence": "many stations have screens showing when the next train will arrive"
+     },
+     {
+      "id": "lt3-4-q36",
+      "number": 36,
+      "prompt": "Theme parks may show a waiting time that is too ______.",
+      "options": null,
+      "answers": [
+       "long"
+      ],
+      "explanation": "Visitors are pleased when the real wait is shorter than the sign.",
+      "evidence": "show a time that's a little too long"
+     },
+     {
+      "id": "lt3-4-q37",
+      "number": 37,
+      "prompt": "The strongest principle is ______.",
+      "options": null,
+      "answers": [
+       "fairness"
+      ],
+      "explanation": "\"The third principle, and perhaps the strongest, is fairness.\"",
+      "evidence": "The third principle, and perhaps the strongest, is fairness."
+     },
+     {
+      "id": "lt3-4-q38",
+      "number": 38,
+      "prompt": "Hospital patients accept waiting if they are given a ______.",
+      "options": null,
+      "answers": [
+       "reason"
+      ],
+      "explanation": "Most people agree \"as long as someone explains the reason\".",
+      "evidence": "as long as someone explains the reason"
+     },
+     {
+      "id": "lt3-4-q39",
+      "number": 39,
+      "prompt": "The ______ of a wait has the greatest effect on how we remember it.",
+      "options": null,
+      "answers": [
+       "end"
+      ],
+      "explanation": "\"The end of the wait matters more than the beginning.\"",
+      "evidence": "the end of the wait matters more than the beginning"
+     },
+     {
+      "id": "lt3-4-q40",
+      "number": 40,
+      "prompt": "Some customers now join a ______ queue on their phone.",
+      "options": null,
+      "answers": [
+       "virtual"
+      ],
+      "explanation": "They receive a message when it is their turn.",
+      "evidence": "Customers join a virtual queue on their phone"
+     }
+    ]
+   }
+  ]
+ }
 ]

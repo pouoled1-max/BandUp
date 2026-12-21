@@ -1,0 +1,17 @@
+@passage place-r | 0 | The Price of a Quick Answer | | Placement
+Two hundred years ago, a question about a distant city might have taken months to answer. Today it takes seconds. It would be natural to suppose that such easy access to facts has made us better informed, and in many respects it has. Yet some psychologists have suggested that it also changes how we remember. In one series of experiments, people who believed that a piece of information had been saved on a computer were less likely to recall the information itself, although they were often able to say where it had been stored.
+This need not be a cause for alarm. People have always relied on others to remember things for them: a husband may know the family's birthdays while his wife knows when the bills are due. What is new is the scale. A more serious concern is that finding an answer can easily be mistaken for understanding it. Volunteers who had just used the internet to look up one topic went on to overestimate their knowledge of quite different topics, which they had not looked up at all. The ease of the search, it seems, had been confused with the depth of their own learning.
+@group True / False / Not Given | choice | | Do the statements agree with the information in the passage?
+@tfng
+1 | In the experiments, people often remembered where information was stored. | TRUE | They "were often able to say where it had been stored". | they were often able to say where it had been stored
+2 | The writer believes that relying on others to remember facts is a modern habit. | FALSE | "People have always relied on others to remember things for them." | People have always relied on others to remember things for them
+3 | Older volunteers used the internet less than younger ones. | NOT GIVEN | The age of the volunteers is not mentioned. | Volunteers who had just used the internet
+@group Multiple Choice | choice | | Choose the correct answer.
+4 | What worries the writer most? | C | "Finding an answer can easily be mistaken for understanding it." | finding an answer can easily be mistaken for understanding it
+A) Families no longer share the job of remembering important dates.
+B) Information saved on computers is often inaccurate.
+C) People may think they understand more than they do.
+5 | After looking up one topic, the volunteers | A | They overestimated their knowledge of other topics. | went on to overestimate their knowledge of quite different topics
+A) felt too confident about unrelated subjects.
+B) remembered that topic for longer than expected.
+C) wanted to learn about several other topics.

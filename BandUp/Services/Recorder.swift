@@ -14,6 +14,18 @@ final class Recorder {
     @ObservationIgnored private var recorder: AVAudioRecorder?
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var startedAt: Date?
+    @ObservationIgnored private var observer: NSObjectProtocol?
+
+    init() {
+        // A phone call ends the recording, but what was said so far is kept.
+        observer = NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] note in
+            guard let self, self.isRecording, let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                  AVAudioSession.InterruptionType(rawValue: raw) == .began else { return }
+            if let url = self.stop() { self.onAutoStop?(url) }
+        }
+    }
+
+    deinit { if let observer { NotificationCenter.default.removeObserver(observer) } }
 
     static var folder: URL {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
@@ -36,7 +48,7 @@ final class Recorder {
         stop()
         SpeechPlayer.shared.stop()
         let session = AVAudioSession.sharedInstance()
-        try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
+        try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetooth, .allowBluetoothA2DP])   // AirPods microphone
         try session.setActive(true)
 
         let stamp = Int(Date().timeIntervalSince1970)
@@ -77,6 +89,36 @@ final class Recorder {
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         return r.url
     }
+}
+
+/// One recorded answer. Writes out its own transcript in the background, also after you move to the next question.
+@Observable
+final class Take: Identifiable {
+    let id = UUID()
+    let url: URL
+    let seconds: Int
+    private(set) var transcript: String?
+    private(set) var error: String?
+    @ObservationIgnored var onChange: (() -> Void)?
+    @ObservationIgnored private var transcriber: Transcriber?
+
+    init(url: URL, seconds: Int) {
+        self.url = url
+        self.seconds = seconds
+        let t = Transcriber()
+        transcriber = t
+        t.transcribe(url) { [weak self] result in
+            guard let self else { return }
+            switch result {
+            case .success(let text): self.transcript = text
+            case .failure(let e): self.error = "No transcript: \(e.localizedDescription)"
+            }
+            self.transcriber = nil
+            self.onChange?()
+        }
+    }
+
+    var wordsPerMinute: Int? { transcript.flatMap { SpeechMetrics.wordsPerMinute(transcript: $0, seconds: seconds) } }
 }
 
 /// Plays back a recording.

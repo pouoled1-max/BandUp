@@ -950,5 +950,917 @@
   "arabic": "بشكل طفيف",
   "example": "Time spent reading rose marginally after 2019.",
   "topic": "Task 1"
+ },
+ {
+  "word": "abandon",
+  "pos": "verb",
+  "definition": "to stop doing something or leave it completely",
+  "arabic": "يتخلّى عن",
+  "example": "The project was abandoned because of a lack of money.",
+  "topic": "Academic"
+ },
+ {
+  "word": "accumulate",
+  "pos": "verb",
+  "definition": "to collect or increase gradually over time",
+  "arabic": "يتراكم، يجمع",
+  "example": "Dust accumulates quickly in an empty house.",
+  "topic": "Academic"
+ },
+ {
+  "word": "accurate",
+  "pos": "adjective",
+  "definition": "correct and exact in every detail",
+  "arabic": "دقيق",
+  "example": "Digital records are more accurate than handwritten ones.",
+  "topic": "Academic"
+ },
+ {
+  "word": "adequate",
+  "pos": "adjective",
+  "definition": "enough or good enough for a purpose",
+  "arabic": "كافٍ",
+  "example": "Many schools do not have adequate funding for sport.",
+  "topic": "Academic"
+ },
+ {
+  "word": "adjacent",
+  "pos": "adjective",
+  "definition": "next to or very near something",
+  "arabic": "مجاور",
+  "example": "The library is adjacent to the main lecture hall.",
+  "topic": "Task 1"
+ },
+ {
+  "word": "advocate",
+  "pos": "verb",
+  "definition": "to support an idea or plan publicly",
+  "arabic": "يؤيّد، يدعو إلى",
+  "example": "Many doctors advocate a tax on sugary drinks.",
+  "topic": "Academic"
+ },
+ {
+  "word": "allocate",
+  "pos": "verb",
+  "definition": "to give a share of money, time or space for a purpose",
+  "arabic": "يخصّص",
+  "example": "The council allocated two million pounds to new cycle paths.",
+  "topic": "Academic"
+ },
+ {
+  "word": "alter",
+  "pos": "verb",
+  "definition": "to change, or to make something change",
+  "arabic": "يغيّر، يعدّل",
+  "example": "Technology has altered the way we communicate.",
+  "topic": "Academic"
+ },
+ {
+  "word": "ambiguous",
+  "pos": "adjective",
+  "definition": "having more than one possible meaning",
+  "arabic": "غامض، ملتبس",
+  "example": "The instructions were ambiguous, so students answered in different ways.",
+  "topic": "Academic"
+ },
+ {
+  "word": "anticipate",
+  "pos": "verb",
+  "definition": "to expect something and prepare for it",
+  "arabic": "يتوقّع",
+  "example": "Planners did not anticipate such a rapid rise in population.",
+  "topic": "Academic"
+ },
+ {
+  "word": "apparent",
+  "pos": "adjective",
+  "definition": "easy to see or understand",
+  "arabic": "واضح، ظاهر",
+  "example": "It soon became apparent that the plan would not work.",
+  "topic": "Academic"
+ },
+ {
+  "word": "arbitrary",
+  "pos": "adjective",
+  "definition": "decided by chance rather than by a rule or reason",
+  "arabic": "اعتباطي",
+  "example": "The age limit seems rather arbitrary.",
+  "topic": "Academic"
+ },
+ {
+  "word": "attribute",
+  "pos": "verb",
+  "definition": "to say that something is caused by a particular thing",
+  "arabic": "يعزو إلى",
+  "example": "Experts attribute the improvement to better teaching.",
+  "topic": "Academic"
+ },
+ {
+  "word": "beneficial",
+  "pos": "adjective",
+  "definition": "having a good effect",
+  "arabic": "مفيد",
+  "example": "Regular breaks are beneficial for concentration.",
+  "topic": "Academic"
+ },
+ {
+  "word": "bias",
+  "pos": "noun",
+  "definition": "an unfair preference for or against something",
+  "arabic": "تحيّز",
+  "example": "The survey was criticised for its bias towards older people.",
+  "topic": "Academic"
+ },
+ {
+  "word": "cease",
+  "pos": "verb",
+  "definition": "to stop happening or doing something",
+  "arabic": "يتوقّف",
+  "example": "The factory ceased production in 2018.",
+  "topic": "Academic"
+ },
+ {
+  "word": "coherent",
+  "pos": "adjective",
+  "definition": "clear, logical and easy to follow",
+  "arabic": "مترابط، متماسك",
+  "example": "A coherent essay has one main idea in each paragraph.",
+  "topic": "Academic"
+ },
+ {
+  "word": "coincide",
+  "pos": "verb",
+  "definition": "to happen at the same time as something else",
+  "arabic": "يتزامن",
+  "example": "The festival coincides with the school holidays.",
+  "topic": "Academic"
+ },
+ {
+  "word": "compensate",
+  "pos": "verb",
+  "definition": "to reduce the bad effect of something, or to pay for damage",
+  "arabic": "يعوّض",
+  "example": "Extra practice can compensate for a late start.",
+  "topic": "Academic"
+ },
+ {
+  "word": "complement",
+  "pos": "verb",
+  "definition": "to go well with something and make it better",
+  "arabic": "يكمّل",
+  "example": "Online lessons should complement classroom teaching, not replace it.",
+  "topic": "Academic"
+ },
+ {
+  "word": "comprehensive",
+  "pos": "adjective",
+  "definition": "including everything that is necessary",
+  "arabic": "شامل",
+  "example": "The report gives a comprehensive picture of the housing market.",
+  "topic": "Academic"
+ },
+ {
+  "word": "comprise",
+  "pos": "verb",
+  "definition": "to consist of particular parts",
+  "arabic": "يتألّف من",
+  "example": "The course comprises six modules and a final project.",
+  "topic": "Academic"
+ },
+ {
+  "word": "conduct",
+  "pos": "verb",
+  "definition": "to organise and carry out an activity",
+  "arabic": "يُجري",
+  "example": "The team conducted interviews with two hundred nurses.",
+  "topic": "Academic"
+ },
+ {
+  "word": "confirm",
+  "pos": "verb",
+  "definition": "to show that something is definitely true",
+  "arabic": "يؤكّد",
+  "example": "Later studies confirmed the original findings.",
+  "topic": "Academic"
+ },
+ {
+  "word": "consequence",
+  "pos": "noun",
+  "definition": "a result of an action or situation",
+  "arabic": "نتيجة، عاقبة",
+  "example": "Poor sleep can have serious consequences for health.",
+  "topic": "Academic"
+ },
+ {
+  "word": "considerable",
+  "pos": "adjective",
+  "definition": "large enough to be important",
+  "arabic": "كبير، ملحوظ",
+  "example": "The new law has caused considerable debate.",
+  "topic": "Academic"
+ },
+ {
+  "word": "contradict",
+  "pos": "verb",
+  "definition": "to say or show the opposite of something",
+  "arabic": "يناقض",
+  "example": "The two witnesses contradicted each other.",
+  "topic": "Academic"
+ },
+ {
+  "word": "contribute",
+  "pos": "verb",
+  "definition": "to help to cause or achieve something",
+  "arabic": "يساهم",
+  "example": "Traffic contributes to poor air quality.",
+  "topic": "Academic"
+ },
+ {
+  "word": "controversial",
+  "pos": "adjective",
+  "definition": "causing public disagreement",
+  "arabic": "مثير للجدل",
+  "example": "Charging students for parking was a controversial decision.",
+  "topic": "Academic"
+ },
+ {
+  "word": "conventional",
+  "pos": "adjective",
+  "definition": "traditional or ordinary",
+  "arabic": "تقليدي",
+  "example": "Solar power is now cheaper than many conventional sources.",
+  "topic": "Academic"
+ },
+ {
+  "word": "convey",
+  "pos": "verb",
+  "definition": "to communicate an idea or feeling",
+  "arabic": "ينقل، يعبّر عن",
+  "example": "A good chart conveys information quickly.",
+  "topic": "Academic"
+ },
+ {
+  "word": "correspond",
+  "pos": "verb",
+  "definition": "to match or be very similar to something",
+  "arabic": "يتطابق، يقابل",
+  "example": "The numbers on the map correspond to the list below.",
+  "topic": "Academic"
+ },
+ {
+  "word": "criterion",
+  "pos": "noun",
+  "definition": "a standard used to judge something (plural: criteria)",
+  "arabic": "معيار",
+  "example": "Clear organisation is one criterion for a high band.",
+  "topic": "Academic"
+ },
+ {
+  "word": "decade",
+  "pos": "noun",
+  "definition": "a period of ten years",
+  "arabic": "عقد (عشر سنوات)",
+  "example": "The city has doubled in size over the past two decades.",
+  "topic": "Task 1"
+ },
+ {
+  "word": "deficiency",
+  "pos": "noun",
+  "definition": "a lack of something that is needed",
+  "arabic": "نقص",
+  "example": "A deficiency of vitamin D can weaken the bones.",
+  "topic": "Health"
+ },
+ {
+  "word": "demonstrate",
+  "pos": "verb",
+  "definition": "to show something clearly",
+  "arabic": "يُظهر، يبرهن",
+  "example": "The experiment demonstrated the importance of timing.",
+  "topic": "Academic"
+ },
+ {
+  "word": "deteriorate",
+  "pos": "verb",
+  "definition": "to become worse",
+  "arabic": "يتدهور",
+  "example": "The patient's condition deteriorated during the night.",
+  "topic": "Health"
+ },
+ {
+  "word": "devote",
+  "pos": "verb",
+  "definition": "to give time or energy to something",
+  "arabic": "يكرّس",
+  "example": "She devotes an hour a day to reading.",
+  "topic": "Academic"
+ },
+ {
+  "word": "diminish",
+  "pos": "verb",
+  "definition": "to become or make smaller or less important",
+  "arabic": "يتضاءل",
+  "example": "Interest in the subject has diminished over the years.",
+  "topic": "Academic"
+ },
+ {
+  "word": "discrepancy",
+  "pos": "noun",
+  "definition": "a difference between things that should be the same",
+  "arabic": "تباين، تعارض",
+  "example": "There was a discrepancy between the two sets of figures.",
+  "topic": "Academic"
+ },
+ {
+  "word": "diverse",
+  "pos": "adjective",
+  "definition": "including many different types",
+  "arabic": "متنوّع",
+  "example": "London has a very diverse population.",
+  "topic": "Society"
+ },
+ {
+  "word": "dominant",
+  "pos": "adjective",
+  "definition": "stronger or more common than others",
+  "arabic": "مهيمن، سائد",
+  "example": "English is the dominant language in scientific publishing.",
+  "topic": "Academic"
+ },
+ {
+  "word": "eliminate",
+  "pos": "verb",
+  "definition": "to remove something completely",
+  "arabic": "يقضي على، يزيل",
+  "example": "Vaccination eliminated the disease in most countries.",
+  "topic": "Health"
+ },
+ {
+  "word": "encounter",
+  "pos": "verb",
+  "definition": "to meet or experience something, often a problem",
+  "arabic": "يواجه",
+  "example": "New students often encounter difficulties with academic writing.",
+  "topic": "Academic"
+ },
+ {
+  "word": "enforce",
+  "pos": "verb",
+  "definition": "to make people obey a rule or law",
+  "arabic": "يُنفّذ، يطبّق",
+  "example": "Speed limits are useless unless they are enforced.",
+  "topic": "Society"
+ },
+ {
+  "word": "ensure",
+  "pos": "verb",
+  "definition": "to make certain that something happens",
+  "arabic": "يضمن",
+  "example": "Regular checks ensure that the equipment is safe.",
+  "topic": "Academic"
+ },
+ {
+  "word": "equivalent",
+  "pos": "adjective",
+  "definition": "equal in value, amount or meaning",
+  "arabic": "مكافئ، معادل",
+  "example": "One mile is equivalent to about 1.6 kilometres.",
+  "topic": "Academic"
+ },
+ {
+  "word": "evaluate",
+  "pos": "verb",
+  "definition": "to judge how good or useful something is",
+  "arabic": "يقيّم",
+  "example": "Students are asked to evaluate their own progress.",
+  "topic": "Academic"
+ },
+ {
+  "word": "exceed",
+  "pos": "verb",
+  "definition": "to be greater than a number or limit",
+  "arabic": "يتجاوز",
+  "example": "Sales exceeded two million for the first time in 2021.",
+  "topic": "Task 1"
+ },
+ {
+  "word": "exclude",
+  "pos": "verb",
+  "definition": "to deliberately not include something",
+  "arabic": "يستبعد",
+  "example": "The figures exclude people under the age of sixteen.",
+  "topic": "Academic"
+ },
+ {
+  "word": "expand",
+  "pos": "verb",
+  "definition": "to become or make larger",
+  "arabic": "يتوسّع",
+  "example": "The university plans to expand its science department.",
+  "topic": "Academic"
+ },
+ {
+  "word": "explicit",
+  "pos": "adjective",
+  "definition": "said or shown very clearly",
+  "arabic": "صريح، واضح",
+  "example": "The teacher gave explicit instructions about the word limit.",
+  "topic": "Academic"
+ },
+ {
+  "word": "exploit",
+  "pos": "verb",
+  "definition": "to use something well, or to use someone unfairly",
+  "arabic": "يستغلّ",
+  "example": "The region has begun to exploit its wind resources.",
+  "topic": "Academic"
+ },
+ {
+  "word": "feasible",
+  "pos": "adjective",
+  "definition": "possible to do",
+  "arabic": "قابل للتنفيذ",
+  "example": "Building a tunnel is feasible but very expensive.",
+  "topic": "Academic"
+ },
+ {
+  "word": "flexible",
+  "pos": "adjective",
+  "definition": "able to change easily to suit new conditions",
+  "arabic": "مرن",
+  "example": "Flexible working hours help parents of young children.",
+  "topic": "Society"
+ },
+ {
+  "word": "former",
+  "pos": "noun",
+  "definition": "the first of two things just mentioned",
+  "arabic": "الأوّل (من اثنين)",
+  "example": "Trains and buses both run daily, but the former are faster.",
+  "topic": "Linking"
+ },
+ {
+  "word": "fundamental",
+  "pos": "adjective",
+  "definition": "basic and very important",
+  "arabic": "أساسي، جوهري",
+  "example": "Access to clean water is a fundamental need.",
+  "topic": "Academic"
+ },
+ {
+  "word": "generate",
+  "pos": "verb",
+  "definition": "to produce or create something",
+  "arabic": "يولّد، ينتج",
+  "example": "Wind turbines generate a third of the country's electricity.",
+  "topic": "Academic"
+ },
+ {
+  "word": "hypothesis",
+  "pos": "noun",
+  "definition": "an idea that has not yet been tested or proved",
+  "arabic": "فرضية",
+  "example": "The results did not support our original hypothesis.",
+  "topic": "Academic"
+ },
+ {
+  "word": "implement",
+  "pos": "verb",
+  "definition": "to put a plan or law into action",
+  "arabic": "ينفّذ",
+  "example": "The new timetable will be implemented in September.",
+  "topic": "Academic"
+ },
+ {
+  "word": "imply",
+  "pos": "verb",
+  "definition": "to suggest something without saying it directly",
+  "arabic": "يلمّح، يدلّ ضمناً",
+  "example": "The article implies that the figures are wrong.",
+  "topic": "Academic"
+ },
+ {
+  "word": "inevitable",
+  "pos": "adjective",
+  "definition": "certain to happen",
+  "arabic": "حتمي",
+  "example": "Some mistakes are inevitable when you learn a language.",
+  "topic": "Academic"
+ },
+ {
+  "word": "inherent",
+  "pos": "adjective",
+  "definition": "existing as a natural part of something",
+  "arabic": "متأصّل",
+  "example": "There are risks inherent in any new treatment.",
+  "topic": "Academic"
+ },
+ {
+  "word": "inhibit",
+  "pos": "verb",
+  "definition": "to prevent or slow down something",
+  "arabic": "يعيق، يثبّط",
+  "example": "Fear of mistakes can inhibit learning.",
+  "topic": "Academic"
+ },
+ {
+  "word": "initial",
+  "pos": "adjective",
+  "definition": "happening at the beginning",
+  "arabic": "أوّلي",
+  "example": "The initial response to the campaign was positive.",
+  "topic": "Academic"
+ },
+ {
+  "word": "insight",
+  "pos": "noun",
+  "definition": "a clear understanding of something complicated",
+  "arabic": "فهم عميق، بصيرة",
+  "example": "Interviews gave the team a useful insight into daily life in the camp.",
+  "topic": "Academic"
+ },
+ {
+  "word": "integrate",
+  "pos": "verb",
+  "definition": "to combine things so that they work together",
+  "arabic": "يدمج",
+  "example": "The app integrates listening and vocabulary practice.",
+  "topic": "Academic"
+ },
+ {
+  "word": "intense",
+  "pos": "adjective",
+  "definition": "very strong or great",
+  "arabic": "شديد، مكثّف",
+  "example": "There is intense competition for places at medical school.",
+  "topic": "Academic"
+ },
+ {
+  "word": "intervene",
+  "pos": "verb",
+  "definition": "to become involved in order to improve a situation",
+  "arabic": "يتدخّل",
+  "example": "The government intervened to keep food prices down.",
+  "topic": "Society"
+ },
+ {
+  "word": "justify",
+  "pos": "verb",
+  "definition": "to give a good reason for something",
+  "arabic": "يبرّر",
+  "example": "It is hard to justify spending so much on a stadium.",
+  "topic": "Academic"
+ },
+ {
+  "word": "latter",
+  "pos": "noun",
+  "definition": "the second of two things just mentioned",
+  "arabic": "الأخير (من اثنين)",
+  "example": "Of tea and coffee, the latter contains more caffeine.",
+  "topic": "Linking"
+ },
+ {
+  "word": "likewise",
+  "pos": "adverb",
+  "definition": "in the same way",
+  "arabic": "بالمثل",
+  "example": "Prices rose in the north. Likewise, rents increased in the south.",
+  "topic": "Linking"
+ },
+ {
+  "word": "minimise",
+  "pos": "verb",
+  "definition": "to reduce something to the lowest possible level",
+  "arabic": "يقلّل إلى أدنى حدّ",
+  "example": "Good planning minimises delays.",
+  "topic": "Academic"
+ },
+ {
+  "word": "modify",
+  "pos": "verb",
+  "definition": "to change something slightly",
+  "arabic": "يعدّل",
+  "example": "Farmers have modified their methods to save water.",
+  "topic": "Academic"
+ },
+ {
+  "word": "moreover",
+  "pos": "adverb",
+  "definition": "in addition, used to add a stronger point",
+  "arabic": "علاوة على ذلك",
+  "example": "The room is small; moreover, it has no windows.",
+  "topic": "Linking"
+ },
+ {
+  "word": "negligible",
+  "pos": "adjective",
+  "definition": "too small to matter",
+  "arabic": "ضئيل لا يُذكر",
+  "example": "The difference between the two groups was negligible.",
+  "topic": "Task 1"
+ },
+ {
+  "word": "notion",
+  "pos": "noun",
+  "definition": "an idea or belief",
+  "arabic": "فكرة، مفهوم",
+  "example": "The notion that talent matters more than practice is misleading.",
+  "topic": "Academic"
+ },
+ {
+  "word": "objective",
+  "pos": "adjective",
+  "definition": "based on facts, not on feelings",
+  "arabic": "موضوعي",
+  "example": "Journalists should try to be objective.",
+  "topic": "Academic"
+ },
+ {
+  "word": "overlook",
+  "pos": "verb",
+  "definition": "to fail to notice or consider something",
+  "arabic": "يغفل عن",
+  "example": "The benefits of a short walk are often overlooked.",
+  "topic": "Academic"
+ },
+ {
+  "word": "overwhelming",
+  "pos": "adjective",
+  "definition": "very great, or too much to deal with",
+  "arabic": "ساحق، هائل",
+  "example": "The overwhelming majority of residents supported the plan.",
+  "topic": "Academic"
+ },
+ {
+  "word": "peak",
+  "pos": "verb",
+  "definition": "to reach the highest point",
+  "arabic": "يبلغ الذروة",
+  "example": "Visitor numbers peaked in August.",
+  "topic": "Task 1"
+ },
+ {
+  "word": "persist",
+  "pos": "verb",
+  "definition": "to continue to exist or to keep trying",
+  "arabic": "يستمرّ، يثابر",
+  "example": "If the symptoms persist, see a doctor.",
+  "topic": "Health"
+ },
+ {
+  "word": "phenomenon",
+  "pos": "noun",
+  "definition": "something that exists or happens and can be studied",
+  "arabic": "ظاهرة",
+  "example": "Working from home is no longer a rare phenomenon.",
+  "topic": "Academic"
+ },
+ {
+  "word": "precede",
+  "pos": "verb",
+  "definition": "to come or happen before something",
+  "arabic": "يسبق",
+  "example": "A short introduction precedes each chapter.",
+  "topic": "Academic"
+ },
+ {
+  "word": "precise",
+  "pos": "adjective",
+  "definition": "exact and accurate",
+  "arabic": "دقيق، محدّد",
+  "example": "The precise cause of the accident is still unknown.",
+  "topic": "Academic"
+ },
+ {
+  "word": "predominantly",
+  "pos": "adverb",
+  "definition": "mostly or mainly",
+  "arabic": "في الغالب",
+  "example": "The workforce is predominantly female.",
+  "topic": "Academic"
+ },
+ {
+  "word": "prevalent",
+  "pos": "adjective",
+  "definition": "common at a particular time or place",
+  "arabic": "منتشر، شائع",
+  "example": "Diabetes is more prevalent in cities than in villages.",
+  "topic": "Health"
+ },
+ {
+  "word": "prior",
+  "pos": "adjective",
+  "definition": "existing or happening before something else",
+  "arabic": "سابق",
+  "example": "No prior knowledge of computers is required.",
+  "topic": "Academic"
+ },
+ {
+  "word": "prohibit",
+  "pos": "verb",
+  "definition": "to forbid something by law or rule",
+  "arabic": "يحظر",
+  "example": "Smoking is prohibited in all public buildings.",
+  "topic": "Society"
+ },
+ {
+  "word": "prolong",
+  "pos": "verb",
+  "definition": "to make something last longer",
+  "arabic": "يُطيل",
+  "example": "Good nutrition can prolong life.",
+  "topic": "Health"
+ },
+ {
+  "word": "promote",
+  "pos": "verb",
+  "definition": "to encourage or support the growth of something",
+  "arabic": "يعزّز، يشجّع",
+  "example": "The campaign promotes healthy eating in schools.",
+  "topic": "Academic"
+ },
+ {
+  "word": "random",
+  "pos": "adjective",
+  "definition": "happening or chosen without a plan or pattern",
+  "arabic": "عشوائي",
+  "example": "The names were chosen in random order.",
+  "topic": "Academic"
+ },
+ {
+  "word": "relevant",
+  "pos": "adjective",
+  "definition": "directly connected with the subject",
+  "arabic": "ذو صلة",
+  "example": "Include only examples that are relevant to the question.",
+  "topic": "Academic"
+ },
+ {
+  "word": "reluctant",
+  "pos": "adjective",
+  "definition": "not willing to do something",
+  "arabic": "متردّد، غير راغب",
+  "example": "Older drivers are often reluctant to use public transport.",
+  "topic": "Academic"
+ },
+ {
+  "word": "restore",
+  "pos": "verb",
+  "definition": "to bring something back to its earlier condition",
+  "arabic": "يعيد، يرمّم",
+  "example": "The old theatre was restored in 2019.",
+  "topic": "Culture"
+ },
+ {
+  "word": "retain",
+  "pos": "verb",
+  "definition": "to keep or continue to have something",
+  "arabic": "يحتفظ بـ",
+  "example": "People retain more when they review often.",
+  "topic": "Academic"
+ },
+ {
+  "word": "rigorous",
+  "pos": "adjective",
+  "definition": "careful, thorough and exact",
+  "arabic": "صارم، دقيق",
+  "example": "New medicines go through rigorous testing.",
+  "topic": "Academic"
+ },
+ {
+  "word": "simultaneously",
+  "pos": "adverb",
+  "definition": "at the same time",
+  "arabic": "في آنٍ واحد",
+  "example": "It is difficult to listen and write simultaneously.",
+  "topic": "Academic"
+ },
+ {
+  "word": "stable",
+  "pos": "adjective",
+  "definition": "not likely to change suddenly",
+  "arabic": "مستقرّ",
+  "example": "The figure remained stable at around 20%.",
+  "topic": "Task 1"
+ },
+ {
+  "word": "steadily",
+  "pos": "adverb",
+  "definition": "gradually and without stopping",
+  "arabic": "بشكل مطّرد",
+  "example": "The number of users grew steadily over the period.",
+  "topic": "Task 1"
+ },
+ {
+  "word": "strive",
+  "pos": "verb",
+  "definition": "to try very hard to achieve something",
+  "arabic": "يسعى جاهداً",
+  "example": "The hospital strives to improve its emergency service.",
+  "topic": "Academic"
+ },
+ {
+  "word": "substantial",
+  "pos": "adjective",
+  "definition": "large in amount or importance",
+  "arabic": "كبير، جوهري",
+  "example": "There was a substantial increase in rents.",
+  "topic": "Task 1"
+ },
+ {
+  "word": "subsequent",
+  "pos": "adjective",
+  "definition": "coming after something else",
+  "arabic": "لاحق",
+  "example": "The error was corrected in subsequent editions.",
+  "topic": "Academic"
+ },
+ {
+  "word": "supplement",
+  "pos": "verb",
+  "definition": "to add something in order to improve it",
+  "arabic": "يكمّل، يزوّد",
+  "example": "Many students supplement their income with part-time work.",
+  "topic": "Academic"
+ },
+ {
+  "word": "susceptible",
+  "pos": "adjective",
+  "definition": "easily affected by something",
+  "arabic": "عرضة لـ",
+  "example": "Young children are more susceptible to infection.",
+  "topic": "Health"
+ },
+ {
+  "word": "tackle",
+  "pos": "verb",
+  "definition": "to try to deal with a difficult problem",
+  "arabic": "يعالج، يتصدّى لـ",
+  "example": "Cities must tackle air pollution more seriously.",
+  "topic": "Society"
+ },
+ {
+  "word": "tendency",
+  "pos": "noun",
+  "definition": "a way in which something is likely to behave",
+  "arabic": "ميل، نزعة",
+  "example": "There is a tendency to blame technology for every problem.",
+  "topic": "Academic"
+ },
+ {
+  "word": "threshold",
+  "pos": "noun",
+  "definition": "the level at which something starts to happen or change",
+  "arabic": "عتبة، حدّ",
+  "example": "Income below a certain threshold is not taxed.",
+  "topic": "Academic"
+ },
+ {
+  "word": "transform",
+  "pos": "verb",
+  "definition": "to change something completely",
+  "arabic": "يحوّل",
+  "example": "Smartphones have transformed the way we travel.",
+  "topic": "Technology"
+ },
+ {
+  "word": "undergo",
+  "pos": "verb",
+  "definition": "to experience a change or a medical treatment",
+  "arabic": "يخضع لـ",
+  "example": "The city centre has undergone rapid development.",
+  "topic": "Academic"
+ },
+ {
+  "word": "undermine",
+  "pos": "verb",
+  "definition": "to make something gradually weaker",
+  "arabic": "يقوّض",
+  "example": "Too much criticism can undermine a student's confidence.",
+  "topic": "Academic"
+ },
+ {
+  "word": "underlying",
+  "pos": "adjective",
+  "definition": "real and important, but not easy to notice",
+  "arabic": "كامن، أساسي",
+  "example": "Poverty is often the underlying cause of poor health.",
+  "topic": "Academic"
+ },
+ {
+  "word": "viable",
+  "pos": "adjective",
+  "definition": "able to work successfully",
+  "arabic": "قابل للتطبيق",
+  "example": "Electric buses are now a viable alternative to diesel.",
+  "topic": "Academic"
+ },
+ {
+  "word": "vulnerable",
+  "pos": "adjective",
+  "definition": "easily hurt or affected by something bad",
+  "arabic": "معرّض للخطر، ضعيف",
+  "example": "Heatwaves are dangerous for vulnerable groups such as the elderly.",
+  "topic": "Health"
  }
 ]

@@ -21,16 +21,31 @@ enum DrivingMix: String, CaseIterable, Identifiable {
     }
 }
 
-/// Audio-only practice. Everything is set before driving; big controls; works with the screen locked.
+extension DrivingMix {
+    var length: String {
+        switch self {
+        case .mixed: return "About 20 minutes"
+        case .listening, .words: return "About 5 minutes"
+        case .speaking: return "About 8 minutes"
+        }
+    }
+}
+
+/// Audio-only practice for driving, walking or AirPods. Starts at once, keeps going, works with the screen locked.
 struct DrivingView: View {
+    let request: AppState.AudioRequest
     @Environment(ContentStore.self) private var content
     @Environment(ProgressStore.self) private var progress
     @Environment(\.dismiss) private var dismiss
     private var player: SpeechPlayer { SpeechPlayer.shared }
 
-    @State private var mix: DrivingMix = .mixed
-    @State private var round = 0
+    @State private var mix: DrivingMix
     @State private var loadedMix: DrivingMix?
+
+    init(request: AppState.AudioRequest) {
+        self.request = request
+        _mix = State(initialValue: request.mix)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -44,9 +59,9 @@ struct DrivingView: View {
                         .frame(width: 44, height: 44)
                         .background(Color.primary.opacity(0.06), in: Circle())
                 }
-                .accessibilityLabel("Close driving mode")
+                .accessibilityLabel("Close")
                 Spacer()
-                Text("Driving mode").font(.headline)
+                Text("Audio round").font(.headline)
                 Spacer()
                 Color.clear.frame(width: 44, height: 44)
             }
@@ -69,6 +84,7 @@ struct DrivingView: View {
                                     in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityAddTraits(mix == m ? .isSelected : [])
                 }
             }
             .padding(.horizontal, 20)
@@ -120,7 +136,7 @@ struct DrivingView: View {
 
             Spacer()
 
-            Text("Set it up before you drive. Keeps playing with the screen locked, through CarPlay or Bluetooth, and the steering-wheel buttons skip.")
+            Text("Set it up before you drive. It keeps playing with the screen locked, and your car or AirPods controls can pause and skip.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -128,28 +144,35 @@ struct DrivingView: View {
                 .padding(.bottom, 16)
         }
         .screenBackground()
-        .onAppear {
-            if Screenshot.current == "driving" { prepare(autoplay: false) }
+        .onAppear { if loadedMix == nil { prepare(autoplay: request.autoplay) } }
+        .onChange(of: request) { _, new in
+            mix = new.mix
+            prepare(autoplay: new.autoplay)
         }
     }
 
     private var statusText: String {
         switch player.state {
-        case .idle: return "\(mix.title) · about 20 minutes"
+        case .idle: return mix.length
         case .playing: return "Playing"
         case .paused: return "Paused"
-        case .finished: return "Finished · tap play for another round"
+        case .finished: return "Loading the next round"
         }
     }
 
+    /// Loads a round. When it ends, the next one starts by itself until you stop it.
     private func prepare(autoplay: Bool) {
         progress.addTime(player.takePlayedSeconds())
-        let segments = DrivingPlaylist.build(mix, round: round, content: content, progress: progress)
-        round += 1
+        let segments = DrivingPlaylist.build(mix, content: content, progress: progress)
         loadedMix = mix
         player.rate = 1.0
         player.load(segments, title: "BandUp · \(mix.title)")
-        player.onFinish = { progress.addTime(player.takePlayedSeconds()) }
+        player.onFinish = {
+            progress.addTime(player.takePlayedSeconds())
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                if player.state == .finished { prepare(autoplay: true) }
+            }
+        }
         if autoplay { player.play() }
     }
 
@@ -160,21 +183,28 @@ struct DrivingView: View {
 }
 
 enum DrivingPlaylist {
-    static func build(_ mix: DrivingMix, round: Int, content: ContentStore, progress: ProgressStore) -> [SpeechSegment] {
-        let parts = content.listening
-        let part = parts.isEmpty ? nil : parts[(round * 2) % parts.count]
-        let part2 = parts.count > 1 ? parts[(round * 2 + 1) % parts.count] : nil
+    static func build(_ mix: DrivingMix, content: ContentStore, progress: ProgressStore) -> [SpeechSegment] {
+        // Recordings you have already answered come first, so a round never spoils a new test.
+        let done = Set(progress.data.attempts.map(\.itemId))
+        let known = content.listening.filter { done.contains($0.id) }
+        let parts = known.count >= 2 ? known : content.listening
+        // A counter that survives restarts, so each round is a different one.
+        let round = UserDefaults.standard.integer(forKey: "audioRound")
+        UserDefaults.standard.set(round + 1, forKey: "audioRound")
+        let part = parts.isEmpty ? nil : parts[round % parts.count]
+        let part2 = parts.count > 1 ? parts[(round + 1) % parts.count] : nil
         let topics = content.speaking.part1
-        let topic = topics.isEmpty ? nil : topics[round % topics.count]
+        let start = Day.index(Date())
+        let topic = topics.isEmpty ? nil : topics[(start + round) % topics.count]
 
         switch mix {
         case .listening:
-            return parts.flatMap { listening($0) }
+            return part.map { listening($0) } ?? []
         case .words:
-            return words(content: content, progress: progress, count: 25, round: round)
+            return words(content: content, progress: progress, count: 15, round: round)
         case .speaking:
-            let pick = topics.isEmpty ? [] : (0..<3).map { topics[(round * 3 + $0) % topics.count] }
-            return pick.flatMap { speaking($0) } + cueCard(content: content, round: round)
+            let pick = topics.isEmpty ? [] : (0..<2).map { topics[(start + round * 2 + $0) % topics.count] }
+            return pick.flatMap { speaking($0) } + cueCard(content: content, round: start + round)
         case .mixed:
             var out: [SpeechSegment] = []
             if let part { out += listening(part) }

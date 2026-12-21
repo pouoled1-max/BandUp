@@ -1,0 +1,114 @@
+abandon|verb|to stop doing something or leave it completely|يتخلّى عن|The project was abandoned because of a lack of money.|Academic
+accumulate|verb|to collect or increase gradually over time|يتراكم، يجمع|Dust accumulates quickly in an empty house.|Academic
+accurate|adjective|correct and exact in every detail|دقيق|Digital records are more accurate than handwritten ones.|Academic
+adequate|adjective|enough or good enough for a purpose|كافٍ|Many schools do not have adequate funding for sport.|Academic
+adjacent|adjective|next to or very near something|مجاور|The library is adjacent to the main lecture hall.|Task 1
+advocate|verb|to support an idea or plan publicly|يؤيّد، يدعو إلى|Many doctors advocate a tax on sugary drinks.|Academic
+allocate|verb|to give a share of money, time or space for a purpose|يخصّص|The council allocated two million pounds to new cycle paths.|Academic
+alter|verb|to change, or to make something change|يغيّر، يعدّل|Technology has altered the way we communicate.|Academic
+ambiguous|adjective|having more than one possible meaning|غامض، ملتبس|The instructions were ambiguous, so students answered in different ways.|Academic
+anticipate|verb|to expect something and prepare for it|يتوقّع|Planners did not anticipate such a rapid rise in population.|Academic
+apparent|adjective|easy to see or understand|واضح، ظاهر|It soon became apparent that the plan would not work.|Academic
+arbitrary|adjective|decided by chance rather than by a rule or reason|اعتباطي|The age limit seems rather arbitrary.|Academic
+attribute|verb|to say that something is caused by a particular thing|يعزو إلى|Experts attribute the improvement to better teaching.|Academic
+beneficial|adjective|having a good effect|مفيد|Regular breaks are beneficial for concentration.|Academic
+bias|noun|an unfair preference for or against something|تحيّز|The survey was criticised for its bias towards older people.|Academic
+cease|verb|to stop happening or doing something|يتوقّف|The factory ceased production in 2018.|Academic
+coherent|adjective|clear, logical and easy to follow|مترابط، متماسك|A coherent essay has one main idea in each paragraph.|Academic
+coincide|verb|to happen at the same time as something else|يتزامن|The festival coincides with the school holidays.|Academic
+compensate|verb|to reduce the bad effect of something, or to pay for damage|يعوّض|Extra practice can compensate for a late start.|Academic
+complement|verb|to go well with something and make it better|يكمّل|Online lessons should complement classroom teaching, not replace it.|Academic
+comprehensive|adjective|including everything that is necessary|شامل|The report gives a comprehensive picture of the housing market.|Academic
+comprise|verb|to consist of particular parts|يتألّف من|The course comprises six modules and a final project.|Academic
+conduct|verb|to organise and carry out an activity|يُجري|The team conducted interviews with two hundred nurses.|Academic
+confirm|verb|to show that something is definitely true|يؤكّد|Later studies confirmed the original findings.|Academic
+consequence|noun|a result of an action or situation|نتيجة، عاقبة|Poor sleep can have serious consequences for health.|Academic
+considerable|adjective|large enough to be important|كبير، ملحوظ|The new law has caused considerable debate.|Academic
+contradict|verb|to say or show the opposite of something|يناقض|The two witnesses contradicted each other.|Academic
+contribute|verb|to help to cause or achieve something|يساهم|Traffic contributes to poor air quality.|Academic
+controversial|adjective|causing public disagreement|مثير للجدل|Charging students for parking was a controversial decision.|Academic
+conventional|adjective|traditional or ordinary|تقليدي|Solar power is now cheaper than many conventional sources.|Academic
+convey|verb|to communicate an idea or feeling|ينقل، يعبّر عن|A good chart conveys information quickly.|Academic
+correspond|verb|to match or be very similar to something|يتطابق، يقابل|The numbers on the map correspond to the list below.|Academic
+criterion|noun|a standard used to judge something (plural: criteria)|معيار|Clear organisation is one criterion for a high band.|Academic
+decade|noun|a period of ten years|عقد (عشر سنوات)|The city has doubled in size over the past two decades.|Task 1
+deficiency|noun|a lack of something that is needed|نقص|A deficiency of vitamin D can weaken the bones.|Health
+demonstrate|verb|to show something clearly|يُظهر، يبرهن|The experiment demonstrated the importance of timing.|Academic
+deteriorate|verb|to become worse|يتدهور|The patient's condition deteriorated during the night.|Health
+devote|verb|to give time or energy to something|يكرّس|She devotes an hour a day to reading.|Academic
+diminish|verb|to become or make smaller or less important|يتضاءل|Interest in the subject has diminished over the years.|Academic
+discrepancy|noun|a difference between things that should be the same|تباين، تعارض|There was a discrepancy between the two sets of figures.|Academic
+diverse|adjective|including many different types|متنوّع|London has a very diverse population.|Society
+dominant|adjective|stronger or more common than others|مهيمن، سائد|English is the dominant language in scientific publishing.|Academic
+eliminate|verb|to remove something completely|يقضي على، يزيل|Vaccination eliminated the disease in most countries.|Health
+encounter|verb|to meet or experience something, often a problem|يواجه|New students often encounter difficulties with academic writing.|Academic
+enforce|verb|to make people obey a rule or law|يُنفّذ، يطبّق|Speed limits are useless unless they are enforced.|Society
+ensure|verb|to make certain that something happens|يضمن|Regular checks ensure that the equipment is safe.|Academic
+equivalent|adjective|equal in value, amount or meaning|مكافئ، معادل|One mile is equivalent to about 1.6 kilometres.|Academic
+evaluate|verb|to judge how good or useful something is|يقيّم|Students are asked to evaluate their own progress.|Academic
+exceed|verb|to be greater than a number or limit|يتجاوز|Sales exceeded two million for the first time in 2021.|Task 1
+exclude|verb|to deliberately not include something|يستبعد|The figures exclude people under the age of sixteen.|Academic
+expand|verb|to become or make larger|يتوسّع|The university plans to expand its science department.|Academic
+explicit|adjective|said or shown very clearly|صريح، واضح|The teacher gave explicit instructions about the word limit.|Academic
+exploit|verb|to use something well, or to use someone unfairly|يستغلّ|The region has begun to exploit its wind resources.|Academic
+feasible|adjective|possible to do|قابل للتنفيذ|Building a tunnel is feasible but very expensive.|Academic
+flexible|adjective|able to change easily to suit new conditions|مرن|Flexible working hours help parents of young children.|Society
+former|noun|the first of two things just mentioned|الأوّل (من اثنين)|Trains and buses both run daily, but the former are faster.|Linking
+fundamental|adjective|basic and very important|أساسي، جوهري|Access to clean water is a fundamental need.|Academic
+generate|verb|to produce or create something|يولّد، ينتج|Wind turbines generate a third of the country's electricity.|Academic
+hypothesis|noun|an idea that has not yet been tested or proved|فرضية|The results did not support our original hypothesis.|Academic
+implement|verb|to put a plan or law into action|ينفّذ|The new timetable will be implemented in September.|Academic
+imply|verb|to suggest something without saying it directly|يلمّح، يدلّ ضمناً|The article implies that the figures are wrong.|Academic
+inevitable|adjective|certain to happen|حتمي|Some mistakes are inevitable when you learn a language.|Academic
+inherent|adjective|existing as a natural part of something|متأصّل|There are risks inherent in any new treatment.|Academic
+inhibit|verb|to prevent or slow down something|يعيق، يثبّط|Fear of mistakes can inhibit learning.|Academic
+initial|adjective|happening at the beginning|أوّلي|The initial response to the campaign was positive.|Academic
+insight|noun|a clear understanding of something complicated|فهم عميق، بصيرة|Interviews gave the team a useful insight into daily life in the camp.|Academic
+integrate|verb|to combine things so that they work together|يدمج|The app integrates listening and vocabulary practice.|Academic
+intense|adjective|very strong or great|شديد، مكثّف|There is intense competition for places at medical school.|Academic
+intervene|verb|to become involved in order to improve a situation|يتدخّل|The government intervened to keep food prices down.|Society
+justify|verb|to give a good reason for something|يبرّر|It is hard to justify spending so much on a stadium.|Academic
+latter|noun|the second of two things just mentioned|الأخير (من اثنين)|Of tea and coffee, the latter contains more caffeine.|Linking
+likewise|adverb|in the same way|بالمثل|Prices rose in the north. Likewise, rents increased in the south.|Linking
+minimise|verb|to reduce something to the lowest possible level|يقلّل إلى أدنى حدّ|Good planning minimises delays.|Academic
+modify|verb|to change something slightly|يعدّل|Farmers have modified their methods to save water.|Academic
+moreover|adverb|in addition, used to add a stronger point|علاوة على ذلك|The room is small; moreover, it has no windows.|Linking
+negligible|adjective|too small to matter|ضئيل لا يُذكر|The difference between the two groups was negligible.|Task 1
+notion|noun|an idea or belief|فكرة، مفهوم|The notion that talent matters more than practice is misleading.|Academic
+objective|adjective|based on facts, not on feelings|موضوعي|Journalists should try to be objective.|Academic
+overlook|verb|to fail to notice or consider something|يغفل عن|The benefits of a short walk are often overlooked.|Academic
+overwhelming|adjective|very great, or too much to deal with|ساحق، هائل|The overwhelming majority of residents supported the plan.|Academic
+peak|verb|to reach the highest point|يبلغ الذروة|Visitor numbers peaked in August.|Task 1
+persist|verb|to continue to exist or to keep trying|يستمرّ، يثابر|If the symptoms persist, see a doctor.|Health
+phenomenon|noun|something that exists or happens and can be studied|ظاهرة|Working from home is no longer a rare phenomenon.|Academic
+precede|verb|to come or happen before something|يسبق|A short introduction precedes each chapter.|Academic
+precise|adjective|exact and accurate|دقيق، محدّد|The precise cause of the accident is still unknown.|Academic
+predominantly|adverb|mostly or mainly|في الغالب|The workforce is predominantly female.|Academic
+prevalent|adjective|common at a particular time or place|منتشر، شائع|Diabetes is more prevalent in cities than in villages.|Health
+prior|adjective|existing or happening before something else|سابق|No prior knowledge of computers is required.|Academic
+prohibit|verb|to forbid something by law or rule|يحظر|Smoking is prohibited in all public buildings.|Society
+prolong|verb|to make something last longer|يُطيل|Good nutrition can prolong life.|Health
+promote|verb|to encourage or support the growth of something|يعزّز، يشجّع|The campaign promotes healthy eating in schools.|Academic
+random|adjective|happening or chosen without a plan or pattern|عشوائي|The names were chosen in random order.|Academic
+relevant|adjective|directly connected with the subject|ذو صلة|Include only examples that are relevant to the question.|Academic
+reluctant|adjective|not willing to do something|متردّد، غير راغب|Older drivers are often reluctant to use public transport.|Academic
+restore|verb|to bring something back to its earlier condition|يعيد، يرمّم|The old theatre was restored in 2019.|Culture
+retain|verb|to keep or continue to have something|يحتفظ بـ|People retain more when they review often.|Academic
+rigorous|adjective|careful, thorough and exact|صارم، دقيق|New medicines go through rigorous testing.|Academic
+simultaneously|adverb|at the same time|في آنٍ واحد|It is difficult to listen and write simultaneously.|Academic
+stable|adjective|not likely to change suddenly|مستقرّ|The figure remained stable at around 20%.|Task 1
+steadily|adverb|gradually and without stopping|بشكل مطّرد|The number of users grew steadily over the period.|Task 1
+strive|verb|to try very hard to achieve something|يسعى جاهداً|The hospital strives to improve its emergency service.|Academic
+substantial|adjective|large in amount or importance|كبير، جوهري|There was a substantial increase in rents.|Task 1
+subsequent|adjective|coming after something else|لاحق|The error was corrected in subsequent editions.|Academic
+supplement|verb|to add something in order to improve it|يكمّل، يزوّد|Many students supplement their income with part-time work.|Academic
+susceptible|adjective|easily affected by something|عرضة لـ|Young children are more susceptible to infection.|Health
+tackle|verb|to try to deal with a difficult problem|يعالج، يتصدّى لـ|Cities must tackle air pollution more seriously.|Society
+tendency|noun|a way in which something is likely to behave|ميل، نزعة|There is a tendency to blame technology for every problem.|Academic
+threshold|noun|the level at which something starts to happen or change|عتبة، حدّ|Income below a certain threshold is not taxed.|Academic
+transform|verb|to change something completely|يحوّل|Smartphones have transformed the way we travel.|Technology
+undergo|verb|to experience a change or a medical treatment|يخضع لـ|The city centre has undergone rapid development.|Academic
+undermine|verb|to make something gradually weaker|يقوّض|Too much criticism can undermine a student's confidence.|Academic
+underlying|adjective|real and important, but not easy to notice|كامن، أساسي|Poverty is often the underlying cause of poor health.|Academic
+viable|adjective|able to work successfully|قابل للتطبيق|Electric buses are now a viable alternative to diesel.|Academic
+vulnerable|adjective|easily hurt or affected by something bad|معرّض للخطر، ضعيف|Heatwaves are dangerous for vulnerable groups such as the elderly.|Health

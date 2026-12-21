@@ -7,8 +7,16 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    MARKETING_VERSION: "2.0"
     CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_PREVIEWS: NO
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+    CODE_SIGN_IDENTITY: ""
+    DEVELOPMENT_TEAM: ""
 targets:
   BandUp:
     type: application
@@ -17,28 +25,62 @@ targets:
       - path: BandUp
         excludes:
           - "Info.plist"
+          - "BandUp.entitlements"
+      - path: Shared
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.almalki.bandup
         PRODUCT_NAME: BandUp
         INFOPLIST_FILE: BandUp/Info.plist
         GENERATE_INFOPLIST_FILE: NO
-        TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-        SWIFT_STRICT_CONCURRENCY: minimal
-        ENABLE_PREVIEWS: NO
-        CODE_SIGN_STYLE: Manual
-        CODE_SIGNING_ALLOWED: NO
-        CODE_SIGNING_REQUIRED: NO
-        CODE_SIGN_IDENTITY: ""
-        DEVELOPMENT_TEAM: ""
+        ENABLE_TESTABILITY[config=Debug]: YES
+    dependencies:
+      - target: BandUpWidget
+        embed: true
+  BandUpWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BandUpWidget
+        excludes:
+          - "Info.plist"
+          - "BandUpWidget.entitlements"
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.almalki.bandup.widget
+        PRODUCT_NAME: BandUpWidget
+        INFOPLIST_FILE: BandUpWidget/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+  BandUpTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: BandUpTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.almalki.bandup.tests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: BandUp
 schemes:
   BandUp:
     build:
       targets:
         BandUp: all
+        BandUpTests: [test]
     run:
       config: Debug
+    test:
+      config: Debug
+      targets:
+        - BandUpTests
     archive:
       config: Release

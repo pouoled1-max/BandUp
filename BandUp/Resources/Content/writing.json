@@ -1,138 +1,706 @@
 [
-  {
-    "id": "w1-tech",
-    "task": 1,
-    "topic": "Technology at home",
-    "prompt": "The bar chart shows the percentage of households in one country that owned four types of technology in 2005, 2015 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
-    "chart": {
-      "type": "bar",
-      "title": "Households owning each device",
-      "unit": "% of households",
-      "categories": ["Laptop", "Tablet", "Smart speaker", "Games console"],
-      "series": [
-        {"name": "2005", "values": [32, 0, 0, 29]},
-        {"name": "2015", "values": [71, 48, 4, 37]},
-        {"name": "2025", "values": [86, 63, 41, 34]}
-      ]
+ {
+  "id": "w1-tech",
+  "task": 1,
+  "topic": "Technology at home",
+  "prompt": "The bar chart shows the percentage of households in one country that owned four types of technology in 2005, 2015 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "chart": {
+   "type": "bar",
+   "title": "Households owning each device",
+   "unit": "% of households",
+   "categories": [
+    "Laptop",
+    "Tablet",
+    "Smart speaker",
+    "Games console"
+   ],
+   "series": [
+    {
+     "name": "2005",
+     "values": [
+      32,
+      0,
+      0,
+      29
+     ]
     },
-    "model": "The bar chart compares the proportion of households in one country that owned laptops, tablets, smart speakers and games consoles in 2005, 2015 and 2025.\n\nOverall, ownership of laptops, tablets and smart speakers rose considerably over the twenty years, with laptops remaining the most common device throughout. Games consoles, by contrast, changed very little.\n\nIn 2005, just under a third of households (32%) had a laptop, and a similar share (29%) owned a games console, while tablets and smart speakers had not yet appeared in homes. By 2015, laptop ownership had more than doubled to 71%, and tablets had spread rapidly to almost half of all households (48%). Smart speakers, however, were found in only 4% of homes.\n\nThe final decade saw further growth. Laptops reached 86% of households in 2025 and tablets rose to 63%. The most dramatic change was in smart speakers, whose share increased roughly tenfold to 41%. Games consoles followed a different pattern: ownership rose modestly to 37% in 2015 before slipping back to 34% in 2025, which made them the least common of the four devices by the end of the period."
-  },
-  {
-    "id": "w1-time",
-    "task": 1,
-    "topic": "Daily activities",
-    "prompt": "The line graph shows the average number of minutes per day that adults aged 18–34 in one city spent on four activities between 2010 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
-    "chart": {
-      "type": "line",
-      "title": "Minutes per day, adults aged 18–34",
-      "unit": "minutes per day",
-      "categories": ["2010", "2013", "2016", "2019", "2022", "2025"],
-      "series": [
-        {"name": "Social media", "values": [45, 70, 95, 120, 135, 140]},
-        {"name": "Television", "values": [150, 135, 115, 95, 80, 72]},
-        {"name": "Reading", "values": [32, 30, 27, 25, 26, 28]},
-        {"name": "Exercise", "values": [20, 22, 25, 30, 34, 37]}
-      ]
+    {
+     "name": "2015",
+     "values": [
+      71,
+      48,
+      4,
+      37
+     ]
     },
-    "model": null
+    {
+     "name": "2025",
+     "values": [
+      86,
+      63,
+      41,
+      34
+     ]
+    }
+   ]
   },
-  {
-    "id": "w1-energy",
-    "task": 1,
-    "topic": "Electricity sources",
-    "prompt": "The pie charts show the sources of electricity in one country in 2000 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
-    "chart": {
-      "type": "pie",
-      "title": "Electricity generation by source",
-      "unit": "% of total",
-      "categories": ["Coal", "Natural gas", "Nuclear", "Hydro", "Wind and solar"],
-      "series": [
-        {"name": "2000", "values": [48, 30, 12, 8, 2]},
-        {"name": "2025", "values": [14, 38, 11, 7, 30]}
-      ]
+  "model": "The bar chart compares the proportion of households in one country that owned laptops, tablets, smart speakers and games consoles in 2005, 2015 and 2025.\n\nOverall, ownership of laptops, tablets and smart speakers rose considerably over the twenty years, with laptops remaining the most common device throughout. Games consoles, by contrast, changed very little.\n\nIn 2005, just under a third of households (32%) had a laptop, and a similar share (29%) owned a games console, while tablets and smart speakers had not yet appeared in homes. By 2015, laptop ownership had more than doubled to 71%, and tablets had spread rapidly to almost half of all households (48%). Smart speakers, however, were found in only 4% of homes.\n\nThe final decade saw further growth. Laptops reached 86% of households in 2025 and tablets rose to 63%. The most dramatic change was in smart speakers, whose share increased roughly tenfold to 41%. Games consoles followed a different pattern: ownership rose modestly to 37% in 2015 before slipping back to 34% in 2025, which made them the least common of the four devices by the end of the period."
+ },
+ {
+  "id": "w1-time",
+  "task": 1,
+  "topic": "Daily activities",
+  "prompt": "The line graph shows the average number of minutes per day that adults aged 18–34 in one city spent on four activities between 2010 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "chart": {
+   "type": "line",
+   "title": "Minutes per day, adults aged 18–34",
+   "unit": "minutes per day",
+   "categories": [
+    "2010",
+    "2013",
+    "2016",
+    "2019",
+    "2022",
+    "2025"
+   ],
+   "series": [
+    {
+     "name": "Social media",
+     "values": [
+      45,
+      70,
+      95,
+      120,
+      135,
+      140
+     ]
     },
-    "model": null
-  },
-  {
-    "id": "w1-museums",
-    "task": 1,
-    "topic": "Museum visitors",
-    "prompt": "The table shows the number of visitors (in thousands) to five museums in one city in 2016, 2020 and 2024.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
-    "chart": {
-      "type": "table",
-      "title": "Visitors per year (thousands)",
-      "unit": null,
-      "categories": ["Science Museum", "Art Gallery", "History Museum", "Maritime Museum", "Children's Museum"],
-      "series": [
-        {"name": "2016", "values": [820, 640, 510, 230, 400]},
-        {"name": "2020", "values": [310, 220, 190, 90, 160]},
-        {"name": "2024", "values": [910, 700, 480, 260, 590]}
-      ]
+    {
+     "name": "Television",
+     "values": [
+      150,
+      135,
+      115,
+      95,
+      80,
+      72
+     ]
     },
-    "model": null
+    {
+     "name": "Reading",
+     "values": [
+      32,
+      30,
+      27,
+      25,
+      26,
+      28
+     ]
+    },
+    {
+     "name": "Exercise",
+     "values": [
+      20,
+      22,
+      25,
+      30,
+      34,
+      37
+     ]
+    }
+   ]
   },
-  {
-    "id": "w2-arts",
-    "task": 2,
-    "topic": "Funding the arts",
-    "prompt": "Some people believe that governments should spend money on the arts, such as music and theatre. Others think this money should be spent on public services such as healthcare and education.\n\nDiscuss both views and give your own opinion.",
-    "chart": null,
-    "model": "Whether public money should support the arts or be directed entirely towards essential services is a question that divides opinion. While I understand why many people see hospitals and schools as the obvious priority, I believe that a modest arts budget is justified.\n\nThose who oppose arts funding argue that governments have limited resources, and that these should be spent where the need is most urgent. When patients wait months for treatment or classrooms are overcrowded, paying for an orchestra or a theatre can appear irresponsible. Supporters of this view also point out that popular forms of entertainment, such as films and concerts, survive commercially without state help, so taxpayers should not have to subsidise them.\n\nOn the other hand, there are strong reasons to support the arts with public money. Firstly, many valuable art forms would not survive on ticket sales alone. Traditional music, local theatre and small museums often attract modest audiences, yet they preserve a nation's cultural identity for future generations. Secondly, the arts bring economic benefits that are easy to overlook: festivals and galleries attract tourists, create jobs and help to regenerate run-down areas. Finally, access to culture should not depend on income. Subsidies allow schools to take children to performances and keep museum entry free or cheap, so that everyone, not only the wealthy, can enjoy them.\n\nIn my view, the choice is not as stark as it is often presented. Arts spending usually makes up a very small fraction of a national budget, so cutting it would do little to improve hospitals or schools, while it would seriously damage cultural life. Governments should therefore prioritise essential services but continue to provide targeted support for the arts, particularly where it widens access."
+  "model": "The line graph illustrates how much time per day adults aged 18 to 34 in one city spent on social media, television, reading and exercise from 2010 to 2025.\n\nOverall, the time devoted to social media rose sharply, while television viewing fell by about half. As a result, social media overtook television as the most popular activity. Exercise increased steadily, whereas reading changed very little.\n\nIn 2010, television was clearly dominant at 150 minutes a day, more than three times the figure for social media (45 minutes). Over the following years the two trends moved in opposite directions. Social media use passed television between 2016 and 2019, when it reached 120 minutes, and then grew more slowly to 140 minutes in 2025. By that year, television had dropped to only 72 minutes.\n\nThe other two activities took up far less time. Exercise almost doubled, from 20 to 37 minutes, and overtook reading in the second half of the period. Reading fell slightly from 32 minutes to a low of 25 in 2019 before recovering to 28 minutes."
+ },
+ {
+  "id": "w1-energy",
+  "task": 1,
+  "topic": "Electricity sources",
+  "prompt": "The pie charts show the sources of electricity in one country in 2000 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "chart": {
+   "type": "pie",
+   "title": "Electricity generation by source",
+   "unit": "% of total",
+   "categories": [
+    "Coal",
+    "Natural gas",
+    "Nuclear",
+    "Hydro",
+    "Wind and solar"
+   ],
+   "series": [
+    {
+     "name": "2000",
+     "values": [
+      48,
+      30,
+      12,
+      8,
+      2
+     ]
+    },
+    {
+     "name": "2025",
+     "values": [
+      14,
+      38,
+      11,
+      7,
+      30
+     ]
+    }
+   ]
   },
-  {
-    "id": "w2-alone",
-    "task": 2,
-    "topic": "Living alone",
-    "prompt": "In many countries, more and more people are choosing to live alone.\n\nWhat are the reasons for this? Is it a positive or negative development?",
-    "chart": null,
-    "model": null
+  "model": "The two pie charts compare the sources of electricity used in one country in 2000 and 2025.\n\nOverall, coal lost its position as the main source, while the share of wind and solar power grew dramatically. Natural gas became the largest single source, and the contributions of nuclear and hydroelectric power remained almost unchanged.\n\nIn 2000, nearly half of the country's electricity (48%) was generated from coal, and a further 30% came from natural gas. Together, these two fossil fuels therefore accounted for more than three quarters of the total. Wind and solar power, by contrast, supplied a mere 2%.\n\nBy 2025, the picture was very different. The proportion produced from coal had fallen by more than two thirds, to 14%, whereas natural gas had risen to 38%. The most striking change was in wind and solar, which increased fifteenfold to 30% and became the second most important source. Over the same period, nuclear power slipped from 12% to 11%, and hydroelectric power from 8% to 7%."
+ },
+ {
+  "id": "w1-museums",
+  "task": 1,
+  "topic": "Museum visitors",
+  "prompt": "The table shows the number of visitors (in thousands) to five museums in one city in 2016, 2020 and 2024.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "chart": {
+   "type": "table",
+   "title": "Visitors per year (thousands)",
+   "unit": null,
+   "categories": [
+    "Science Museum",
+    "Art Gallery",
+    "History Museum",
+    "Maritime Museum",
+    "Children's Museum"
+   ],
+   "series": [
+    {
+     "name": "2016",
+     "values": [
+      820,
+      640,
+      510,
+      230,
+      400
+     ]
+    },
+    {
+     "name": "2020",
+     "values": [
+      310,
+      220,
+      190,
+      90,
+      160
+     ]
+    },
+    {
+     "name": "2024",
+     "values": [
+      910,
+      700,
+      480,
+      260,
+      590
+     ]
+    }
+   ]
   },
-  {
-    "id": "w2-university",
-    "task": 2,
-    "topic": "The purpose of university",
-    "prompt": "Some people think that universities should focus on preparing students for employment. Others believe that universities should provide knowledge for its own sake.\n\nDiscuss both views and give your own opinion.",
-    "chart": null,
-    "model": null
+  "model": "The table gives information about annual visitor numbers at five museums in one city in 2016, 2020 and 2024.\n\nOverall, all five museums attracted far fewer visitors in 2020 than in the other two years, but most had more than recovered by 2024. The Science Museum was the most popular in every year, while the Maritime Museum was the least visited.\n\nIn 2016, the Science Museum received 820,000 visitors, followed by the Art Gallery with 640,000 and the History Museum with 510,000. The Children's Museum had 400,000 visitors, and the Maritime Museum just 230,000.\n\nFour years later, numbers had fallen by more than half at every museum. The Science Museum, for example, dropped to 310,000, and the Maritime Museum to only 90,000.\n\nBy 2024, attendance had recovered strongly. Four of the museums passed their 2016 figures, with the Science Museum reaching 910,000. The largest increase was at the Children's Museum, where numbers rose to 590,000, which was almost 50% higher than in 2016 and enough to overtake the History Museum. The latter was the only one still below its earlier level, at 480,000."
+ },
+ {
+  "id": "w2-arts",
+  "task": 2,
+  "topic": "Funding the arts",
+  "prompt": "Some people believe that governments should spend money on the arts, such as music and theatre. Others think this money should be spent on public services such as healthcare and education.\n\nDiscuss both views and give your own opinion.",
+  "chart": null,
+  "model": "Whether public money should support the arts or be directed entirely towards essential services is a question that divides opinion. While I understand why many people see hospitals and schools as the obvious priority, I believe that a modest arts budget is justified.\n\nThose who oppose arts funding argue that governments have limited resources, and that these should be spent where the need is most urgent. When patients wait months for treatment or classrooms are overcrowded, paying for an orchestra or a theatre can appear irresponsible. Supporters of this view also point out that popular forms of entertainment, such as films and concerts, survive commercially without state help, so taxpayers should not have to subsidise them.\n\nOn the other hand, there are strong reasons to support the arts with public money. Firstly, many valuable art forms would not survive on ticket sales alone. Traditional music, local theatre and small museums often attract modest audiences, yet they preserve a nation's cultural identity for future generations. Secondly, the arts bring economic benefits that are easy to overlook: festivals and galleries attract tourists, create jobs and help to regenerate run-down areas. Finally, access to culture should not depend on income. Subsidies allow schools to take children to performances and keep museum entry free or cheap, so that everyone, not only the wealthy, can enjoy them.\n\nIn my view, the choice is not as stark as it is often presented. Arts spending usually makes up a very small fraction of a national budget, so cutting it would do little to improve hospitals or schools, while it would seriously damage cultural life. Governments should therefore prioritise essential services but continue to provide targeted support for the arts, particularly where it widens access."
+ },
+ {
+  "id": "w2-alone",
+  "task": 2,
+  "topic": "Living alone",
+  "prompt": "In many countries, more and more people are choosing to live alone.\n\nWhat are the reasons for this? Is it a positive or negative development?",
+  "chart": null,
+  "model": "In many parts of the world, the number of people who live by themselves has risen steadily. This essay will examine the main causes of this trend and argue that, although it brings some risks, it is largely a positive development.\n\nThere are several reasons why living alone has become more common. The most important is financial independence. As more people, and particularly more women, have careers of their own, fewer need to share a home for economic reasons. In addition, people tend to marry later than previous generations did, so many spend their twenties and thirties in their own flat. Finally, longer life expectancy means that a growing number of older people continue to live at home after losing a husband or wife.\n\nIn my view, the benefits of this development outweigh the drawbacks. Living alone teaches people to manage money, cook and solve problems without relying on others, and these skills prepare them for later life. It also gives them the freedom to choose their own routine, which can make it easier to study or to concentrate on a demanding job. Above all, it allows people to leave unhappy relationships rather than staying in them because they have no alternative.\n\nAdmittedly, there are disadvantages. Some people who live alone, especially the elderly, may become isolated, and single households use more energy and space per person than families do. However, these problems can be reduced. Local authorities can organise community activities and regular visits, and builders can design smaller, more efficient homes with shared gardens.\n\nIn conclusion, people are living alone mainly because they are wealthier, marry later and live longer. As long as communities take care of those who are vulnerable, I believe that this greater independence should be welcomed."
+ },
+ {
+  "id": "w2-university",
+  "task": 2,
+  "topic": "The purpose of university",
+  "prompt": "Some people think that universities should focus on preparing students for employment. Others believe that universities should provide knowledge for its own sake.\n\nDiscuss both views and give your own opinion.",
+  "chart": null,
+  "model": "Whether universities should train students for jobs or offer knowledge for its own sake is a long-standing debate. Although I accept that graduates need to find work, I believe that the two aims can and should be combined.\n\nThose who support a practical approach point out that higher education is expensive. Students often take on large debts, and it is reasonable for them to expect skills that employers will pay for. Governments, too, invest public money in universities and hope to see a well-trained workforce in return. In fields such as medicine and engineering, the link with employment is obvious: nobody would want to be treated by a doctor who had studied only theory.\n\nOn the other hand, there are good arguments for learning that has no immediate use. Many important discoveries came from researchers who were simply curious. Moreover, subjects such as philosophy and history teach people to analyse arguments and to express themselves clearly, and these abilities remain valuable long after a particular technical skill has become out of date. If universities taught only what companies want today, their graduates might be poorly prepared for the changes of tomorrow.\n\nIn my opinion, the best courses do both. An engineering student can benefit from a class in ethics, and a literature student from work experience in a publishing company. Universities should therefore give every student a solid understanding of their subject while also offering chances to apply it, through projects, placements and contact with employers.\n\nIn conclusion, while preparing students for employment is a legitimate goal, it should not be the only one. A university that provides both deep knowledge and practical experience serves its students, and society, better than one that chooses between them."
+ },
+ {
+  "id": "w2-ai",
+  "task": 2,
+  "topic": "AI at work",
+  "prompt": "Artificial intelligence is being used more and more in the workplace.\n\nDo the advantages of this development outweigh the disadvantages?",
+  "chart": null,
+  "model": "Artificial intelligence has moved quickly from research laboratories into ordinary offices, hospitals and factories. While this change creates real difficulties for some workers, I believe that its advantages are greater than its disadvantages, provided that it is introduced with care.\n\nThe main benefit is that machines can take over work that is repetitive or requires the analysis of huge amounts of information. A hospital, for example, can use software to check thousands of X-rays and mark those that need urgent attention, so that doctors spend more of their time with patients. Similarly, small companies can now translate documents or answer simple questions from customers at very little cost. In such cases, artificial intelligence does not replace human judgement but allows people to use it where it matters most.\n\nThere are, however, serious concerns. The most obvious is unemployment, since jobs that involve routine tasks, such as data entry, may disappear altogether. Workers who are not offered training could find it hard to get another position. Another problem is that these systems can make mistakes or repeat the prejudices found in the information they learn from, and it is not always clear who is responsible when this happens.\n\nNevertheless, these drawbacks are not a reason to reject the technology. Earlier inventions, from the steam engine to the personal computer, also removed some jobs while creating many others. The difference this time is likely to be the speed of change, and for this reason governments and employers need to invest in training and to set clear rules about responsibility.\n\nIn conclusion, artificial intelligence can make work more productive and more interesting. If workers are supported and the technology is properly supervised, its benefits will clearly outweigh its disadvantages."
+ },
+ {
+  "id": "w2-traffic",
+  "task": 2,
+  "topic": "Traffic in cities",
+  "prompt": "Many cities around the world suffer from serious traffic congestion.\n\nWhat are the causes of this problem, and what measures could be taken to reduce it?",
+  "chart": null,
+  "model": "Traffic congestion is a daily frustration in cities all over the world. This essay will discuss why the problem has become so serious and suggest several measures that could reduce it.\n\nOne major cause is the way in which cities have grown. As housing in the centre becomes more expensive, people move to the suburbs, yet most jobs remain in the centre. Millions of commuters therefore travel in the same direction at the same time. A second cause is the lack of good public transport. Where buses are slow or trains do not reach new districts, even people who dislike driving have little choice but to use a car. Finally, in many countries owning a car is still regarded as a sign of success, which encourages people to drive even for short journeys.\n\nSeveral solutions are available. The most effective, in my view, is to improve public transport before trying to discourage drivers. New metro lines are expensive, but separate lanes for buses can be created quickly and at a low cost, and they make buses faster than cars at busy times. Once there is a real alternative, cities can introduce a charge for driving in the centre, as London and Stockholm have done, and spend the income on further improvements.\n\nEmployers also have a part to play. If companies allowed staff to work from home once or twice a week, or to start at different times, the number of cars on the road during the busiest hours would fall. In the longer term, planners should build homes, schools and offices close to one another so that fewer long journeys are necessary.\n\nIn conclusion, congestion results mainly from poor planning and a lack of alternatives to the car. By investing in public transport, charging drivers and encouraging flexible work, cities can make their streets considerably quieter."
+ },
+ {
+  "id": "w2-health",
+  "task": 2,
+  "topic": "Public health",
+  "prompt": "Some people say that the best way to improve public health is to increase the number of sports facilities. Others believe this would have little effect and that other measures are needed.\n\nDiscuss both views and give your own opinion.",
+  "chart": null,
+  "model": "People hold different opinions about how public health can best be improved. While some argue that building more sports facilities is the answer, others are convinced that different measures would be more effective. In my view, sports facilities are useful but cannot solve the problem on their own.\n\nIt is easy to see why some people favour more gyms, swimming pools and playing fields. Lack of exercise is linked to heart disease, diabetes and depression, and many people live in areas where there is nowhere safe or affordable to be active. If a town opens a public sports centre, residents of all ages have the opportunity to exercise regularly, and children are more likely to develop habits that last for life.\n\nHowever, there are reasons to doubt whether this would have a great effect. Those who use new facilities are often people who were already active, while those who most need exercise may lack the time or the confidence to take part. Furthermore, health depends on much more than sport. A person who exercises twice a week but smokes and eats mainly fast food is unlikely to stay healthy. Measures such as taxes on sugary drinks, clear labels on food and health education in schools reach the whole population, including those who would never enter a gym.\n\nI believe that the most sensible policy combines both approaches. Governments should first deal with the causes that affect everybody, such as diet, smoking and air pollution, and then make it easier to be active in everyday life. Safe pavements and cycle paths, for instance, may encourage more movement than an expensive stadium.\n\nIn conclusion, although additional sports facilities would certainly benefit some people, public health will improve significantly only if they form part of a wider plan."
+ },
+ {
+  "id": "w2-screens",
+  "task": 2,
+  "topic": "Children and screens",
+  "prompt": "Children today spend much more time using screens than children did in the past.\n\nTo what extent do you agree or disagree that this has more negative effects than positive ones?",
+  "chart": null,
+  "model": "Children now spend a large part of their day looking at phones, tablets and televisions, and many parents are worried about the consequences. I agree to a large extent that the negative effects are greater than the positive ones, although much depends on how the devices are used.\n\nThe strongest argument against heavy screen use is what it replaces. A child who spends four or five hours a day online has less time for sport, for sleep and for playing with friends. Over time, this can lead to weight problems and poor concentration at school. Social skills may suffer as well, because children learn to read faces and to settle arguments by spending time with other people, not by exchanging messages. In addition, those who use social media may be exposed to bullying or to unrealistic images that damage their confidence.\n\nIt would be wrong, however, to claim that screens bring no benefits. Educational programmes can explain difficult ideas in mathematics or science more clearly than a textbook, and a child in a remote village can use the internet to take lessons that are not available locally. Video calls also allow children to stay in touch with relatives who live abroad. Moreover, digital skills will be essential in almost every future career.\n\nNevertheless, these advantages can be gained in a fairly short time each day, whereas the harm comes mostly from long hours of passive entertainment. For this reason, I think that parents should set clear limits, keep phones out of bedrooms at night and, just as importantly, follow the same rules themselves.\n\nIn conclusion, although technology offers children valuable opportunities, the amount of time that most of them spend on screens today does more harm than good. The solution is not to ban devices, but to use them with purpose."
+ },
+ {
+  "id": "w2-tourism",
+  "task": 2,
+  "topic": "Tourism",
+  "prompt": "International tourism brings money to many countries, but it can also damage the environment and local cultures.\n\nTo what extent do the benefits of tourism outweigh its problems?",
+  "chart": null,
+  "model": "International tourism has become one of the largest industries in the world. It provides income for many countries, but it can also harm the places that visitors come to see. In my opinion, the benefits are greater than the problems, but only when tourism is carefully managed.\n\nThe economic advantages are considerable. Tourists spend money on hotels, restaurants, transport and souvenirs, and this creates jobs for people with many different levels of education. For some small island nations, tourism is the most important source of income. The money can also be used to protect heritage: entrance fees pay for the repair of ancient monuments and the care of national parks that might otherwise be neglected. In addition, contact between visitors and local people can increase understanding between cultures.\n\nOn the other hand, the damage caused by mass tourism is easy to see. Popular beaches are polluted, wild animals are disturbed, and flights produce large quantities of greenhouse gases. In some historic cities, so many apartments are rented to visitors that residents can no longer afford to live in the centre. Local traditions may also change, as ceremonies are shortened or performed mainly for the camera.\n\nHowever, these problems are the result of too many visitors in one place at one time, rather than of tourism itself. Several countries have shown that solutions exist. Bhutan charges visitors a daily fee, and other destinations limit the number of people who may enter each day. If tourists are encouraged to travel outside the high season and to visit less famous regions, the income is shared more widely and the pressure on well-known sites is reduced.\n\nIn conclusion, tourism brings jobs, funds and understanding, and these benefits outweigh its problems as long as governments are willing to set limits."
+ },
+ {
+  "id": "w1-water",
+  "task": 1,
+  "topic": "Fresh water from the sea",
+  "prompt": "The diagram shows how drinking water is produced from sea water at a desalination plant.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "chart": null,
+  "process": {
+   "title": "Producing drinking water from sea water",
+   "steps": [
+    {
+     "icon": "water.waves",
+     "title": "Intake",
+     "detail": "Sea water is pumped through a pipe. A metal screen keeps out fish and seaweed."
+    },
+    {
+     "icon": "line.3.horizontal.decrease",
+     "title": "Filtering",
+     "detail": "Layers of sand and gravel remove sand and small particles."
+    },
+    {
+     "icon": "gauge.with.dots.needle.67percent",
+     "title": "High pressure",
+     "detail": "Pumps force the water against a thin membrane."
+    },
+    {
+     "icon": "arrow.triangle.branch",
+     "title": "Separation",
+     "detail": "Fresh water passes through the membrane. Salty water (brine) is returned to the sea."
+    },
+    {
+     "icon": "testtube.2",
+     "title": "Treatment",
+     "detail": "Minerals and a small amount of chlorine are added."
+    },
+    {
+     "icon": "house",
+     "title": "Storage and supply",
+     "detail": "The water is kept in tanks and then piped to homes."
+    }
+   ]
   },
-  {
-    "id": "w2-ai",
-    "task": 2,
-    "topic": "AI at work",
-    "prompt": "Artificial intelligence is being used more and more in the workplace.\n\nDo the advantages of this development outweigh the disadvantages?",
-    "chart": null,
-    "model": null
+  "model": "The diagram illustrates the process by which sea water is turned into drinking water at a desalination plant.\n\nOverall, the process consists of six stages, beginning with the collection of water from the sea and ending with its delivery to homes. The key step is the removal of salt by means of a membrane, which also produces a waste product.\n\nIn the first stage, sea water is pumped into the plant through a pipe. A metal screen prevents fish and seaweed from entering. The water then flows through layers of sand and gravel, where sand and other small particles are removed.\n\nOnce it has been filtered, the water is forced by powerful pumps against a thin membrane. At this point it is separated into two parts: fresh water passes through the membrane, whereas the remaining salty water, known as brine, is returned to the sea.\n\nThe fresh water is not yet ready to drink. Minerals and a small quantity of chlorine are added to it, after which it is stored in tanks. Finally, it is distributed to households through a system of pipes."
+ },
+ {
+  "id": "w1-glass",
+  "task": 1,
+  "topic": "Recycling glass bottles",
+  "prompt": "The diagram shows how used glass bottles are recycled to make new ones.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "chart": null,
+  "process": {
+   "title": "How glass bottles are recycled",
+   "steps": [
+    {
+     "icon": "trash",
+     "title": "Collection",
+     "detail": "Used bottles are left at collection points and taken to a plant by lorry."
+    },
+    {
+     "icon": "drop",
+     "title": "Cleaning",
+     "detail": "The bottles are washed with high-pressure water."
+    },
+    {
+     "icon": "square.split.2x1",
+     "title": "Sorting",
+     "detail": "Glass is divided by colour: clear, green and brown."
+    },
+    {
+     "icon": "hammer",
+     "title": "Crushing",
+     "detail": "A machine breaks the glass into small pieces."
+    },
+    {
+     "icon": "flame",
+     "title": "Melting",
+     "detail": "The pieces are heated in a furnace at 1,500 °C. Sand is added."
+    },
+    {
+     "icon": "cube",
+     "title": "Shaping",
+     "detail": "The liquid glass is poured into moulds to form new bottles."
+    },
+    {
+     "icon": "cart",
+     "title": "Return to shops",
+     "detail": "The bottles are filled, sold and later used again."
+    }
+   ]
   },
-  {
-    "id": "w2-traffic",
-    "task": 2,
-    "topic": "Traffic in cities",
-    "prompt": "Many cities around the world suffer from serious traffic congestion.\n\nWhat are the causes of this problem, and what measures could be taken to reduce it?",
-    "chart": null,
-    "model": null
-  },
-  {
-    "id": "w2-health",
-    "task": 2,
-    "topic": "Public health",
-    "prompt": "Some people say that the best way to improve public health is to increase the number of sports facilities. Others believe this would have little effect and that other measures are needed.\n\nDiscuss both views and give your own opinion.",
-    "chart": null,
-    "model": null
-  },
-  {
-    "id": "w2-screens",
-    "task": 2,
-    "topic": "Children and screens",
-    "prompt": "Children today spend much more time using screens than children did in the past.\n\nTo what extent do you agree or disagree that this has more negative effects than positive ones?",
-    "chart": null,
-    "model": null
-  },
-  {
-    "id": "w2-tourism",
-    "task": 2,
-    "topic": "Tourism",
-    "prompt": "International tourism brings money to many countries, but it can also damage the environment and local cultures.\n\nTo what extent do the benefits of tourism outweigh its problems?",
-    "chart": null,
-    "model": null
-  }
+  "model": "The diagram shows the stages involved in recycling used glass bottles into new ones.\n\nOverall, this is a circular process with seven main steps. It begins when customers return their empty bottles and ends when newly made bottles are sold in shops, after which the cycle can start again.\n\nFirst of all, used bottles are left at collection points, from where they are transported by lorry to a recycling plant. There they are washed with high-pressure water and then sorted according to their colour, namely clear, green or brown.\n\nIn the next phase, the glass itself is transformed. A machine crushes the bottles into small pieces, which are then heated in a furnace at a temperature of 1,500 °C. Sand is added at this stage. The resulting liquid glass is poured into moulds, where it takes the shape of new bottles.\n\nFinally, the finished bottles are filled and delivered to shops. Once they have been bought and emptied by customers, they can be returned to a collection point, and the whole process is repeated."
+ },
+ {
+  "id": "w1-village",
+  "task": 1,
+  "topic": "A changing village",
+  "prompt": "The maps show the village of Norbury in 1995 and today.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "chart": null,
+  "maps": [
+   {
+    "title": "Norbury in 1995",
+    "height": 84,
+    "compass": true,
+    "markers": [],
+    "summary": "River along the west side. A wood in the north-west and farmland in the north-east. A main road runs from west to east through the middle. South of the road, from west to east: houses, a school, a shop and a field.",
+    "shapes": [
+     {
+      "kind": "grass",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 84,
+      "label": null
+     },
+     {
+      "kind": "water",
+      "x": 2,
+      "y": 0,
+      "w": 9,
+      "h": 84,
+      "label": "River"
+     },
+     {
+      "kind": "trees",
+      "x": 15,
+      "y": 4,
+      "w": 28,
+      "h": 32,
+      "label": "Wood"
+     },
+     {
+      "kind": "field",
+      "x": 48,
+      "y": 4,
+      "w": 48,
+      "h": 32,
+      "label": "Farmland"
+     },
+     {
+      "kind": "road",
+      "x": 0,
+      "y": 40,
+      "w": 100,
+      "h": 8,
+      "label": "Main road"
+     },
+     {
+      "kind": "building",
+      "x": 15,
+      "y": 54,
+      "w": 20,
+      "h": 14,
+      "label": "Houses"
+     },
+     {
+      "kind": "building",
+      "x": 40,
+      "y": 54,
+      "w": 18,
+      "h": 14,
+      "label": "School"
+     },
+     {
+      "kind": "building",
+      "x": 62,
+      "y": 54,
+      "w": 12,
+      "h": 11,
+      "label": "Shop"
+     },
+     {
+      "kind": "field",
+      "x": 78,
+      "y": 54,
+      "w": 18,
+      "h": 26,
+      "label": "Field"
+     }
+    ]
+   },
+   {
+    "title": "Norbury today",
+    "height": 84,
+    "compass": true,
+    "markers": [],
+    "summary": "River along the west side, now with a footbridge. A park in the north-west with a car park south of it, and a housing estate in the north-east. The main road is unchanged. South of the road, from west to east: flats, the school, a supermarket and a sports centre.",
+    "shapes": [
+     {
+      "kind": "grass",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 84,
+      "label": null
+     },
+     {
+      "kind": "water",
+      "x": 2,
+      "y": 0,
+      "w": 9,
+      "h": 84,
+      "label": "River"
+     },
+     {
+      "kind": "path",
+      "x": 0,
+      "y": 14,
+      "w": 15,
+      "h": 5,
+      "label": "Footbridge"
+     },
+     {
+      "kind": "trees",
+      "x": 15,
+      "y": 4,
+      "w": 28,
+      "h": 20,
+      "label": "Park"
+     },
+     {
+      "kind": "paved",
+      "x": 15,
+      "y": 26,
+      "w": 28,
+      "h": 10,
+      "label": "Car park"
+     },
+     {
+      "kind": "building",
+      "x": 48,
+      "y": 4,
+      "w": 48,
+      "h": 32,
+      "label": "Housing estate"
+     },
+     {
+      "kind": "road",
+      "x": 0,
+      "y": 40,
+      "w": 100,
+      "h": 8,
+      "label": "Main road"
+     },
+     {
+      "kind": "building",
+      "x": 15,
+      "y": 54,
+      "w": 20,
+      "h": 18,
+      "label": "Flats"
+     },
+     {
+      "kind": "building",
+      "x": 38,
+      "y": 54,
+      "w": 16,
+      "h": 14,
+      "label": "School"
+     },
+     {
+      "kind": "building",
+      "x": 57,
+      "y": 54,
+      "w": 20,
+      "h": 18,
+      "label": "Supermarket"
+     },
+     {
+      "kind": "building",
+      "x": 80,
+      "y": 54,
+      "w": 17,
+      "h": 26,
+      "label": "Sports centre"
+     }
+    ]
+   }
+  ],
+  "model": "The two maps show how the village of Norbury has developed between 1995 and the present day.\n\nOverall, Norbury has changed from a small farming community into a much larger residential area. Most of the farmland has been built on, new facilities have appeared, and the transport links have improved. The river, the main road and the school are the only features that have stayed the same.\n\nIn 1995, there was a large area of farmland in the north-east of the village, and a wood stood in the north-west, beside the river. South of the main road there were only a few houses, next to a school and a small shop.\n\nSince then, the farmland has been replaced by a housing estate, and the wood has been cleared to make way for a park with a car park to the south of it. The shop has been converted into a supermarket, which occupies a larger site. In addition, the field in the south-east corner is now a sports centre, while the houses beside the school have been knocked down and replaced by blocks of flats. A footbridge has also been built across the river to the west."
+ },
+ {
+  "id": "w1-campus",
+  "task": 1,
+  "topic": "Plans for a college library",
+  "prompt": "The plans show a college library now and how it will look after redevelopment next year.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "chart": null,
+  "maps": [
+   {
+    "title": "College library now",
+    "height": 78,
+    "compass": true,
+    "markers": [],
+    "summary": "Entrance in the middle of the south wall with a reception desk in front of it. Bookshelves fill the whole west side. A reading room is in the north-east, a staff office in the south-east and a newspaper area in the centre.",
+    "shapes": [
+     {
+      "kind": "floor",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 72,
+      "label": null
+     },
+     {
+      "kind": "room",
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 72,
+      "label": "Bookshelves"
+     },
+     {
+      "kind": "room",
+      "x": 60,
+      "y": 0,
+      "w": 40,
+      "h": 38,
+      "label": "Reading room"
+     },
+     {
+      "kind": "room",
+      "x": 68,
+      "y": 44,
+      "w": 32,
+      "h": 28,
+      "label": "Staff office"
+     },
+     {
+      "kind": "desk",
+      "x": 36,
+      "y": 24,
+      "w": 20,
+      "h": 13,
+      "label": "Newspapers"
+     },
+     {
+      "kind": "desk",
+      "x": 38,
+      "y": 48,
+      "w": 22,
+      "h": 10,
+      "label": "Reception"
+     },
+     {
+      "kind": "entrance",
+      "x": 39,
+      "y": 70,
+      "w": 20,
+      "h": 8,
+      "label": "Entrance"
+     }
+    ]
+   },
+   {
+    "title": "College library next year",
+    "height": 78,
+    "compass": true,
+    "markers": [],
+    "summary": "Entrance and reception are unchanged. Bookshelves only in the north-west corner, with a group study area in the south-west. In the north-east, a silent study room and a computer room. A café in the south-east and self-service machines in the centre.",
+    "shapes": [
+     {
+      "kind": "floor",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 72,
+      "label": null
+     },
+     {
+      "kind": "room",
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 30,
+      "label": "Bookshelves"
+     },
+     {
+      "kind": "room",
+      "x": 0,
+      "y": 32,
+      "w": 32,
+      "h": 40,
+      "label": "Group study"
+     },
+     {
+      "kind": "room",
+      "x": 60,
+      "y": 0,
+      "w": 40,
+      "h": 18,
+      "label": "Silent study"
+     },
+     {
+      "kind": "room",
+      "x": 60,
+      "y": 20,
+      "w": 40,
+      "h": 18,
+      "label": "Computer room"
+     },
+     {
+      "kind": "room",
+      "x": 68,
+      "y": 44,
+      "w": 32,
+      "h": 28,
+      "label": "Café"
+     },
+     {
+      "kind": "desk",
+      "x": 36,
+      "y": 24,
+      "w": 20,
+      "h": 13,
+      "label": "Self-service"
+     },
+     {
+      "kind": "desk",
+      "x": 38,
+      "y": 48,
+      "w": 22,
+      "h": 10,
+      "label": "Reception"
+     },
+     {
+      "kind": "entrance",
+      "x": 39,
+      "y": 70,
+      "w": 20,
+      "h": 8,
+      "label": "Entrance"
+     }
+    ]
+   }
+  ],
+  "model": "The two plans compare the present layout of a college library with the way it will look after it has been redeveloped next year.\n\nOverall, the library will change from a place designed mainly for storing books into one designed for working together. The space given to bookshelves will be greatly reduced, whereas several new areas for study and technology will be created. The entrance and the reception desk will remain where they are.\n\nAt present, bookshelves fill the whole of the western side of the building. Next year, they will be limited to the north-west corner, and the south-western part will become a group study area. The large reading room in the north-east will be divided in two: one half will be kept as a silent study room, while the other will be turned into a computer room.\n\nThere will also be changes in the south-east of the building. The staff office, which is currently located there, will be removed and replaced by a café. Finally, the newspaper area in the centre will disappear, and self-service machines will be installed in its place."
+ }
 ]

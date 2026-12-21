@@ -2,67 +2,109 @@ import SwiftUI
 import Combine
 import UIKit
 
-/// One recorded answer.
-struct Take: Equatable {
-    var url: URL
-    var seconds: Int
-    var transcript: String?
-    var error: String?
-}
-
 // MARK: - Part 1
 
 struct SpeakingPart1View: View {
     let topic: SpeakingTopic
     @Environment(ProgressStore.self) private var progress
     @State private var index = 0
-    @State private var takes: [Int: Take] = [:]
-    @State private var showSummary = false
-    @State private var startedAt = Date()
+    @State private var showReview = false
+    @State private var model: SpeakingModel
+
+    init(topic: SpeakingTopic) {
+        self.topic = topic
+        _model = State(initialValue: SpeakingModel(itemId: topic.id, title: "Part 1 · \(topic.topic)", questions: topic.questions))
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                if showSummary {
-                    SpeakingSummary(title: "IELTS Speaking Part 1 (topic: \(topic.topic))",
-                                    itemId: topic.id,
-                                    items: topic.questions.enumerated().map { i, q in (q, takes[i]) })
+                if showReview {
+                    SpeakingReview(logId: model.logId)
                 } else {
-                    HStack {
-                        Text("Question \(index + 1) of \(topic.questions.count)").font(.subheadline).foregroundStyle(.secondary)
-                        Spacer()
-                        Tag(text: topic.topic)
-                    }
+                    Text("Question \(index + 1) of \(topic.questions.count)").font(.subheadline).foregroundStyle(.secondary)
                     QuestionCard(text: topic.questions[index])
-                    AnswerRecorderView(name: "\(topic.id)-q\(index + 1)", limit: 45, take: binding(for: index))
+                    AnswerRecorderView(name: "\(topic.id)-q\(index + 1)", limit: 45,
+                                       take: take(index), onRecording: { model.isRecording = $0 })
                         .id(index)
-                    Text("Aim for 2–3 sentences: answer, reason, example.")
+                    Text("Aim for two or three sentences: answer, reason, example.")
                         .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
                     Button(index + 1 < topic.questions.count ? "Next question" : "Finish") {
                         SpeechPlayer.shared.stop()
-                        if index + 1 < topic.questions.count { index += 1 } else { finish() }
+                        if index + 1 < topic.questions.count { index += 1 } else { model.finish(progress); showReview = true }
                     }
                     .buttonStyle(PrimaryButtonStyle())
+                    .disabled(model.isRecording)
+                    .opacity(model.isRecording ? 0.5 : 1)
                 }
             }
             .padding(16)
         }
         .screenBackground()
         .toolbar(.hidden, for: .tabBar)
-        .navigationTitle("Part 1 · \(topic.topic)")
+        .navigationTitle(topic.topic)
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear { SpeechPlayer.shared.stop() }
     }
 
-    private func binding(for i: Int) -> Binding<Take?> {
-        Binding(get: { takes[i] }, set: { takes[i] = $0 })
+    private func take(_ i: Int) -> Binding<Take?> {
+        Binding(get: { model.takes[i] }, set: { model.takes[i] = $0 })
+    }
+}
+
+// MARK: - Quick prompt
+
+/// One question, up to a minute. For a spare moment.
+struct QuickSpeakingView: View {
+    @Environment(ContentStore.self) private var content
+    @Environment(ProgressStore.self) private var progress
+    @State private var offset = 0
+    @State private var model: SpeakingModel?
+    @State private var showReview = false
+
+    private var prompts: [String] {
+        content.speaking.part2.flatMap(\.discussion) + content.speaking.part1.flatMap(\.questions)
     }
 
-    private func finish() {
-        progress.addTime(Int(Date().timeIntervalSince(startedAt)))
-        progress.markUsed(topic.id)
-        progress.complete(.speaking)
-        showSummary = true
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                if showReview {
+                    SpeakingReview(logId: model?.logId)
+                    Button("Another prompt") { showReview = false; offset += 1; load() }.buttonStyle(SecondaryButtonStyle())
+                } else if let model {
+                    QuestionCard(text: model.questions[0])
+                    AnswerRecorderView(name: model.itemId, limit: 60, take: Binding(get: { model.takes[0] }, set: { model.takes[0] = $0 }),
+                                       onRecording: { model.isRecording = $0 })
+                        .id(model.questions[0])
+                    Text("Give your answer, explain why, then add an example.")
+                        .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
+                    if model.takes[0] != nil {
+                        Button("Review my answer") { model.finish(progress); showReview = true }.buttonStyle(PrimaryButtonStyle())
+                    } else {
+                        Button("Another prompt") { SpeechPlayer.shared.stop(); offset += 1; load() }
+                            .buttonStyle(SecondaryButtonStyle())
+                            .disabled(model.isRecording)
+                            .opacity(model.isRecording ? 0.5 : 1)
+                    }
+                }
+            }
+            .padding(16)
+        }
+        .screenBackground()
+        .toolbar(.hidden, for: .tabBar)
+        .navigationTitle("Quick prompt")
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear { if model == nil { load() } }
+        .onDisappear { SpeechPlayer.shared.stop() }
+    }
+
+    private func load() {
+        let all = prompts
+        guard !all.isEmpty else { return }
+        let used = progress.data.speakingLogs.filter { $0.itemId == "quick" }.count
+        let question = all[(Day.index(Date()) * 7 + used + offset) % all.count]
+        model = SpeakingModel(itemId: "quick", title: "Quick prompt", questions: [question])
     }
 }
 
@@ -77,12 +119,16 @@ struct SpeakingPart2View: View {
     @State private var prepEnds = Date()
     @State private var now = Date()
     @State private var notes = ""
-    @State private var talk: Take?
     @State private var discussionIndex = 0
-    @State private var discussion: [Int: Take] = [:]
-    @State private var startedAt = Date()
+    @State private var model: SpeakingModel
 
     private let ticker = Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()
+
+    init(card: CueCard) {
+        self.card = card
+        let text = ([card.prompt, "You should say:"] + card.bullets.map { "- \($0)" } + [card.closing]).joined(separator: "\n")
+        _model = State(initialValue: SpeakingModel(itemId: card.id, title: "Parts 2 and 3 · \(card.topic)", questions: [text] + card.discussion))
+    }
 
     var body: some View {
         ScrollView {
@@ -121,8 +167,8 @@ struct SpeakingPart2View: View {
                     if !notes.isEmpty {
                         Text(notes).font(.subheadline).foregroundStyle(.secondary).card()
                     }
-                    AnswerRecorderView(name: "\(card.id)-talk", limit: 120, take: $talk, autoStart: true, examinerLine: "Now, please start speaking.")
-                    if talk != nil {
+                    AnswerRecorderView(name: "\(card.id)-talk", limit: 120, take: take(0), autoStart: true, examinerLine: "Now, please start speaking.")
+                    if model.takes[0] != nil {
                         Button("Go to Part 3") { stage = .discussion }.buttonStyle(PrimaryButtonStyle())
                     }
                 case .discussion:
@@ -131,7 +177,8 @@ struct SpeakingPart2View: View {
                         Spacer()
                     }
                     QuestionCard(text: card.discussion[discussionIndex])
-                    AnswerRecorderView(name: "\(card.id)-p3-\(discussionIndex + 1)", limit: 75, take: discussionBinding(discussionIndex))
+                    AnswerRecorderView(name: "\(card.id)-p3-\(discussionIndex + 1)", limit: 75, take: take(discussionIndex + 1),
+                                       onRecording: { model.isRecording = $0 })
                         .id(discussionIndex)
                     Text("Give a view, explain why, then compare or predict.")
                         .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
@@ -140,10 +187,10 @@ struct SpeakingPart2View: View {
                         if discussionIndex + 1 < card.discussion.count { discussionIndex += 1 } else { finish() }
                     }
                     .buttonStyle(PrimaryButtonStyle())
+                    .disabled(model.isRecording)
+                    .opacity(model.isRecording ? 0.5 : 1)
                 case .summary:
-                    SpeakingSummary(title: "IELTS Speaking Part 2 (cue card: \(card.prompt)) and Part 3",
-                                    itemId: card.id,
-                                    items: [(cardText, talk)] + card.discussion.enumerated().map { i, q in (q, discussion[i]) })
+                    SpeakingReview(logId: model.logId)
                 }
             }
             .padding(16)
@@ -151,7 +198,7 @@ struct SpeakingPart2View: View {
         .scrollDismissesKeyboard(.interactively)
         .screenBackground()
         .toolbar(.hidden, for: .tabBar)
-        .navigationTitle("Part 2 · \(card.topic)")
+        .navigationTitle(card.topic)
         .navigationBarTitleDisplayMode(.inline)
         .onReceive(ticker) { t in
             now = t
@@ -159,12 +206,8 @@ struct SpeakingPart2View: View {
         }
         .onDisappear { SpeechPlayer.shared.stop() }
         .onAppear {
-            if Screenshot.current == "speaking" { prepEnds = Date().addingTimeInterval(42); stage = .prep; notes = "garden — grandfather — weekends\nquiet, shade, lemon tree" }
+            if Screenshot.current == "speaking" { prepEnds = Date().addingTimeInterval(42); stage = .prep; notes = "first shift, car accident\nbreathe, follow the checklist" }
         }
-    }
-
-    private var cardText: String {
-        ([card.prompt, "You should say:"] + card.bullets.map { "– \($0)" } + [card.closing]).joined(separator: "\n")
     }
 
     private var cueCard: some View {
@@ -173,8 +216,9 @@ struct SpeakingPart2View: View {
                 Text("Cue card").font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
                 Spacer()
                 Button { SpeechPlayer.shared.speakNow(card.prompt + ". " + card.closing, voice: "gb-f") } label: {
-                    Image(systemName: "speaker.wave.2")
+                    Image(systemName: "speaker.wave.2").frame(width: 44, height: 44)
                 }
+                .accessibilityLabel("Hear the cue card")
             }
             Text(card.prompt).font(.title3.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
             Text("You should say:").font(.subheadline).foregroundStyle(.secondary)
@@ -189,14 +233,12 @@ struct SpeakingPart2View: View {
         .card()
     }
 
-    private func discussionBinding(_ i: Int) -> Binding<Take?> {
-        Binding(get: { discussion[i] }, set: { discussion[i] = $0 })
+    private func take(_ i: Int) -> Binding<Take?> {
+        Binding(get: { model.takes[i] }, set: { model.takes[i] = $0 })
     }
 
     private func finish() {
-        progress.addTime(Int(Date().timeIntervalSince(startedAt)))
-        progress.markUsed(card.id)
-        progress.complete(.speaking)
+        model.finish(progress)
         stage = .summary
     }
 }
@@ -223,10 +265,11 @@ struct AnswerRecorderView: View {
     @Binding var take: Take?
     var autoStart = false
     var examinerLine: String? = nil
+    /// The screen uses this to block "Next" while you are speaking.
+    var onRecording: ((Bool) -> Void)? = nil
 
     @State private var recorder = Recorder()
     @State private var clip = ClipPlayer()
-    @State private var transcriber = Transcriber()
     @State private var denied = false
     @State private var errorText: String?
 
@@ -244,7 +287,7 @@ struct AnswerRecorderView: View {
                         }
                     }
                     .accessibilityLabel("Stop recording")
-                    Text("Recording… tap to stop").font(.footnote).foregroundStyle(.secondary)
+                    Text("Recording. Tap to stop.").font(.footnote).foregroundStyle(.secondary)
                 }
             } else if let take {
                 VStack(alignment: .leading, spacing: 10) {
@@ -255,7 +298,7 @@ struct AnswerRecorderView: View {
                         }
                         .font(.subheadline.weight(.semibold))
                         Spacer()
-                        Text("\(take.seconds) s").font(.subheadline).foregroundStyle(.secondary)
+                        Text(TimeInterval(take.seconds).clock).font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
                     }
                     Divider()
                     if let t = take.transcript {
@@ -263,14 +306,15 @@ struct AnswerRecorderView: View {
                             .font(.body)
                             .fixedSize(horizontal: false, vertical: true)
                             .textSelection(.enabled)
-                        Text("\(t.split(separator: " ").count) words").font(.caption).foregroundStyle(.secondary)
+                        Text(take.wordsPerMinute.map { "\($0) words a minute. \(SpeechMetrics.comment(wpm: $0))" } ?? "\(WordCount.count(t)) words")
+                            .font(.footnote).foregroundStyle(.secondary)
                     } else if let e = take.error {
                         Text(e).font(.subheadline).foregroundStyle(.secondary)
                     } else {
-                        HStack(spacing: 8) { ProgressView(); Text("Writing out what you said…").font(.subheadline).foregroundStyle(.secondary) }
+                        HStack(spacing: 8) { ProgressView(); Text("Writing out what you said").font(.subheadline).foregroundStyle(.secondary) }
                     }
                     Button("Record again") { self.take = nil; start() }
-                        .font(.subheadline)
+                        .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
                 }
                 .card()
             } else {
@@ -280,12 +324,13 @@ struct AnswerRecorderView: View {
                             Circle().fill(Color.accentColor).frame(width: 76, height: 76)
                             Image(systemName: "mic.fill").font(.system(size: 30, weight: .semibold)).foregroundStyle(Theme.onAccent)
                         }
-                        Text("Tap to answer · up to \(limitText)")
-                            .font(.footnote).foregroundStyle(.secondary)
+                        Text("Tap to answer, up to \(limitText)")
+                            .font(.subheadline).foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Record your answer, up to \(limitText)")
             }
             if denied {
                 VStack(spacing: 6) {
@@ -300,6 +345,7 @@ struct AnswerRecorderView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 6)
+        .onChange(of: recorder.isRecording) { _, value in onRecording?(value) }
         .onAppear {
             if autoStart && take == nil && !recorder.isRecording && Screenshot.current == nil {
                 if let line = examinerLine {
@@ -312,7 +358,6 @@ struct AnswerRecorderView: View {
         }
         .onDisappear {
             clip.stop()
-            transcriber.cancel()
             if recorder.isRecording { stop() }
         }
     }
@@ -344,63 +389,137 @@ struct AnswerRecorderView: View {
 
     private func finished(_ url: URL) {
         take = Take(url: url, seconds: Int(recorder.elapsed.rounded()))
-        transcriber.transcribe(url) { result in
-            guard take?.url == url else { return }
-            switch result {
-            case .success(let text): take?.transcript = text
-            case .failure(let error): take?.error = "Couldn't write out the answer: \(error.localizedDescription)"
-            }
-        }
     }
 }
 
-struct SpeakingSummary: View {
-    let title: String
-    let itemId: String
-    let items: [(String, Take?)]
-    @Environment(ProgressStore.self) private var progress
-    @State private var copied = false
-    @State private var band = 6.5
-    @State private var logged = false
+// MARK: - Review
 
-    private var prompt: String {
-        FeedbackPrompt.speaking(title: title, items: items.map { (question: $0.0, answer: $0.1?.transcript ?? "", seconds: $0.1?.seconds ?? 0) })
-    }
+/// Shown after speaking, and later from My recordings.
+struct SpeakingReview: View {
+    let logId: UUID?
+    @Environment(ProgressStore.self) private var progress
+    @State private var clip = ClipPlayer()
+    @State private var bands: [String: Double] = [:]
+    @State private var savedBands = false
+
+    private var log: SpeakingLog? { progress.data.speakingLogs.first { $0.id == logId } }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            VStack(alignment: .leading, spacing: 10) {
-                Text("Get feedback from Claude").font(.headline)
-                Text("Copies the questions and what you said. Paste it in Claude for a band estimate and corrections.")
-                    .font(.subheadline).foregroundStyle(.secondary)
-                HStack(spacing: 10) {
-                    Button {
-                        UIPasteboard.general.string = prompt
-                        copied = true
-                    } label: { Label(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc") }
-                    .buttonStyle(PrimaryButtonStyle())
-                    ShareLink(item: prompt) { Label("Share", systemImage: "square.and.arrow.up") }
-                        .buttonStyle(SecondaryButtonStyle())
+            if let log {
+                if let f = log.feedback { FeedbackResultView(feedback: f) }
+                summary(log)
+                SectionTitle(text: "Your answers")
+                ForEach(Array(log.answers.enumerated()), id: \.offset) { _, a in answer(a) }
+                RubricPicker(criteria: Rubric.speaking, bands: $bands)
+                    .onChange(of: bands) { _, _ in savedBands = false }
+                Button(savedBands ? "Rating saved" : "Save my rating") { saveRating(log) }
+                    .buttonStyle(SecondaryButtonStyle())
+                    .disabled(bands.count < 4 || savedBands)
+                    .opacity(bands.count < 4 ? 0.5 : 1)
+                MarkingCard(hasFeedback: log.feedback != nil,
+                            jsonPrompt: FeedbackPrompt.speakingJSON(title: log.title, answers: log.answers),
+                            copyPrompt: FeedbackPrompt.speaking(title: log.title, answers: log.answers),
+                            criteria: Rubric.speaking.prefix(3).map(\.name)) { feedback in
+                    var updated = log
+                    updated.feedback = feedback
+                    progress.save(updated)
+                    progress.setBand(id: log.id, skill: .speaking, itemId: log.itemId, title: log.title, band: feedback.overall, source: .ai)
                 }
-            }
-            .card()
-
-            BandLogger(title: "Log the band you got", band: $band, logged: logged) {
-                progress.logBand(skill: .speaking, itemId: itemId, title: title, band: band)
-                logged = true
-            }
-
-            Text("Your answers").font(.title3.weight(.semibold)).padding(.horizontal, 4)
-            ForEach(Array(items.enumerated()), id: \.offset) { _, item in
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(item.0).font(.subheadline.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
-                    Text(item.1?.transcript ?? "Not answered")
-                        .font(.subheadline)
-                        .foregroundStyle(item.1?.transcript == nil ? Color.secondary : Color.primary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .card()
+                BandLogger(skill: .speaking, itemId: log.itemId, title: log.title, id: log.id)
+            } else {
+                ContentUnavailableView("Nothing recorded", systemImage: "mic.slash", description: Text("Record at least one answer to review it."))
             }
         }
+        .onAppear { if bands.isEmpty { bands = log?.selfBands ?? [:] } }
+        .onDisappear { clip.stop() }
+    }
+
+    private func summary(_ log: SpeakingLog) -> some View {
+        let seconds = log.answers.reduce(0) { $0 + $1.seconds }
+        let spoken = log.answers.filter { $0.transcript != nil }
+        let words = spoken.map { $0.transcript ?? "" }.joined(separator: " ")
+        let wpm = SpeechMetrics.wordsPerMinute(transcript: words, seconds: spoken.reduce(0) { $0 + $1.seconds })
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                StatPill(icon: "clock", value: TimeInterval(seconds).clock, label: "speaking time")
+                StatPill(icon: "speedometer", value: wpm.map { "\($0)" } ?? "–", label: "words a minute")
+                StatPill(icon: "ellipsis.bubble", value: spoken.isEmpty ? "–" : "\(SpeechMetrics.fillerCount(words))", label: "um and uh")
+            }
+            Text(wpm.map { SpeechMetrics.comment(wpm: $0) } ?? "Speed appears when the transcript is ready. It needs speech recognition, which you can allow in Settings.")
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+        .card()
+    }
+
+    private func answer(_ a: SpokenAnswer) -> some View {
+        let url = a.file.map { Recorder.folder.appendingPathComponent($0) }
+        let exists = url.map { FileManager.default.fileExists(atPath: $0.path) } ?? false
+        return VStack(alignment: .leading, spacing: 10) {
+            Text(a.question).font(.subheadline.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+            Text(a.transcript.map { $0.isEmpty ? "No speech was detected." : $0 } ?? "No transcript")
+                .font(.subheadline)
+                .foregroundStyle((a.transcript ?? "").isEmpty ? Color.secondary : Color.primary)
+                .fixedSize(horizontal: false, vertical: true)
+                .textSelection(.enabled)
+            HStack {
+                if let url, exists {
+                    Button { clip.toggle(url) } label: {
+                        Label(clip.playingURL == url ? "Stop" : "Play", systemImage: clip.playingURL == url ? "stop.fill" : "play.fill")
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
+                }
+                Spacer()
+                Text(TimeInterval(a.seconds).clock + (a.transcript.flatMap { SpeechMetrics.wordsPerMinute(transcript: $0, seconds: a.seconds) }.map { " · \($0) wpm" } ?? ""))
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .card()
+    }
+
+    private func saveRating(_ log: SpeakingLog) {
+        var updated = log
+        updated.selfBands = bands
+        progress.save(updated)
+        if log.feedback == nil, let band = updated.band {
+            progress.setBand(id: log.id, skill: .speaking, itemId: log.itemId, title: log.title, band: band, source: .selfRated)
+        }
+        savedBands = true
+    }
+}
+
+struct SpeakingLogView: View {
+    let logId: UUID
+    @Environment(ProgressStore.self) private var progress
+    var body: some View {
+        ScrollView { SpeakingReview(logId: logId).padding(16) }
+            .screenBackground()
+            .navigationTitle(progress.data.speakingLogs.first { $0.id == logId }?.title ?? "Recording")
+            .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+struct SpeakingLogsView: View {
+    @Environment(ProgressStore.self) private var progress
+    var body: some View {
+        let logs = progress.data.speakingLogs.sorted { $0.date > $1.date }
+        ScrollView {
+            VStack(spacing: 16) {
+                if logs.isEmpty {
+                    ContentUnavailableView("No recordings yet", systemImage: "waveform", description: Text("Your answers are kept here so you can hear yourself improve."))
+                } else {
+                    CardList(data: logs) { log in
+                        NavRow(route: .speakingLog(log.id), icon: "waveform", title: log.title,
+                               subtitle: "\(log.date.formatted(date: .abbreviated, time: .shortened)) · \(TimeInterval(log.answers.reduce(0) { $0 + $1.seconds }).clock)",
+                               trailing: log.band.map { Bands.format($0) })
+                    }
+                }
+            }
+            .padding(16)
+        }
+        .screenBackground()
+        .navigationTitle("My recordings")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

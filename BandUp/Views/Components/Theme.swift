@@ -1,4 +1,14 @@
 import SwiftUI
+import UIKit
+
+extension Color {
+    init(light: (Double, Double, Double), dark: (Double, Double, Double)) {
+        self.init(uiColor: UIColor { t in
+            let c = t.userInterfaceStyle == .dark ? dark : light
+            return UIColor(red: c.0, green: c.1, blue: c.2, alpha: 1)
+        })
+    }
+}
 
 /// One accent colour, warm off-white paper, white cards. Dark mode uses the same roles.
 enum Theme {
@@ -7,13 +17,16 @@ enum Theme {
     static let card = Color("Card")
     /// Text and icons on accent-filled buttons (white in light mode, dark teal in dark mode).
     static let onAccent = Color("OnAccent")
-    static let good = Color(red: 0.13, green: 0.55, blue: 0.33)
-    static let bad = Color(red: 0.78, green: 0.22, blue: 0.20)
+    static let good = Color(light: (0.09, 0.45, 0.27), dark: (0.36, 0.80, 0.56))
+    static let bad = Color(light: (0.70, 0.17, 0.15), dark: (1.00, 0.55, 0.51))
+    static let amber = Color(light: (0.55, 0.36, 0.02), dark: (0.95, 0.74, 0.35))
     static let radius: CGFloat = 18
 
-    /// Muted series colours for charts, starting with the accent.
-    static let series: [Color] = [.accentColor, Color(white: 0.55), Color(red: 0.80, green: 0.62, blue: 0.36),
-                                  Color(red: 0.45, green: 0.72, blue: 0.78), Color(red: 0.29, green: 0.33, blue: 0.40), Color(red: 0.62, green: 0.68, blue: 0.42)]
+    /// Colour-blind-safe order for Writing Task 1 visuals only. Everything else in the app uses the accent.
+    static let series: [Color] = [
+        Color(light: (0.145, 0.490, 0.878), dark: (0.200, 0.549, 0.929)), Color(light: (0.957, 0.447, 0.188), dark: (0.906, 0.400, 0.141)),
+        Color(light: (0.000, 0.722, 0.580), dark: (0.000, 0.659, 0.533)), Color(light: (0.949, 0.651, 0.000), dark: (0.824, 0.557, 0.020)),
+        Color(light: (0.933, 0.498, 0.675), dark: (0.886, 0.302, 0.545)), Color(light: (0.000, 0.541, 0.090), dark: (0.039, 0.675, 0.137))]
 }
 
 struct CardBackground: ViewModifier {
@@ -83,6 +96,7 @@ struct IconBadge: View {
                 .foregroundStyle(done ? Theme.good : Color.accentColor)
         }
         .frame(width: 38, height: 38)
+        .accessibilityHidden(true)
     }
 }
 
@@ -109,9 +123,12 @@ struct BandCell: View {
             Text(Bands.format(band))
                 .font(.system(.title2, design: .rounded).weight(.semibold))
                 .foregroundStyle(band == nil ? Color.secondary : Color.primary)
-            Text(label).font(.caption).foregroundStyle(.secondary)
+            Text(label).font(.caption).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityValue(band == nil ? "No estimate yet" : "Band \(Bands.format(band))")
     }
 }
 
@@ -128,6 +145,7 @@ struct StatPill: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -156,13 +174,15 @@ struct RowLink: View {
             IconBadge(systemName: icon, done: done)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.body.weight(.medium)).foregroundStyle(.primary)
-                if let subtitle { Text(subtitle).font(.subheadline).foregroundStyle(.secondary).lineLimit(1) }
+                if let subtitle { Text(subtitle).font(.subheadline).foregroundStyle(.secondary).lineLimit(2).multilineTextAlignment(.leading) }
             }
             Spacer(minLength: 8)
             if let trailing { Text(trailing).font(.subheadline).foregroundStyle(.secondary) }
-            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary).accessibilityHidden(true)
         }
         .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(done ? "Done" : "")
     }
 }
 
@@ -175,4 +195,35 @@ extension TimeInterval {
 
 extension Int {
     var minutesText: String { self < 60 ? "\(self) min" : "\(self / 60) h \(self % 60) min" }
+}
+
+/// Rows inside a card with dividers between them.
+struct CardList<Data: RandomAccessCollection, Row: View>: View {
+    let data: Data
+    @ViewBuilder let row: (Data.Element) -> Row
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(data.enumerated()), id: \.offset) { i, item in
+                row(item).padding(.vertical, 10)
+                if i < data.count - 1 { Divider().padding(.leading, 52) }
+            }
+        }
+        .card(padding: 14)
+    }
+}
+
+struct NavRow: View {
+    let route: Route
+    let icon: String
+    let title: String
+    var subtitle: String? = nil
+    var trailing: String? = nil
+    var done = false
+    var body: some View {
+        NavigationLink(value: route) {
+            RowLink(icon: icon, title: title, subtitle: subtitle, trailing: trailing, done: done)
+        }
+        .buttonStyle(.plain)
+    }
 }

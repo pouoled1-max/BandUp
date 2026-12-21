@@ -37,6 +37,17 @@
 	<string>BandUp records your Speaking answers so you can replay them and get a transcript.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>BandUp turns your recorded Speaking answers into text so you can review them.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.almalki.bandup</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>bandup</string>
+			</array>
+		</dict>
+	</array>
 	<key>UIFileSharingEnabled</key>
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>

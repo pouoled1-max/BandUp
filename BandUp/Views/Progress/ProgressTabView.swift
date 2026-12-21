@@ -8,26 +8,24 @@ struct ProgressTabView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 overallCard
-                historyCard
-                kindsCard
+                NavRow(route: .report, icon: "doc.text.magnifyingglass", title: "Weekly report", subtitle: progress.weeklyReport.recommendation.title).card(padding: 14)
+                trendsCard
+                AccuracyCard(title: "By question type", empty: "Finish a Reading or Listening task to see which question types cost you marks.", rows: progress.accuracyByKind)
+                AccuracyCard(title: "By topic", empty: "Topics appear after your first few tasks.", rows: progress.accuracyByTopic)
                 activityCard
                 VStack(spacing: 0) {
-                    NavigationLink(value: Route.mistakes) {
-                        RowLink(icon: "exclamationmark.circle", title: "Mistakes to review",
-                                trailing: progress.openMistakes.isEmpty ? "None" : "\(progress.openMistakes.count)")
-                    }
-                    .buttonStyle(.plain).padding(.vertical, 10)
+                    NavRow(route: .mistakes, icon: "arrow.counterclockwise", title: "Mistakes to review",
+                           trailing: progress.openMistakes.isEmpty ? "None" : "\(progress.openMistakes.count)").padding(.vertical, 10)
                     Divider().padding(.leading, 52)
-                    NavigationLink(value: Route.history) {
-                        RowLink(icon: "clock.arrow.circlepath", title: "History", trailing: "\(progress.data.attempts.count + progress.data.manualScores.count)")
-                    }
-                    .buttonStyle(.plain).padding(.vertical, 10)
+                    NavRow(route: .history, icon: "clock.arrow.circlepath", title: "History",
+                           trailing: "\(progress.data.attempts.count + progress.data.manualScores.count)").padding(.vertical, 10)
                 }
                 .card(padding: 14)
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 24)
         }
+        .defaultScrollAnchor(Screenshot.current == "progress-low" ? .bottom : .top)
         .screenBackground()
         .navigationTitle("Progress")
         .toolbar {
@@ -40,7 +38,7 @@ struct ProgressTabView: View {
 
     private var overallCard: some View {
         let overall = progress.overallEstimate
-        let target = progress.settings.targetBand
+        let settings = progress.settings
         return VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 4) {
@@ -52,83 +50,42 @@ struct ProgressTabView: View {
                 Spacer()
                 VStack(alignment: .trailing, spacing: 4) {
                     Text("Target").font(.subheadline).foregroundStyle(.secondary)
-                    Text(Bands.format(target)).font(.system(.title, design: .rounded).weight(.semibold)).foregroundStyle(Color.accentColor)
+                    Text(Bands.format(settings.targetBand)).font(.system(.title, design: .rounded).weight(.semibold)).foregroundStyle(Color.accentColor)
                 }
             }
-            HStack {
-                ForEach(Skill.allCases) { BandCell(label: $0.title, band: progress.estimate($0)) }
+            .accessibilityElement(children: .combine)
+            HStack { ForEach(Skill.allCases) { BandCell(label: $0.title, band: progress.estimate($0)) } }
+            Divider()
+            VStack(alignment: .leading, spacing: 8) {
+                goal("Minimum of \(Bands.format(settings.requiredBand)) overall", met: overall.map { $0 >= settings.requiredBand })
+                goal("Target of \(Bands.format(settings.targetBand)) overall", met: overall.map { $0 >= settings.targetBand })
+                goal("No skill below \(Bands.format(settings.minimumSkillBand))", met: progress.bands.count == 4 ? progress.bands.values.allSatisfy { $0 >= settings.minimumSkillBand } : nil)
             }
-            Text(overall == nil
-                 ? "Listening and Reading come from your scores. For Writing and Speaking, log the band you get after feedback."
-                 : "Listening and Reading are from your last 40 questions. Writing and Speaking are your last 3 logged bands.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            Text("Estimates from your practice, not official scores. Writing and Speaking use your latest marked or self-rated answers.")
+                .font(.footnote).foregroundStyle(.secondary)
         }
         .card(padding: 18)
     }
 
-    private var historyCard: some View {
-        let points = progress.bandHistory
-        return VStack(alignment: .leading, spacing: 12) {
-            Text("Band over time").font(.headline)
-            if points.count < 2 {
-                Text("Your chart appears after a few practice sessions.")
-                    .font(.subheadline).foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, minHeight: 120)
-            } else {
-                Chart {
-                    ForEach(points) { p in
-                        LineMark(x: .value("Date", p.date), y: .value("Band", p.band))
-                            .foregroundStyle(by: .value("Skill", p.skill.title))
-                            .interpolationMethod(.monotone)
-                        PointMark(x: .value("Date", p.date), y: .value("Band", p.band))
-                            .foregroundStyle(by: .value("Skill", p.skill.title))
-                            .symbolSize(22)
-                    }
-                    RuleMark(y: .value("Target", progress.settings.targetBand))
-                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
-                        .foregroundStyle(Color.secondary)
-                }
-                .chartForegroundStyleScale(range: Theme.series)
-                .chartYScale(domain: 3...9)
-                .frame(height: 200)
-            }
+    private func goal(_ text: String, met: Bool?) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: met == true ? "checkmark.circle.fill" : "circle").foregroundStyle(met == true ? Theme.good : Color.secondary)
+            Text(text).font(.subheadline)
+            Spacer()
+            Text(met == nil ? "No data yet" : (met! ? "Reached" : "Not yet")).font(.subheadline).foregroundStyle(.secondary)
         }
-        .card()
+        .accessibilityElement(children: .combine)
     }
 
-    private var kindsCard: some View {
-        let stats = progress.kindStats
-        return VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("By question type").font(.headline)
-                Spacer()
-                Text("weakest first").font(.caption).foregroundStyle(.secondary)
+    /// One small chart per skill, on the same scale, so they can be compared without a colour key.
+    private var trendsCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Band over time").font(.headline)
+                Text("The dashed line is your minimum for each skill.").font(.footnote).foregroundStyle(.secondary)
             }
-            if stats.isEmpty {
-                Text("Do a Reading or Listening set to see which question types cost you marks.")
-                    .font(.subheadline).foregroundStyle(.secondary)
-            } else {
-                ForEach(stats.prefix(8)) { s in
-                    VStack(alignment: .leading, spacing: 5) {
-                        HStack {
-                            Image(systemName: s.skill.icon).font(.caption).foregroundStyle(.secondary)
-                            Text(s.kind).font(.subheadline)
-                            Spacer()
-                            Text("\(Int((s.accuracy * 100).rounded()))%")
-                                .font(.system(.subheadline, design: .rounded).weight(.semibold))
-                            Text("\(s.correct)/\(s.total)").font(.caption).foregroundStyle(.secondary)
-                        }
-                        GeometryReader { geo in
-                            ZStack(alignment: .leading) {
-                                Capsule().fill(Color.primary.opacity(0.07))
-                                Capsule().fill(s.accuracy >= 0.75 ? Theme.good : (s.accuracy >= 0.5 ? Color.accentColor : Theme.bad))
-                                    .frame(width: max(4, geo.size.width * s.accuracy))
-                            }
-                        }
-                        .frame(height: 6)
-                    }
-                }
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 16), GridItem(.flexible())], spacing: 18) {
+                ForEach(Skill.allCases) { TrendChart(skill: $0, points: progress.bandHistory($0).suffix(20), goal: progress.settings.minimumSkillBand) }
             }
         }
         .card()
@@ -138,6 +95,7 @@ struct ProgressTabView: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 StatPill(icon: "flame.fill", value: "\(progress.streak)", label: "day streak")
+                StatPill(icon: "checkmark.square", value: "\(progress.totalBatches)", label: "batches")
                 StatPill(icon: "clock", value: progress.totalMinutes.minutesText, label: "practised")
             }
             Heatmap(days: progress.data.days)
@@ -146,7 +104,154 @@ struct ProgressTabView: View {
     }
 }
 
-/// Last 10 weeks. Filled = session completed, light = some practice.
+struct TrendChart: View {
+    let skill: Skill
+    let points: ArraySlice<ProgressStore.BandPoint>
+    let goal: Double
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(skill.title).font(.subheadline.weight(.semibold))
+                Spacer()
+                if let last = points.last { Text(Bands.format(last.band)).font(.system(.subheadline, design: .rounded).weight(.semibold)) }
+            }
+            if points.count < 2 {
+                Text("Two results needed").font(.footnote).foregroundStyle(.secondary).frame(maxWidth: .infinity, minHeight: 90)
+            } else {
+                Chart {
+                    RuleMark(y: .value("Goal", goal)).lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4])).foregroundStyle(Color.secondary.opacity(0.7))
+                    ForEach(points) { p in
+                        LineMark(x: .value("Date", p.date), y: .value("Band", p.band)).foregroundStyle(Color.accentColor).lineStyle(StrokeStyle(lineWidth: 2))
+                    }
+                    if let last = points.last {
+                        PointMark(x: .value("Date", last.date), y: .value("Band", last.band)).foregroundStyle(Color.accentColor).symbolSize(50)
+                    }
+                }
+                .chartYScale(domain: 3...9)
+                .chartYAxis { AxisMarks(values: [3, 5, 7, 9]) { _ in AxisGridLine().foregroundStyle(Color.primary.opacity(0.08)); AxisValueLabel() } }
+                .chartXAxis { AxisMarks(values: .automatic(desiredCount: 2)) { _ in AxisValueLabel(format: .dateTime.day().month(.abbreviated)) } }
+                .frame(height: 96)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(skill.title) trend")
+        .accessibilityValue(points.count < 2 ? "Not enough results" : "From band \(Bands.format(points.first?.band)) to \(Bands.format(points.last?.band)) over \(points.count) results")
+    }
+}
+
+struct AccuracyCard: View {
+    let title: String
+    let empty: String
+    let rows: [ProgressStore.Accuracy]
+    @State private var showAll = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text(title).font(.headline)
+                Spacer()
+                if !rows.isEmpty { Text("Weakest first").font(.footnote).foregroundStyle(.secondary) }
+            }
+            if rows.isEmpty { Text(empty).font(.subheadline).foregroundStyle(.secondary) }
+            ForEach(showAll ? rows : Array(rows.prefix(5))) { row in
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack {
+                        Image(systemName: row.skill.icon).font(.footnote).foregroundStyle(.secondary).accessibilityLabel(row.skill.title)
+                        Text(row.name).font(.subheadline)
+                        Spacer()
+                        Text("\(Int((row.value * 100).rounded()))%").font(.system(.subheadline, design: .rounded).weight(.semibold))
+                        Text("\(row.correct)/\(row.total)").font(.footnote).foregroundStyle(.secondary)
+                    }
+                    GeometryReader { geo in
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(Color.primary.opacity(0.08))
+                            Capsule().fill(Color.accentColor).frame(width: max(4, geo.size.width * row.value))
+                        }
+                    }
+                    .frame(height: 6)
+                    .accessibilityHidden(true)
+                }
+                .accessibilityElement(children: .combine)
+            }
+            if rows.count > 5 {
+                Button(showAll ? "Show fewer" : "Show all \(rows.count)") { withAnimation { showAll.toggle() } }.font(.subheadline.weight(.semibold)).frame(minHeight: 44)
+            }
+        }
+        .card()
+    }
+}
+
+// MARK: - Weekly report
+
+struct WeeklyReportView: View {
+    @Environment(ProgressStore.self) private var progress
+
+    var body: some View {
+        let r = progress.weeklyReport
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("\(r.start.formatted(.dateTime.day().month(.wide))) to \(r.end.formatted(.dateTime.day().month(.wide)))")
+                    .font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 4)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("NEXT WEEK").font(.caption.weight(.bold)).foregroundStyle(Color.accentColor)
+                    Text(r.recommendation.title).font(.title2.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+                    Text(r.recommendation.detail).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    if let skill = r.recommendation.skill {
+                        NavigationLink(value: Route.skill(skill)) { Text("Open \(skill.title)") }.buttonStyle(PrimaryButtonStyle()).padding(.top, 6)
+                    }
+                }
+                .card(padding: 18)
+                HStack {
+                    StatPill(icon: "checkmark.square", value: r.batchesPlanned == 0 ? "\(r.batchesDone)" : "\(r.batchesDone) of \(r.batchesPlanned)", label: "batches")
+                    StatPill(icon: "clock", value: r.minutes.minutesText, label: "practised")
+                    StatPill(icon: "calendar", value: "\(r.activeDays) of 7", label: "active days")
+                }
+                .card(padding: 14)
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("Skills").font(.headline)
+                    ForEach(r.skills) { line in
+                        HStack(spacing: 14) {
+                            IconBadge(systemName: line.skill.icon)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(line.skill.title).font(.body.weight(.medium))
+                                Text(line.activities == 0 ? "Not practised" : "\(line.activities) \(line.activities == 1 ? "task" : "tasks")").font(.subheadline).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            if let a = line.accuracy {
+                                VStack(alignment: .trailing, spacing: 2) {
+                                    Text("\(Int((a * 100).rounded()))%").font(.system(.headline, design: .rounded))
+                                    if let before = line.previousAccuracy { Text("\(change(a, before)) on last week").font(.footnote).foregroundStyle(.secondary) }
+                                }
+                            }
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+                .card()
+                if let kind = r.weakestKind, let a = r.weakestKindAccuracy {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Weakest question type").font(.headline)
+                        Text("\(kind), \(Int((a * 100).rounded()))% correct in the last two weeks").font(.subheadline)
+                        Text(Technique.tip(for: kind)).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    }
+                    .card()
+                }
+            }
+            .padding(16)
+        }
+        .screenBackground()
+        .navigationTitle("Weekly report")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func change(_ now: Double, _ before: Double) -> String {
+        let d = Int(((now - before) * 100).rounded())
+        return d == 0 ? "Same" : (d > 0 ? "+\(d)" : "\(d)")
+    }
+}
+
+/// Last 10 weeks. Filled = at least one batch finished, light = some practice.
 struct Heatmap: View {
     let days: [String: DayRecord]
     private let weeks = 10
@@ -171,18 +276,21 @@ struct Heatmap: View {
                 }
             }
             HStack(spacing: 12) {
-                legend(Color.accentColor, "Session done")
+                legend(Color.accentColor, "Batch done")
                 legend(Color.accentColor.opacity(0.35), "Some practice")
             }
             .font(.caption)
             .foregroundStyle(.secondary)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Activity in the last ten weeks")
+        .accessibilityValue("\(days.values.filter(\.keepsStreak).count) days with a finished batch")
     }
 
     private func color(_ rec: DayRecord?, future: Bool) -> Color {
         if future { return .clear }
         guard let rec else { return Color.primary.opacity(0.06) }
-        if rec.completed { return .accentColor }
+        if rec.keepsStreak { return .accentColor }
         if rec.seconds > 0 { return Color.accentColor.opacity(0.35) }
         return Color.primary.opacity(0.06)
     }
@@ -254,6 +362,7 @@ struct MistakesView: View {
             .padding(16)
         }
         .screenBackground()
+        .onAppear { if progress.openMistakes.isEmpty { progress.complete(.mistakes) } }
         .navigationTitle("Mistakes")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -279,7 +388,7 @@ struct HistoryView: View {
                   detail: "\($0.mode.title) · \(TimeInterval($0.seconds).clock)", score: "\($0.correct)/\($0.total)")
         }
         let m = progress.data.manualScores.map {
-            Entry(id: $0.id, date: $0.date, skill: $0.skill, title: $0.itemTitle, detail: "Logged band", score: Bands.format($0.band))
+            Entry(id: $0.id, date: $0.date, skill: $0.skill, title: $0.itemTitle, detail: ($0.source ?? .marked).title, score: Bands.format($0.band))
         }
         return (a + m).sorted { $0.date > $1.date }
     }
@@ -287,7 +396,7 @@ struct HistoryView: View {
     var body: some View {
         List {
             if entries.isEmpty {
-                Text("Nothing yet. Your tests and practice sessions will be listed here.").foregroundStyle(.secondary)
+                Text("Nothing yet. Everything you finish is listed here.").foregroundStyle(.secondary)
             }
             ForEach(entries) { e in
                 HStack(spacing: 12) {

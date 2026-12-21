@@ -52,7 +52,7 @@ struct DictationView: View {
                             Text("\(Int(result.score * 100))% of words correct").font(.headline)
                                 .foregroundStyle(result.score == 1 ? Theme.good : .primary)
                             Text(result.marked).font(.body).fixedSize(horizontal: false, vertical: true)
-                            Text("Red words were missed or misspelled.").font(.caption).foregroundStyle(.secondary)
+                            Text("Bold red words were missed or misspelled.").font(.caption).foregroundStyle(.secondary)
                         }
                         .card()
                         Button(index + 1 < lines.count ? "Next sentence" : "Start a new set") { next() }
@@ -83,6 +83,7 @@ struct DictationView: View {
         .onDisappear {
             player.stop()
             progress.addTime(Int(Date().timeIntervalSince(startedAt)))
+            if scores.count >= 5 { progress.complete(.dictation) }
         }
     }
 
