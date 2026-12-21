@@ -43,7 +43,7 @@ struct PracticeView: View {
                 IconBadge(systemName: mix.icon)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(mix.title).font(.body.weight(.medium))
-                    Text(detail).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.leading)
+                    Text(detail).font(.subheadline).foregroundStyle(Theme.soft).multilineTextAlignment(.leading)
                 }
                 Spacer(minLength: 8)
                 Image(systemName: "play.circle.fill").font(.title2).foregroundStyle(Color.accentColor)

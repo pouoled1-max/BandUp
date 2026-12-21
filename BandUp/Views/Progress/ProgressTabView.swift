@@ -42,14 +42,14 @@ struct ProgressTabView: View {
         return VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Overall estimate").font(.subheadline).foregroundStyle(.secondary)
+                    Text("Overall estimate").font(.subheadline).foregroundStyle(Theme.soft)
                     Text(Bands.format(overall))
                         .font(.system(size: 48, weight: .bold, design: .rounded))
-                        .foregroundStyle(overall == nil ? Color.secondary : Color.primary)
+                        .foregroundStyle(overall == nil ? Theme.soft : Color.primary)
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 4) {
-                    Text("Target").font(.subheadline).foregroundStyle(.secondary)
+                    Text("Target").font(.subheadline).foregroundStyle(Theme.soft)
                     Text(Bands.format(settings.targetBand)).font(.system(.title, design: .rounded).weight(.semibold)).foregroundStyle(Color.accentColor)
                 }
             }
@@ -62,17 +62,17 @@ struct ProgressTabView: View {
                 goal("No skill below \(Bands.format(settings.minimumSkillBand))", met: progress.bands.count == 4 ? progress.bands.values.allSatisfy { $0 >= settings.minimumSkillBand } : nil)
             }
             Text("Estimates from your practice, not official scores. Writing and Speaking use your latest marked or self-rated answers.")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Theme.soft)
         }
         .card(padding: 18)
     }
 
     private func goal(_ text: String, met: Bool?) -> some View {
         HStack(spacing: 10) {
-            Image(systemName: met == true ? "checkmark.circle.fill" : "circle").foregroundStyle(met == true ? Theme.good : Color.secondary)
+            Image(systemName: met == true ? "checkmark.circle.fill" : "circle").foregroundStyle(met == true ? Theme.good : Theme.soft)
             Text(text).font(.subheadline)
             Spacer()
-            Text(met == nil ? "No data yet" : (met! ? "Reached" : "Not yet")).font(.subheadline).foregroundStyle(.secondary)
+            Text(met == nil ? "No data yet" : (met! ? "Reached" : "Not yet")).font(.subheadline).foregroundStyle(Theme.soft)
         }
         .accessibilityElement(children: .combine)
     }
@@ -82,7 +82,7 @@ struct ProgressTabView: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Band over time").font(.headline)
-                Text("The dashed line is your minimum for each skill.").font(.footnote).foregroundStyle(.secondary)
+                Text("The dashed line is your minimum for each skill.").font(.footnote).foregroundStyle(Theme.soft)
             }
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 16), GridItem(.flexible())], spacing: 18) {
                 ForEach(Skill.allCases) { TrendChart(skill: $0, points: progress.bandHistory($0).suffix(20), goal: progress.settings.minimumSkillBand) }
@@ -117,10 +117,10 @@ struct TrendChart: View {
                 if let last = points.last { Text(Bands.format(last.band)).font(.system(.subheadline, design: .rounded).weight(.semibold)) }
             }
             if points.count < 2 {
-                Text("Two results needed").font(.footnote).foregroundStyle(.secondary).frame(maxWidth: .infinity, minHeight: 90)
+                Text("Two results needed").font(.footnote).foregroundStyle(Theme.soft).frame(maxWidth: .infinity, minHeight: 90)
             } else {
                 Chart {
-                    RuleMark(y: .value("Goal", goal)).lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4])).foregroundStyle(Color.secondary.opacity(0.7))
+                    RuleMark(y: .value("Goal", goal)).lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4])).foregroundStyle(Theme.soft.opacity(0.7))
                     ForEach(points) { p in
                         LineMark(x: .value("Date", p.date), y: .value("Band", p.band)).foregroundStyle(Color.accentColor).lineStyle(StrokeStyle(lineWidth: 2))
                     }
@@ -151,17 +151,17 @@ struct AccuracyCard: View {
             HStack {
                 Text(title).font(.headline)
                 Spacer()
-                if !rows.isEmpty { Text("Weakest first").font(.footnote).foregroundStyle(.secondary) }
+                if !rows.isEmpty { Text("Weakest first").font(.footnote).foregroundStyle(Theme.soft) }
             }
-            if rows.isEmpty { Text(empty).font(.subheadline).foregroundStyle(.secondary) }
+            if rows.isEmpty { Text(empty).font(.subheadline).foregroundStyle(Theme.soft) }
             ForEach(showAll ? rows : Array(rows.prefix(5))) { row in
                 VStack(alignment: .leading, spacing: 5) {
                     HStack {
-                        Image(systemName: row.skill.icon).font(.footnote).foregroundStyle(.secondary).accessibilityLabel(row.skill.title)
+                        Image(systemName: row.skill.icon).font(.footnote).foregroundStyle(Theme.soft).accessibilityLabel(row.skill.title)
                         Text(row.name).font(.subheadline)
                         Spacer()
                         Text("\(Int((row.value * 100).rounded()))%").font(.system(.subheadline, design: .rounded).weight(.semibold))
-                        Text("\(row.correct)/\(row.total)").font(.footnote).foregroundStyle(.secondary)
+                        Text("\(row.correct)/\(row.total)").font(.footnote).foregroundStyle(Theme.soft)
                     }
                     GeometryReader { geo in
                         ZStack(alignment: .leading) {
@@ -192,11 +192,11 @@ struct WeeklyReportView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text("\(r.start.formatted(.dateTime.day().month(.wide))) to \(r.end.formatted(.dateTime.day().month(.wide)))")
-                    .font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 4)
+                    .font(.subheadline).foregroundStyle(Theme.soft).padding(.horizontal, 4)
                 VStack(alignment: .leading, spacing: 8) {
                     Text("NEXT WEEK").font(.caption.weight(.bold)).foregroundStyle(Color.accentColor)
                     Text(r.recommendation.title).font(.title2.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
-                    Text(r.recommendation.detail).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    Text(r.recommendation.detail).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true)
                     if let skill = r.recommendation.skill {
                         NavigationLink(value: Route.skill(skill)) { Text("Open \(skill.title)") }.buttonStyle(PrimaryButtonStyle()).padding(.top, 6)
                     }
@@ -215,13 +215,13 @@ struct WeeklyReportView: View {
                             IconBadge(systemName: line.skill.icon)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(line.skill.title).font(.body.weight(.medium))
-                                Text(line.activities == 0 ? "Not practised" : "\(line.activities) \(line.activities == 1 ? "task" : "tasks")").font(.subheadline).foregroundStyle(.secondary)
+                                Text(line.activities == 0 ? "Not practised" : "\(line.activities) \(line.activities == 1 ? "task" : "tasks")").font(.subheadline).foregroundStyle(Theme.soft)
                             }
                             Spacer()
                             if let a = line.accuracy {
                                 VStack(alignment: .trailing, spacing: 2) {
                                     Text("\(Int((a * 100).rounded()))%").font(.system(.headline, design: .rounded))
-                                    if let before = line.previousAccuracy { Text("\(change(a, before)) on last week").font(.footnote).foregroundStyle(.secondary) }
+                                    if let before = line.previousAccuracy { Text("\(change(a, before)) on last week").font(.footnote).foregroundStyle(Theme.soft) }
                                 }
                             }
                         }
@@ -233,7 +233,7 @@ struct WeeklyReportView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Weakest question type").font(.headline)
                         Text("\(kind), \(Int((a * 100).rounded()))% correct in the last two weeks").font(.subheadline)
-                        Text(Technique.tip(for: kind)).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        Text(Technique.tip(for: kind)).font(.subheadline).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true)
                     }
                     .card()
                 }
@@ -280,7 +280,7 @@ struct Heatmap: View {
                 legend(Color.accentColor.opacity(0.35), "Some practice")
             }
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Theme.soft)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Activity in the last ten weeks")
@@ -329,7 +329,7 @@ struct MistakesView: View {
                                 VStack(alignment: .leading, spacing: 6) {
                                     HStack {
                                         Image(systemName: m.skill.icon).foregroundStyle(Color.accentColor)
-                                        Text(found.set.title).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                                        Text(found.set.title).font(.caption).foregroundStyle(Theme.soft).lineLimit(1)
                                         Spacer()
                                         Tag(text: m.kind)
                                     }
@@ -345,7 +345,7 @@ struct MistakesView: View {
                                 let opts = found.group.options(for: found.question)
                                 if found.group.style == .choice && !opts.isEmpty {
                                     VStack(alignment: .leading, spacing: 4) {
-                                        ForEach(opts, id: \.key) { Text($0.label).font(.caption).foregroundStyle(.secondary) }
+                                        ForEach(opts, id: \.key) { Text($0.label).font(.caption).foregroundStyle(Theme.soft) }
                                     }
                                 }
                                 Text("You answered: \(Grader.displayGiven(m.yourAnswer, question: found.question, group: found.group))")
@@ -396,7 +396,7 @@ struct HistoryView: View {
     var body: some View {
         List {
             if entries.isEmpty {
-                Text("Nothing yet. Everything you finish is listed here.").foregroundStyle(.secondary)
+                Text("Nothing yet. Everything you finish is listed here.").foregroundStyle(Theme.soft)
             }
             ForEach(entries) { e in
                 HStack(spacing: 12) {
@@ -404,7 +404,7 @@ struct HistoryView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(e.title).font(.subheadline.weight(.medium)).lineLimit(1)
                         Text("\(e.date.formatted(date: .abbreviated, time: .shortened)) · \(e.detail)")
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.caption).foregroundStyle(Theme.soft)
                     }
                     Spacer()
                     Text(e.score).font(.system(.subheadline, design: .rounded).weight(.semibold))

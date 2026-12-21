@@ -9,7 +9,7 @@ struct RubricPicker: View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Rate yourself").font(.headline)
-                Text("Move each slider to the description that fits best.").font(.subheadline).foregroundStyle(.secondary)
+                Text("Move each slider to the description that fits best.").font(.subheadline).foregroundStyle(Theme.soft)
             }
             ForEach(criteria) { c in
                 VStack(alignment: .leading, spacing: 6) {
@@ -18,9 +18,9 @@ struct RubricPicker: View {
                         Spacer()
                         Text(bands[c.name].map { Bands.format($0) } ?? "–")
                             .font(.system(.headline, design: .rounded))
-                            .foregroundStyle(bands[c.name] == nil ? Color.secondary : Color.accentColor)
+                            .foregroundStyle(bands[c.name] == nil ? Theme.soft : Color.accentColor)
                     }
-                    Text(c.question).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    Text(c.question).font(.subheadline).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true)
                     Slider(value: Binding(get: { bands[c.name] ?? 6 }, set: { bands[c.name] = $0 }), in: 4...9, step: 0.5)
                         .accessibilityLabel(c.name)
                         .accessibilityValue(bands[c.name].map { "Band \(Bands.format($0))" } ?? "Not rated")

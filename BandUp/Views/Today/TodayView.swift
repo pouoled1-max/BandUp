@@ -6,6 +6,7 @@ struct TodayView: View {
     @Environment(ProgressStore.self) private var progress
     @Environment(AppState.self) private var app
     @State private var breakSet = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var batches: [Batch] { progress.todayBatches }
     private var current: Batch? { batches.first { !progress.today.isBatchDone($0) } }
@@ -41,7 +42,7 @@ struct TodayView: View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(Date.now.formatted(.dateTime.weekday(.wide).day().month(.wide)))
-                    .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+                    .font(.subheadline.weight(.medium)).foregroundStyle(Theme.soft)
                 Text("Today").font(.largeTitle.weight(.bold)).accessibilityAddTraits(.isHeader)
             }
             Spacer()
@@ -50,7 +51,7 @@ struct TodayView: View {
                 Text("\(progress.streak)")
             }
             .font(.system(.headline, design: .rounded))
-            .foregroundStyle(progress.streak > 0 ? Color.accentColor : Color.secondary)
+            .foregroundStyle(progress.streak > 0 ? Color.accentColor : Theme.soft)
             .padding(.horizontal, 12).padding(.vertical, 8)
             .background(Color.accentColor.opacity(0.10), in: Capsule())
             .accessibilityElement(children: .ignore)
@@ -70,7 +71,7 @@ struct TodayView: View {
                     Text(batches.count > 1 ? "BATCH \(current.index + 1) OF \(batches.count)" : "TODAY'S BATCH")
                         .font(.caption.weight(.bold)).foregroundStyle(Color.accentColor)
                     Text(current.summary).font(.title2.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
-                    Text(remaining(current)).font(.subheadline).foregroundStyle(.secondary)
+                    Text(remaining(current)).font(.subheadline).foregroundStyle(Theme.soft)
                 }
                 if onBreak { breakRow }
                 VStack(spacing: 0) {
@@ -97,7 +98,7 @@ struct TodayView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Done for today").font(.title2.weight(.semibold))
                         Text("\(progress.today.seconds / 60) minutes of practice. Rest, or try something extra.")
-                            .font(.subheadline).foregroundStyle(.secondary)
+                            .font(.subheadline).foregroundStyle(Theme.soft)
                     }
                 }
                 Button("Extra practice") { app.tab = .practice }.buttonStyle(SecondaryButtonStyle())
@@ -135,8 +136,10 @@ struct TodayView: View {
 
     // MARK: Quick actions
 
+    /// Three across, or stacked when the text is very large.
     private var quickActions: some View {
-        HStack(spacing: 10) {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+        return layout {
             quick("headphones", "Listen", "5 minutes") { app.open(.listen) }
             quick("mic", "Speak", "One prompt") { app.todayPath.append(.quickSpeaking) }
             quick("rectangle.stack", "Words", wordsDue) { app.todayPath.append(.wordReview) }
@@ -151,10 +154,10 @@ struct TodayView: View {
     private func quick(_ icon: String, _ title: String, _ detail: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: 8) {
-                Image(systemName: icon).font(.title3.weight(.semibold)).foregroundStyle(Color.accentColor)
+                Image(systemName: icon).font(.title3.weight(.semibold)).foregroundStyle(Color.accentColor).frame(height: 26)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(title).font(.headline)
-                    Text(detail).font(.caption).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
+                    Text(detail).font(.caption).foregroundStyle(Theme.soft).lineLimit(1).minimumScaleFactor(0.8)
                 }
             }
             .foregroundStyle(.primary)
@@ -176,7 +179,7 @@ struct TodayView: View {
                     HStack {
                         Text("This week").font(.headline)
                         Spacer()
-                        Text("\(week.done) of \(week.planned) batches").font(.subheadline).foregroundStyle(.secondary)
+                        Text("\(week.done) of \(week.planned) batches").font(.subheadline).foregroundStyle(Theme.soft)
                         Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
                     }
                     ProgressView(value: Double(min(week.done, week.planned)), total: Double(max(1, week.planned))).tint(.accentColor)
@@ -211,7 +214,7 @@ struct TodayView: View {
                     HStack {
                         Text(b.summary).font(.subheadline)
                         Spacer()
-                        Text("\(b.minutes) min").font(.subheadline).foregroundStyle(.secondary)
+                        Text("\(b.minutes) min").font(.subheadline).foregroundStyle(Theme.soft)
                     }
                 }
             }
@@ -227,7 +230,7 @@ struct TodayView: View {
                     .font(q.isArabic ? .title3.weight(.medium) : .system(.title3, design: .serif))
                     .lineSpacing(q.isArabic ? 6 : 2)
                     .fixedSize(horizontal: false, vertical: true)
-                Text(q.author).font(.subheadline).foregroundStyle(.secondary)
+                Text(q.author).font(.subheadline).foregroundStyle(Theme.soft)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .environment(\.layoutDirection, q.isArabic ? .rightToLeft : .leftToRight)
@@ -248,12 +251,12 @@ struct WeekPlanView: View {
                 if let week = progress.data.week {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("\(week.phase.title) phase").font(.headline)
-                        Text(week.phase.detail).font(.subheadline).foregroundStyle(.secondary)
+                        Text(week.phase.detail).font(.subheadline).foregroundStyle(Theme.soft)
                     }
                     .card()
                     ForEach(week.days) { day in dayCard(day) }
                     Text("The plan refreshes every seven days from your latest results.")
-                        .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
+                        .font(.footnote).foregroundStyle(Theme.soft).padding(.horizontal, 4)
                 }
             }
             .padding(16)
@@ -271,15 +274,15 @@ struct WeekPlanView: View {
             HStack {
                 Text(name(day.key)).font(.headline).foregroundStyle(isToday ? Color.accentColor : Color.primary)
                 Spacer()
-                Text("\(steps.reduce(0) { $0 + $1.minutes }) min").font(.subheadline).foregroundStyle(.secondary)
+                Text("\(steps.reduce(0) { $0 + $1.minutes }) min").font(.subheadline).foregroundStyle(Theme.soft)
             }
             ForEach(Batch.split(steps)) { b in
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     Image(systemName: record?.isBatchDone(b) == true ? "checkmark.circle.fill" : "circle")
-                        .foregroundStyle(record?.isBatchDone(b) == true ? Color.accentColor : Color.secondary)
+                        .foregroundStyle(record?.isBatchDone(b) == true ? Color.accentColor : Theme.soft)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(b.summary).font(.subheadline.weight(.medium))
-                        Text(b.steps.map(\.title).joined(separator: ", ")).font(.caption).foregroundStyle(.secondary)
+                        Text(b.steps.map(\.title).joined(separator: ", ")).font(.caption).foregroundStyle(Theme.soft)
                     }
                 }
                 .accessibilityElement(children: .combine)

@@ -14,7 +14,7 @@ struct QuestionGroupView: View {
                 }
                 Text(group.instructions)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.soft)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if let map = group.map {
@@ -58,7 +58,8 @@ struct QuestionRow: View {
                 Text("\(question.number)")
                     .font(.system(.subheadline, design: .rounded).weight(.bold))
                     .foregroundStyle(Color.accentColor)
-                    .frame(width: 26, alignment: .leading)
+                    .fixedSize()
+                    .frame(minWidth: 26, alignment: .leading)
                 Text(question.prompt)
                     .font(.body)
                     .fixedSize(horizontal: false, vertical: true)
@@ -155,11 +156,11 @@ struct QuestionRow: View {
             HStack {
                 Text(given.isEmpty ? "Choose" : Grader.displayGiven(given, question: question, group: group))
                     .font(.subheadline.weight(given.isEmpty ? .regular : .semibold))
-                    .foregroundStyle(given.isEmpty ? Color.secondary : Color.primary)
+                    .foregroundStyle(given.isEmpty ? Theme.soft : Color.primary)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
                 Spacer()
-                Image(systemName: "chevron.up.chevron.down").font(.footnote).foregroundStyle(.secondary)
+                Image(systemName: "chevron.up.chevron.down").font(.footnote).foregroundStyle(Theme.soft)
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 11)
@@ -197,7 +198,7 @@ struct QuestionRow: View {
                 let n = Grader.countedWords(typed)
                 Text(n > limit ? "Too many words (\(n)/\(limit))" : "No more than \(limit == 1 ? "one word" : "\(limit) words")")
                     .font(.caption)
-                    .foregroundStyle(n > limit ? Theme.bad : Color.secondary)
+                    .foregroundStyle(n > limit ? Theme.bad : Theme.soft)
             }
         }
     }
@@ -222,7 +223,7 @@ struct FeedbackView: View {
             }
             Text(question.explanation)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.soft)
                 .fixedSize(horizontal: false, vertical: true)
             if let evidence = question.evidence, !evidence.isEmpty {
                 HStack(alignment: .top, spacing: 8) {
@@ -254,10 +255,10 @@ struct ResultsView: View {
                     .font(.system(size: 52, weight: .bold, design: .rounded))
                 Text("About band \(Bands.format(attempt.band)) if a full test went this way")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.soft)
                 Text("\(attempt.mode.title) · \(TimeInterval(attempt.seconds).clock)")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.soft)
             }
             .frame(maxWidth: .infinity)
             .card(padding: 20)

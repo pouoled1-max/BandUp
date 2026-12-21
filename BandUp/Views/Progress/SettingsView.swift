@@ -67,7 +67,7 @@ struct SettingsView: View {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(accent.name)
-                            Text(qualityText(accent.language)).font(.caption).foregroundStyle(.secondary)
+                            Text(qualityText(accent.language)).font(.caption).foregroundStyle(Theme.soft)
                         }
                         Spacer()
                         Button("Test") {
@@ -106,7 +106,7 @@ struct SettingsView: View {
                 LabeledContent("Writing tasks", value: "\(content.writing.count)")
                 LabeledContent("Speaking sets", value: "\(content.speaking.part1.count + content.speaking.part2.count)")
                 LabeledContent("Words", value: "\(content.vocab.count)")
-                Text("All practice material was written for BandUp in the style of the test. It isn't official IELTS material.").font(.footnote).foregroundStyle(.secondary)
+                Text("All practice material was written for BandUp in the style of the test. It isn't official IELTS material.").font(.footnote).foregroundStyle(Theme.soft)
             }
         }
         .navigationTitle("Settings")
@@ -317,14 +317,10 @@ struct WidgetHelpView: View {
 
     private func preview(_ s: WidgetSnapshot, _ scheme: ColorScheme) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(scheme == .light ? "Light" : "Dark").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
-            tile(s, .systemMedium, width: 338)
-            HStack(spacing: 14) {
-                tile(s, .systemSmall, width: 158)
-                Spacer(minLength: 0)
-            }
+            Text(scheme == .light ? "Light" : "Dark").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.soft)
+            tile(s, .systemMedium, width: 338).environment(\.colorScheme, scheme)
+            tile(s, .systemSmall, width: 158).environment(\.colorScheme, scheme)
         }
-        .environment(\.colorScheme, scheme)
     }
 
     private func tile(_ s: WidgetSnapshot, _ family: WidgetFamily, width: CGFloat) -> some View {

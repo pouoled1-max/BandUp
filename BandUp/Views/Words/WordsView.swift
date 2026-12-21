@@ -18,7 +18,7 @@ struct WordsView: View {
                     }
                     if due + fresh == 0 {
                         Text("All done for today. The next words come back when you're about to forget them.")
-                            .font(.subheadline).foregroundStyle(.secondary)
+                            .font(.subheadline).foregroundStyle(Theme.soft)
                     } else {
                         NavigationLink(value: Route.wordReview) { Text("Start review") }.buttonStyle(PrimaryButtonStyle())
                     }
@@ -33,7 +33,7 @@ struct WordsView: View {
                 }
                 .card(padding: 14)
                 Text("Tap any word in a reading passage or a listening transcript to add it here.")
-                    .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
+                    .font(.footnote).foregroundStyle(Theme.soft).padding(.horizontal, 4)
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 24)
@@ -79,7 +79,7 @@ struct WordQuizView: View {
         ProgressView(value: Double(model.index), total: Double(model.questions.count)).tint(.accentColor)
             .accessibilityLabel("Question \(model.index + 1) of \(model.questions.count)")
         VStack(alignment: .leading, spacing: 8) {
-            if let d = q.detail { Text(d).font(.subheadline).foregroundStyle(.secondary) }
+            if let d = q.detail { Text(d).font(.subheadline).foregroundStyle(Theme.soft) }
             Text(q.prompt).font(.title3.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
         }
         .card()
@@ -91,8 +91,8 @@ struct WordQuizView: View {
                 Label(chosen == q.answer ? "Correct" : "The answer is “\(q.word.word)”", systemImage: chosen == q.answer ? "checkmark.circle.fill" : "xmark.circle.fill")
                     .font(.headline).foregroundStyle(chosen == q.answer ? Theme.good : Theme.bad)
                 Text(q.word.definition).font(.subheadline)
-                Text(q.word.arabic).font(.body).environment(\.layoutDirection, .rightToLeft)
-                Text(q.word.example).font(.subheadline.italic()).foregroundStyle(.secondary)
+                ArabicText(text: q.word.arabic, font: .body)
+                Text(q.word.example).font(.subheadline.italic()).foregroundStyle(Theme.soft)
             }
             .fixedSize(horizontal: false, vertical: true)
             .card()
@@ -119,7 +119,7 @@ struct WordQuizView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(revealed)
+        .allowsHitTesting(!revealed)
         .accessibilityValue(revealed && isAnswer ? "Correct answer" : "")
         .sensoryFeedback(.selection, trigger: isChosen)
     }
@@ -128,7 +128,7 @@ struct WordQuizView: View {
     private var result: some View {
         VStack(spacing: 6) {
             Text("\(model.correct)/\(model.questions.count)").font(.system(size: 52, weight: .bold, design: .rounded))
-            Text(model.missed.isEmpty ? "Every word right." : "Words you missed come back in today's review.").font(.subheadline).foregroundStyle(.secondary)
+            Text(model.missed.isEmpty ? "Every word right." : "Words you missed come back in today's review.").font(.subheadline).foregroundStyle(Theme.soft)
         }
         .frame(maxWidth: .infinity)
         .card(padding: 20)
@@ -137,7 +137,7 @@ struct WordQuizView: View {
                 ForEach(model.missed) { w in
                     VStack(alignment: .leading, spacing: 2) {
                         Text(w.word).font(.headline)
-                        Text(w.definition).font(.subheadline).foregroundStyle(.secondary)
+                        Text(w.definition).font(.subheadline).foregroundStyle(Theme.soft)
                     }
                 }
             }
@@ -169,14 +169,12 @@ struct WordReviewView: View {
                 Spacer()
                 Image(systemName: "checkmark.circle.fill").font(.system(size: 64)).foregroundStyle(Color.accentColor)
                 Text("Done").font(.title.weight(.bold))
-                Text("\(reviewed) cards reviewed").foregroundStyle(.secondary)
+                Text("\(reviewed) cards reviewed").foregroundStyle(Theme.soft)
                 Spacer()
                 Button("Back") { dismiss() }.buttonStyle(PrimaryButtonStyle()).padding(.horizontal, 16)
             } else if let id = queue.first {
-                Text("\(queue.count) left").font(.subheadline).foregroundStyle(.secondary).padding(.top, 8)
-                card(for: id)
-                    .padding(.horizontal, 16)
-                Spacer(minLength: 0)
+                Text("\(queue.count) left").font(.subheadline).foregroundStyle(Theme.soft).padding(.top, 8)
+                ScrollView { card(for: id).padding(.horizontal, 16) }
                 if revealed {
                     HStack(spacing: 8) { ForEach(SM2.Grade.allCases, id: \.self) { gradeButton($0, id) } }
                         .padding(.horizontal, 16)
@@ -218,7 +216,7 @@ struct WordReviewView: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 if isNew { Tag(text: "New") }
-                if let topic = word?.topic { Tag(text: topic, color: .secondary) }
+                if let topic = word?.topic { Tag(text: topic, color: Theme.soft) }
                 Spacer()
                 Button {
                     SpeechPlayer.shared.speakNow(word?.word ?? custom?.word ?? "", voice: "gb-f")
@@ -226,20 +224,16 @@ struct WordReviewView: View {
                 .accessibilityLabel("Hear the word")
             }
             Text(word?.word ?? custom?.word ?? id)
-                .font(.system(size: 38, weight: .bold, design: .serif))
+                .font(.system(.largeTitle, design: .serif).weight(.bold))
                 .minimumScaleFactor(0.6)
                 .lineLimit(1)
-            if let pos = word?.pos { Text(pos).font(.subheadline.italic()).foregroundStyle(.secondary) }
+            if let pos = word?.pos { Text(pos).font(.subheadline.italic()).foregroundStyle(Theme.soft) }
 
             if revealed {
                 Divider()
                 if let w = word {
                     Text(w.definition).font(.title3).fixedSize(horizontal: false, vertical: true)
-                    Text(w.arabic)
-                        .font(.title3)
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, alignment: .trailing)
-                        .environment(\.layoutDirection, .rightToLeft)
+                    ArabicText(text: w.arabic)
                     HStack(alignment: .top, spacing: 8) {
                         Rectangle().fill(Color.accentColor).frame(width: 3)
                         Text(w.example).font(.body.italic()).fixedSize(horizontal: false, vertical: true)
@@ -329,8 +323,8 @@ struct WordListView: View {
                     ForEach(progress.data.customWords) { w in
                         VStack(alignment: .leading, spacing: 3) {
                             Text(w.word).font(.body.weight(.semibold))
-                            if let m = w.meaning { Text(m).font(.subheadline).foregroundStyle(.secondary) }
-                            if !w.context.isEmpty { Text(w.context).font(.caption).foregroundStyle(.secondary).lineLimit(2) }
+                            if let m = w.meaning { Text(m).font(.subheadline).foregroundStyle(Theme.soft) }
+                            if !w.context.isEmpty { Text(w.context).font(.caption).foregroundStyle(Theme.soft).lineLimit(2) }
                         }
                         .swipeActions {
                             Button("Delete", role: .destructive) { progress.removeCustomWord(w) }
@@ -346,10 +340,10 @@ struct WordListView: View {
                             VStack(alignment: .leading, spacing: 3) {
                                 HStack(spacing: 6) {
                                     Text(w.word).font(.body.weight(.semibold))
-                                    Text(w.pos).font(.caption.italic()).foregroundStyle(.secondary)
+                                    Text(w.pos).font(.caption.italic()).foregroundStyle(Theme.soft)
                                 }
-                                Text(w.definition).font(.subheadline).foregroundStyle(.secondary)
-                                Text(w.arabic).font(.subheadline).foregroundStyle(.secondary)
+                                Text(w.definition).font(.subheadline).foregroundStyle(Theme.soft)
+                                Text(w.arabic).font(.subheadline).foregroundStyle(Theme.soft)
                             }
                             Spacer()
                             status(w.id)
@@ -372,7 +366,7 @@ struct WordListView: View {
         if let c = progress.data.cards[id] {
             if c.isLearned { Tag(text: "Learned", color: Theme.good) } else { Tag(text: "Learning") }
         } else {
-            Tag(text: "New", color: .secondary)
+            Tag(text: "New", color: Theme.soft)
         }
     }
 }

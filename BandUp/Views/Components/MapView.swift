@@ -10,7 +10,7 @@ struct MapView: View {
                 Text(spec.title).font(.subheadline.weight(.semibold))
                 Spacer()
                 if spec.compass {
-                    Label("N", systemImage: "arrow.up").font(.caption.weight(.bold)).foregroundStyle(.secondary)
+                    Label("N", systemImage: "arrow.up").font(.caption.weight(.bold)).foregroundStyle(Theme.soft)
                 }
             }
             GeometryReader { geo in
@@ -45,6 +45,7 @@ struct MapView: View {
                     // Narrow, tall shapes such as a river carry their name sideways.
                     if h > w * 2.5 {
                         Text(label).font(.system(size: 11, weight: .semibold)).foregroundStyle(ink(s.kind)).fixedSize().rotationEffect(.degrees(-90))
+                            .offset(y: h * 0.27)   // below the road that crosses the middle
                     } else {
                         Text(label).font(.system(size: 12, weight: .semibold)).foregroundStyle(ink(s.kind))
                             .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.6).padding(2)

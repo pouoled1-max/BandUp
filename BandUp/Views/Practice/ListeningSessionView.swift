@@ -66,14 +66,14 @@ struct ListeningSessionView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("TEST \(part.test ?? 1) · PART \(part.part)").font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
                     Text(part.title).font(.title2.weight(.bold))
-                    Text(part.context).foregroundStyle(.secondary)
-                    Text("\(part.questions.count) questions · about \(minutes) minutes").font(.subheadline).foregroundStyle(.secondary)
+                    Text(part.context).foregroundStyle(Theme.soft)
+                    Text("\(part.questions.count) questions · about \(minutes) minutes").font(.subheadline).foregroundStyle(Theme.soft)
                     FlowTags(tags: part.groups.map(\.kind))
                 }
                 .card()
                 ModePicker { start($0) }
                 Text("Test mode plays the recording once, with no pausing, like the real exam. The transcript opens after you answer.")
-                    .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
+                    .font(.footnote).foregroundStyle(Theme.soft).padding(.horizontal, 4)
             }
             .padding(16)
         }
@@ -127,7 +127,7 @@ struct ListeningSessionView: View {
                         .disabled(sheet.mode == .test && !audioDone)
                         .opacity(sheet.mode == .test && !audioDone ? 0.5 : 1)
                     if sheet.mode == .test && !audioDone {
-                        Text("You can submit when the recording ends.").font(.footnote).foregroundStyle(.secondary)
+                        Text("You can submit when the recording ends.").font(.footnote).foregroundStyle(Theme.soft)
                     }
                 }
                 .padding(16)
@@ -179,7 +179,7 @@ struct PlayerBar: View {
                     Text(audioDone ? "Recording finished" : (player.current?.label ?? "Ready"))
                         .font(.headline)
                     Text(locked ? "Test · plays once" : "Line \(min(player.index + 1, player.segments.count)) of \(player.segments.count)")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(Theme.soft)
                 }
                 Spacer()
                 if !locked {
@@ -232,7 +232,7 @@ struct TranscriptView: View {
                 Label("You caught this", systemImage: "checkmark.square.fill").foregroundStyle(Theme.good)
             }
             .font(.footnote.weight(.medium))
-            Text("Tap any word to save it.").font(.footnote).foregroundStyle(.secondary)
+            Text("Tap any word to save it.").font(.footnote).foregroundStyle(Theme.soft)
             WordTextView(text: rendered, scrolls: false, onTapWord: { picked = $0 })
         }
         .card()
@@ -248,10 +248,10 @@ struct TranscriptView: View {
         style.paragraphSpacing = 10
         for line in part.lines {
             if let s = line.speaker {
-                out.append(NSAttributedString(string: s + "\n", attributes: [.font: label, .foregroundColor: UIColor.secondaryLabel]))
+                out.append(NSAttributedString(string: s + "\n", attributes: [.font: label, .foregroundColor: UITheme.softLabel]))
             }
             out.append(NSAttributedString(string: line.text + "\n", attributes: [
-                .font: body, .foregroundColor: line.isNarrator ? UIColor.secondaryLabel : UIColor.label, .paragraphStyle: style]))
+                .font: body, .foregroundColor: line.isNarrator ? UITheme.softLabel : UIColor.label, .paragraphStyle: style]))
         }
         let ns = out.string as NSString
         for group in part.groups {

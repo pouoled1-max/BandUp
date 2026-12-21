@@ -24,6 +24,8 @@ struct BandUpApp: App {
                 .environment(content)
                 .environment(progress)
                 .environment(app)
+                .tint(.accentColor)
+                .toggleStyle(SwitchToggleStyle(tint: .accentColor))
                 .onOpenURL { app.open(url: $0) }
                 .onChange(of: scenePhase) { _, phase in
                     switch phase {

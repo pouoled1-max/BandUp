@@ -17,6 +17,8 @@ enum Theme {
     static let card = Color("Card")
     /// Text and icons on accent-filled buttons (white in light mode, dark teal in dark mode).
     static let onAccent = Color("OnAccent")
+    /// Secondary text. Darker than the system grey, at least 7:1 on cards in both modes.
+    static let soft = Color(light: (0.27, 0.32, 0.34), dark: (0.72, 0.77, 0.79))
     static let good = Color(light: (0.09, 0.45, 0.27), dark: (0.36, 0.80, 0.56))
     static let bad = Color(light: (0.70, 0.17, 0.15), dark: (1.00, 0.55, 0.51))
     static let amber = Color(light: (0.55, 0.36, 0.02), dark: (0.95, 0.74, 0.35))
@@ -55,6 +57,8 @@ struct PrimaryButtonStyle: ButtonStyle {
         configuration.label
             .font(.headline)
             .foregroundStyle(textColor)
+            .multilineTextAlignment(.center)
+            .padding(.vertical, 6)
             .frame(maxWidth: .infinity, minHeight: 52)
             .background(tint.opacity(configuration.isPressed ? 0.8 : 1), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
@@ -65,6 +69,8 @@ struct SecondaryButtonStyle: ButtonStyle {
         configuration.label
             .font(.headline)
             .foregroundStyle(Color.accentColor)
+            .multilineTextAlignment(.center)
+            .padding(.vertical, 6)
             .frame(maxWidth: .infinity, minHeight: 50)
             .background(Color.accentColor.opacity(configuration.isPressed ? 0.18 : 0.10), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
@@ -77,7 +83,7 @@ struct SectionTitle: View {
         HStack {
             Text(text).font(.title3.weight(.semibold))
             Spacer()
-            if let trailing { Text(trailing).font(.subheadline).foregroundStyle(.secondary) }
+            if let trailing { Text(trailing).font(.subheadline).foregroundStyle(Theme.soft) }
         }
         .padding(.horizontal, 4)
         .padding(.top, 8)
@@ -122,8 +128,8 @@ struct BandCell: View {
         VStack(spacing: 4) {
             Text(Bands.format(band))
                 .font(.system(.title2, design: .rounded).weight(.semibold))
-                .foregroundStyle(band == nil ? Color.secondary : Color.primary)
-            Text(label).font(.caption).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
+                .foregroundStyle(band == nil ? Theme.soft : Color.primary)
+            Text(label).font(.caption).foregroundStyle(Theme.soft).lineLimit(1).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
@@ -140,8 +146,8 @@ struct StatPill: View {
         HStack(spacing: 10) {
             Image(systemName: icon).foregroundStyle(Color.accentColor).font(.system(size: 15, weight: .semibold))
             VStack(alignment: .leading, spacing: 0) {
-                Text(value).font(.system(.headline, design: .rounded))
-                Text(label).font(.caption).foregroundStyle(.secondary)
+                Text(value).font(.system(.headline, design: .rounded)).lineLimit(1).minimumScaleFactor(0.6)
+                Text(label).font(.caption).foregroundStyle(Theme.soft).lineLimit(1).minimumScaleFactor(0.6)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -169,15 +175,18 @@ struct RowLink: View {
     var subtitle: String? = nil
     var trailing: String? = nil
     var done = false
+    @Environment(\.dynamicTypeSize) private var typeSize
     var body: some View {
+        let large = typeSize.isAccessibilitySize
         HStack(spacing: 14) {
             IconBadge(systemName: icon, done: done)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.body.weight(.medium)).foregroundStyle(.primary)
-                if let subtitle { Text(subtitle).font(.subheadline).foregroundStyle(.secondary).lineLimit(2).multilineTextAlignment(.leading) }
+                if let subtitle { Text(subtitle).font(.subheadline).foregroundStyle(Theme.soft).lineLimit(large ? nil : 2).multilineTextAlignment(.leading) }
+                if large, let trailing { Text(trailing).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.soft) }
             }
             Spacer(minLength: 8)
-            if let trailing { Text(trailing).font(.subheadline).foregroundStyle(.secondary) }
+            if !large, let trailing { Text(trailing).font(.subheadline).foregroundStyle(Theme.soft) }
             Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary).accessibilityHidden(true)
         }
         .contentShape(Rectangle())
@@ -225,5 +234,18 @@ struct NavRow: View {
             RowLink(icon: icon, title: title, subtitle: subtitle, trailing: trailing, done: done)
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// Arabic meaning, on the right where Arabic starts.
+struct ArabicText: View {
+    let text: String
+    var font: Font = .title3
+    var body: some View {
+        Text(text)
+            .font(font)
+            .environment(\.layoutDirection, .rightToLeft)
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .trailing)
     }
 }

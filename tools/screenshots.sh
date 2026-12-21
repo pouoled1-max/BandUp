@@ -20,7 +20,16 @@ shoot () {
   local screen="$1" name="$2"
   xcrun simctl terminate "$UDID" "$BUNDLE" >/dev/null 2>&1 || true
   xcrun simctl launch "$UDID" "$BUNDLE" -screenshot "$screen" >/dev/null
-  sleep 5
+  sleep 4
+  # The build server is slow. Wait until the app has drawn something (an empty screen is a small file).
+  local tries=0
+  while [ $tries -lt 12 ]; do
+    xcrun simctl io "$UDID" screenshot "$OUT/$name.png" >/dev/null 2>&1
+    [ "$(stat -f%z "$OUT/$name.png")" -gt 110000 ] && break
+    tries=$((tries + 1)); sleep 3
+  done
+  [ $tries -gt 0 ] && echo "$name needed $tries extra waits"
+  sleep 1
   xcrun simctl io "$UDID" screenshot "$OUT/$name.png" >/dev/null && echo "captured $name"
 }
 

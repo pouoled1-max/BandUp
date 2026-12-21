@@ -32,7 +32,7 @@ struct ProcessView: View {
                     }
                     VStack(alignment: .leading, spacing: 2) {
                         Text(step.title).font(.headline)
-                        Text(step.detail).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        Text(step.detail).font(.subheadline).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(.top, 4)
                     .padding(.bottom, 16)
@@ -51,7 +51,7 @@ struct TaskChartView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(spec.title).font(.subheadline.weight(.semibold))
-            if let unit = spec.unit { Text(unit).font(.caption).foregroundStyle(.secondary) }
+            if let unit = spec.unit { Text(unit).font(.caption).foregroundStyle(Theme.soft) }
             switch spec.type {
             case "line": lineChart
             case "pie": pies

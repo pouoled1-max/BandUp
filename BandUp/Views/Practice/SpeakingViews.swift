@@ -22,13 +22,13 @@ struct SpeakingPart1View: View {
                 if showReview {
                     SpeakingReview(logId: model.logId)
                 } else {
-                    Text("Question \(index + 1) of \(topic.questions.count)").font(.subheadline).foregroundStyle(.secondary)
+                    Text("Question \(index + 1) of \(topic.questions.count)").font(.subheadline).foregroundStyle(Theme.soft)
                     QuestionCard(text: topic.questions[index])
                     AnswerRecorderView(name: "\(topic.id)-q\(index + 1)", limit: 45,
                                        take: take(index), onRecording: { model.isRecording = $0 })
                         .id(index)
                     Text("Aim for two or three sentences: answer, reason, example.")
-                        .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
+                        .font(.footnote).foregroundStyle(Theme.soft).padding(.horizontal, 4)
                     Button(index + 1 < topic.questions.count ? "Next question" : "Finish") {
                         SpeechPlayer.shared.stop()
                         if index + 1 < topic.questions.count { index += 1 } else { model.finish(progress); showReview = true }
@@ -78,7 +78,7 @@ struct QuickSpeakingView: View {
                                        onRecording: { model.isRecording = $0 })
                         .id(model.questions[0])
                     Text("Give your answer, explain why, then add an example.")
-                        .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
+                        .font(.footnote).foregroundStyle(Theme.soft).padding(.horizontal, 4)
                     if model.takes[0] != nil {
                         Button("Review my answer") { model.finish(progress); showReview = true }.buttonStyle(PrimaryButtonStyle())
                     } else {
@@ -143,7 +143,7 @@ struct SpeakingPart2View: View {
                     }
                     .buttonStyle(PrimaryButtonStyle())
                     Text("Part 2: 1 minute to prepare, then speak for up to 2 minutes. Part 3 follows with discussion questions.")
-                        .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
+                        .font(.footnote).foregroundStyle(Theme.soft).padding(.horizontal, 4)
                 case .prep:
                     cueCard
                     VStack(alignment: .leading, spacing: 10) {
@@ -165,7 +165,7 @@ struct SpeakingPart2View: View {
                 case .talk:
                     cueCard
                     if !notes.isEmpty {
-                        Text(notes).font(.subheadline).foregroundStyle(.secondary).card()
+                        Text(notes).font(.subheadline).foregroundStyle(Theme.soft).card()
                     }
                     AnswerRecorderView(name: "\(card.id)-talk", limit: 120, take: take(0), autoStart: true, examinerLine: "Now, please start speaking.")
                     if model.takes[0] != nil {
@@ -173,7 +173,7 @@ struct SpeakingPart2View: View {
                     }
                 case .discussion:
                     HStack {
-                        Text("Part 3 · Question \(discussionIndex + 1) of \(card.discussion.count)").font(.subheadline).foregroundStyle(.secondary)
+                        Text("Part 3 · Question \(discussionIndex + 1) of \(card.discussion.count)").font(.subheadline).foregroundStyle(Theme.soft)
                         Spacer()
                     }
                     QuestionCard(text: card.discussion[discussionIndex])
@@ -181,7 +181,7 @@ struct SpeakingPart2View: View {
                                        onRecording: { model.isRecording = $0 })
                         .id(discussionIndex)
                     Text("Give a view, explain why, then compare or predict.")
-                        .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
+                        .font(.footnote).foregroundStyle(Theme.soft).padding(.horizontal, 4)
                     Button(discussionIndex + 1 < card.discussion.count ? "Next question" : "Finish") {
                         SpeechPlayer.shared.stop()
                         if discussionIndex + 1 < card.discussion.count { discussionIndex += 1 } else { finish() }
@@ -221,7 +221,7 @@ struct SpeakingPart2View: View {
                 .accessibilityLabel("Hear the cue card")
             }
             Text(card.prompt).font(.title3.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
-            Text("You should say:").font(.subheadline).foregroundStyle(.secondary)
+            Text("You should say:").font(.subheadline).foregroundStyle(Theme.soft)
             ForEach(card.bullets, id: \.self) { b in
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Circle().fill(Color.accentColor).frame(width: 5, height: 5)
@@ -287,7 +287,7 @@ struct AnswerRecorderView: View {
                         }
                     }
                     .accessibilityLabel("Stop recording")
-                    Text("Recording. Tap to stop.").font(.footnote).foregroundStyle(.secondary)
+                    Text("Recording. Tap to stop.").font(.footnote).foregroundStyle(Theme.soft)
                 }
             } else if let take {
                 VStack(alignment: .leading, spacing: 10) {
@@ -298,7 +298,7 @@ struct AnswerRecorderView: View {
                         }
                         .font(.subheadline.weight(.semibold))
                         Spacer()
-                        Text(TimeInterval(take.seconds).clock).font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
+                        Text(TimeInterval(take.seconds).clock).font(.subheadline.monospacedDigit()).foregroundStyle(Theme.soft)
                     }
                     Divider()
                     if let t = take.transcript {
@@ -307,11 +307,11 @@ struct AnswerRecorderView: View {
                             .fixedSize(horizontal: false, vertical: true)
                             .textSelection(.enabled)
                         Text(take.wordsPerMinute.map { "\($0) words a minute. \(SpeechMetrics.comment(wpm: $0))" } ?? "\(WordCount.count(t)) words")
-                            .font(.footnote).foregroundStyle(.secondary)
+                            .font(.footnote).foregroundStyle(Theme.soft)
                     } else if let e = take.error {
-                        Text(e).font(.subheadline).foregroundStyle(.secondary)
+                        Text(e).font(.subheadline).foregroundStyle(Theme.soft)
                     } else {
-                        HStack(spacing: 8) { ProgressView(); Text("Writing out what you said").font(.subheadline).foregroundStyle(.secondary) }
+                        HStack(spacing: 8) { ProgressView(); Text("Writing out what you said").font(.subheadline).foregroundStyle(Theme.soft) }
                     }
                     Button("Record again") { self.take = nil; start() }
                         .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
@@ -325,7 +325,7 @@ struct AnswerRecorderView: View {
                             Image(systemName: "mic.fill").font(.system(size: 30, weight: .semibold)).foregroundStyle(Theme.onAccent)
                         }
                         Text("Tap to answer, up to \(limitText)")
-                            .font(.subheadline).foregroundStyle(.secondary)
+                            .font(.subheadline).foregroundStyle(Theme.soft)
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -447,7 +447,7 @@ struct SpeakingReview: View {
                 StatPill(icon: "ellipsis.bubble", value: spoken.isEmpty ? "–" : "\(SpeechMetrics.fillerCount(words))", label: "um and uh")
             }
             Text(wpm.map { SpeechMetrics.comment(wpm: $0) } ?? "Speed appears when the transcript is ready. It needs speech recognition, which you can allow in Settings.")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Theme.soft)
         }
         .card()
     }
@@ -459,7 +459,7 @@ struct SpeakingReview: View {
             Text(a.question).font(.subheadline.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
             Text(a.transcript.map { $0.isEmpty ? "No speech was detected." : $0 } ?? "No transcript")
                 .font(.subheadline)
-                .foregroundStyle((a.transcript ?? "").isEmpty ? Color.secondary : Color.primary)
+                .foregroundStyle((a.transcript ?? "").isEmpty ? Theme.soft : Color.primary)
                 .fixedSize(horizontal: false, vertical: true)
                 .textSelection(.enabled)
             HStack {
@@ -472,7 +472,7 @@ struct SpeakingReview: View {
                 }
                 Spacer()
                 Text(TimeInterval(a.seconds).clock + (a.transcript.flatMap { SpeechMetrics.wordsPerMinute(transcript: $0, seconds: a.seconds) }.map { " · \($0) wpm" } ?? ""))
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).foregroundStyle(Theme.soft)
             }
         }
         .card()

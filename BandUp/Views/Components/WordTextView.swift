@@ -155,13 +155,13 @@ struct WordSheet: View {
                     .accessibilityLabel("Hear the word")
                 }
                 if hideMeaning {
-                    Text("Meanings are hidden in timed mode. Save the word and check it later.").font(.subheadline).foregroundStyle(.secondary)
+                    Text("Meanings are hidden in timed mode. Save the word and check it later.").font(.subheadline).foregroundStyle(Theme.soft)
                 } else if let bank {
                     Text(bank.definition).fixedSize(horizontal: false, vertical: true)
-                    Text(bank.arabic).font(.title3).environment(\.layoutDirection, .rightToLeft).frame(maxWidth: .infinity, alignment: .trailing)
+                    ArabicText(text: bank.arabic)
                 }
                 if !picked.sentence.isEmpty {
-                    Text(picked.sentence).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    Text(picked.sentence).font(.subheadline).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true)
                 }
                 Button(saveTitle) { withAnimation { result = progress.saveWord(picked.word, context: picked.sentence, content: content) } }
                     .buttonStyle(PrimaryButtonStyle())

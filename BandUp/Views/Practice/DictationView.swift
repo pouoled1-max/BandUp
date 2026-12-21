@@ -22,7 +22,7 @@ struct DictationView: View {
             VStack(alignment: .leading, spacing: 16) {
                 if let line {
                     HStack {
-                        Text("Sentence \(index + 1) of \(lines.count)").font(.subheadline).foregroundStyle(.secondary)
+                        Text("Sentence \(index + 1) of \(lines.count)").font(.subheadline).foregroundStyle(Theme.soft)
                         Spacer()
                         if !scores.isEmpty {
                             Text("Average \(Int((scores.reduce(0, +) / Double(scores.count)) * 100))%")
@@ -52,7 +52,7 @@ struct DictationView: View {
                             Text("\(Int(result.score * 100))% of words correct").font(.headline)
                                 .foregroundStyle(result.score == 1 ? Theme.good : .primary)
                             Text(result.marked).font(.body).fixedSize(horizontal: false, vertical: true)
-                            Text("Bold red words were missed or misspelled.").font(.caption).foregroundStyle(.secondary)
+                            Text("Bold red words were missed or misspelled.").font(.caption).foregroundStyle(Theme.soft)
                         }
                         .card()
                         Button(index + 1 < lines.count ? "Next sentence" : "Start a new set") { next() }

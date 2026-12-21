@@ -93,8 +93,8 @@ enum DemoData {
         d.manualScores.append(ManualScore(id: log.id, date: log.date, skill: .speaking, itemId: log.itemId, itemTitle: log.title, band: 7, source: .selfRated))
         d.manualScores.append(ManualScore(id: UUID(), date: ago(11), skill: .speaking, itemId: "p2-skill", itemTitle: "Parts 2 and 3", band: 6.5, source: .selfRated))
         for (i, w) in content.vocab.prefix(46).enumerated() {
-            let interval = [1, 6, 9, 15, 24][i % 5]
-            d.cards[w.id] = CardState(ease: 2.5, interval: interval, reps: 2, due: i < 14 ? Date().addingTimeInterval(-60) : Day.start(byAdding: interval, to: Date()), reviews: 3)
+            let interval = [6, 15, 6, 15, 38][i % 5]
+            d.cards[w.id] = CardState(ease: 2.5, interval: interval, reps: interval == 6 ? 2 : (interval == 15 ? 3 : 4), due: i < 14 ? Date().addingTimeInterval(-60) : Day.start(byAdding: interval, to: Date()), reviews: 3)
         }
         d.customWords = [CustomWord(word: "evaporation", context: "Because the water travels under the surface, very little of it is lost to evaporation.", added: ago(3))]
         store.replaceForDemo(d)

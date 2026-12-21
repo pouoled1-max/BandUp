@@ -69,7 +69,7 @@ struct WritingView: View {
             VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Spend about \(task.minutes) minutes and write at least \(task.minWords) words.")
-                        .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+                        .font(.subheadline.weight(.medium)).foregroundStyle(Theme.soft)
                     Text(task.prompt).font(.body).fixedSize(horizontal: false, vertical: true)
                 }
                 .card()
@@ -98,7 +98,7 @@ struct WritingView: View {
             HStack {
                 Text("\(model.words) of \(task.minWords) words")
                     .font(.system(.subheadline, design: .rounded).weight(.semibold))
-                    .foregroundStyle(model.words < task.minWords ? Color.secondary : Theme.good)
+                    .foregroundStyle(model.words < task.minWords ? Theme.soft : Theme.good)
                 Spacer()
                 Button { showChecklist = true } label: { Label("Checklist", systemImage: "checklist").font(.subheadline.weight(.semibold)) }
                     .frame(minHeight: 44)
@@ -167,10 +167,10 @@ struct BandGuide: View {
             ForEach(Rubric.writing(task: task)) { c in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(c.name).font(.subheadline.weight(.semibold))
-                    Text(c.text(for: band)).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    Text(c.text(for: band)).font(.subheadline).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true)
                 }
             }
-            Text("A short summary for self-review. The full public descriptors are on ielts.org.").font(.footnote).foregroundStyle(.secondary)
+            Text("A short summary for self-review. The full public descriptors are on ielts.org.").font(.footnote).foregroundStyle(Theme.soft)
         }
         .card()
     }
@@ -263,7 +263,7 @@ struct RevisionView: View {
         if let model = task.model {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Model answer").font(.headline)
-                Text("\(WordCount.count(model)) words, written for BandUp at about band 8. Yours has \(r.words).").font(.subheadline).foregroundStyle(.secondary)
+                Text("\(WordCount.count(model)) words, written for BandUp at about band 8. Yours has \(r.words).").font(.subheadline).foregroundStyle(Theme.soft)
                 Text(model).lineSpacing(4).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
             }
             .card()
@@ -349,13 +349,13 @@ struct RevisionsView: View {
                 if let a = new.band, let b = old.band {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(String(format: "%+.1f", a - b)).font(.system(.headline, design: .rounded))
-                        Text("Band").font(.caption).foregroundStyle(.secondary)
+                        Text("Band").font(.caption).foregroundStyle(Theme.soft)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
             Divider()
-            Text("New words are highlighted.").font(.footnote).foregroundStyle(.secondary)
+            Text("New words are highlighted.").font(.footnote).foregroundStyle(Theme.soft)
             Text(TextDiff.highlightAdditions(old: old.text, new: new.text)).font(.subheadline).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
         }
         .card()
@@ -364,7 +364,7 @@ struct RevisionsView: View {
     private func change(_ label: String, _ value: Int) -> some View {
         VStack(alignment: .leading, spacing: 1) {
             Text(value > 0 ? "+\(value)" : "\(value)").font(.system(.headline, design: .rounded))
-            Text(label).font(.caption).foregroundStyle(.secondary)
+            Text(label).font(.caption).foregroundStyle(Theme.soft)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

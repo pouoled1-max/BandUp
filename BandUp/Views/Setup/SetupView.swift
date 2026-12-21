@@ -143,7 +143,7 @@ struct PageTitle: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title).font(.largeTitle.weight(.bold)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
-            Text(detail).font(.body).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            Text(detail).font(.body).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 4)
     }
@@ -175,7 +175,7 @@ private struct SetupGoalPage: View {
                 Stepper("PTE overall: \(model.pte)", value: $model.pte, in: 10...90)
                 if let b = Placement.ieltsFromPTE(model.pte) {
                     Text("About IELTS \(Bands.format(b)) overall. Used as your starting point.")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(Theme.soft)
                 }
             }
         }
@@ -202,11 +202,11 @@ private struct SetupTimesPage: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Time each day").font(.headline)
             MinutesPicker(minutes: $model.dailyMinutes)
-            Text(DailyTime.describe(model.dailyMinutes)).font(.subheadline).foregroundStyle(.secondary)
+            Text(DailyTime.describe(model.dailyMinutes)).font(.subheadline).foregroundStyle(Theme.soft)
             Divider()
             Toggle("More time as the exam gets closer", isOn: $model.autoIncrease)
             Text("Light practice until nine months before the exam, then half as much again, then double in the last three months.")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Theme.soft)
         }
         .card()
         .onChange(of: model.dailyMinutes) { _, _ in model.matchTimes() }
@@ -272,7 +272,7 @@ private struct SetupResultPage: View {
         .font(.subheadline)
         .card()
         Text("For natural Listening voices, download Enhanced or Premium English voices on your iPhone: Settings › Accessibility › Spoken Content › Voices › English.")
-            .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
+            .font(.footnote).foregroundStyle(Theme.soft).padding(.horizontal, 4)
     }
 
     static func clock(_ minutes: Int) -> String {
@@ -291,7 +291,7 @@ private struct PlacementListening: View {
     var body: some View {
         PageTitle(title: "Listening check", detail: "Read the questions first. The message lasts about a minute and plays once.")
         VStack(alignment: .leading, spacing: 12) {
-            Text(part.context).font(.subheadline).foregroundStyle(.secondary)
+            Text(part.context).font(.subheadline).foregroundStyle(Theme.soft)
             Button {
                 played = true
                 player.rate = 1
@@ -337,7 +337,7 @@ private struct PlacementWriting: View {
             PlainTextEditor(text: $model.essay)
                 .frame(height: 220)
                 .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            Text("\(WordCount.count(model.essay)) of \(content.writingMinWords) words").font(.subheadline).foregroundStyle(.secondary)
+            Text("\(WordCount.count(model.essay)) of \(content.writingMinWords) words").font(.subheadline).foregroundStyle(Theme.soft)
         }
         .card()
         if WordCount.count(model.essay) >= 20 || Screenshot.current != nil {

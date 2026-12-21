@@ -88,19 +88,19 @@ struct ReadingSessionView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("TEST \(passage.test ?? 1) · \(passage.topic.uppercased())").font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
                     Text(passage.title).font(.title2.weight(.bold))
-                    if let s = passage.subtitle { Text(s).foregroundStyle(.secondary) }
+                    if let s = passage.subtitle { Text(s).foregroundStyle(Theme.soft) }
                     Text("\(passage.questions.count) questions · \(passage.minutes) min")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(Theme.soft)
                     FlowTags(tags: passage.groups.map(\.kind))
                 }
                 .card()
                 ModePicker { mode in start(mode) }
                 if let last = progress.attempts(for: passage.id).first {
                     Text("Last time: \(last.correct)/\(last.total) · \(last.date.formatted(date: .abbreviated, time: .omitted))")
-                        .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
+                        .font(.footnote).foregroundStyle(Theme.soft).padding(.horizontal, 4)
                 }
                 Text("Tap a word in the passage to save it to your Words. Press and hold to select and highlight.")
-                    .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 4)
+                    .font(.footnote).foregroundStyle(Theme.soft).padding(.horizontal, 4)
             }
             .padding(16)
         }
@@ -194,7 +194,7 @@ struct ModePicker: View {
                         IconBadge(systemName: mode == .practice ? "lightbulb" : "stopwatch")
                         VStack(alignment: .leading, spacing: 2) {
                             Text(mode.title).font(.headline)
-                            Text(mode.detail).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.leading)
+                            Text(mode.detail).font(.subheadline).foregroundStyle(Theme.soft).multilineTextAlignment(.leading)
                         }
                         Spacer()
                         Image(systemName: "chevron.right").foregroundStyle(.tertiary)
@@ -236,7 +236,7 @@ enum PassageRenderer {
         out.append(NSAttributedString(string: p.title + "\n", attributes: [.font: titleFont, .foregroundColor: UIColor.label, .paragraphStyle: para]))
         if let sub = p.subtitle {
             out.append(NSAttributedString(string: sub + "\n", attributes: [
-                .font: UIFont.preferredFont(forTextStyle: .subheadline), .foregroundColor: UIColor.secondaryLabel, .paragraphStyle: para]))
+                .font: UIFont.preferredFont(forTextStyle: .subheadline), .foregroundColor: UITheme.softLabel, .paragraphStyle: para]))
         }
         for (i, paragraph) in p.paragraphs.enumerated() {
             if let label = paragraph.label {

@@ -67,7 +67,9 @@ enum Grader {
         guard let first = question.answers.first else { return "" }
         switch group.style {
         case .text:
-            return question.answers.joined(separator: " / ")
+            // Spelling variants of a number are accepted but not worth listing.
+            if first.rangeOfCharacter(from: .decimalDigits) != nil { return first }
+            return question.answers.prefix(2).joined(separator: " or ")
         case .choice, .select:
             if let opt = group.options(for: question).first(where: { $0.key == first }) { return opt.label }
             return first

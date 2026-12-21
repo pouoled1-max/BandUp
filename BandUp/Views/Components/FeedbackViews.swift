@@ -18,7 +18,7 @@ struct MarkingCard: View {
             if let config {
                 Text(hasFeedback ? "Mark it again" : "AI feedback").font(.headline)
                 Text("Sends this answer to \(config.provider == .claude ? "Anthropic" : "your AI service") for a band estimate and corrections.")
-                    .font(.subheadline).foregroundStyle(.secondary)
+                    .font(.subheadline).foregroundStyle(Theme.soft)
                 switch model.state {
                 case .loading:
                     HStack(spacing: 10) {
@@ -37,7 +37,7 @@ struct MarkingCard: View {
             } else {
                 Text("Get it marked").font(.headline)
                 Text("Copy your answer with the marking instructions and paste it into any AI chat. To get feedback inside BandUp, add an AI key.")
-                    .font(.subheadline).foregroundStyle(.secondary)
+                    .font(.subheadline).foregroundStyle(Theme.soft)
                 HStack(spacing: 10) {
                     Button {
                         UIPasteboard.general.string = copyPrompt
@@ -79,10 +79,10 @@ struct FeedbackResultView: View {
                         Spacer()
                         Text(Bands.format(c.band)).font(.system(.headline, design: .rounded)).foregroundStyle(Color.accentColor)
                     }
-                    if !c.comment.isEmpty { Text(c.comment).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
+                    if !c.comment.isEmpty { Text(c.comment).font(.subheadline).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true) }
                 }
             }
-            Text("An estimate from an AI model, not an official score.").font(.footnote).foregroundStyle(.secondary)
+            Text("An estimate from an AI model, not an official score.").font(.footnote).foregroundStyle(Theme.soft)
         }
         .card()
         if !feedback.priorities.isEmpty {
@@ -104,7 +104,7 @@ struct FeedbackResultView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(c.original).font(.subheadline).foregroundStyle(Theme.bad)
                         Label(c.better, systemImage: "arrow.turn.down.right").font(.subheadline.weight(.medium)).foregroundStyle(Theme.good)
-                        if !c.why.isEmpty { Text(c.why).font(.footnote).foregroundStyle(.secondary) }
+                        if !c.why.isEmpty { Text(c.why).font(.footnote).foregroundStyle(Theme.soft) }
                     }
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityElement(children: .ignore)
@@ -139,14 +139,14 @@ struct FindingsCard: View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Quick check").font(.headline)
-                Text("Works offline. It finds common problems, not every mistake.").font(.subheadline).foregroundStyle(.secondary)
+                Text("Works offline. It finds common problems, not every mistake.").font(.subheadline).foregroundStyle(Theme.soft)
             }
             ForEach(findings) { f in
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     Image(systemName: icon(f.level)).foregroundStyle(color(f.level)).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(f.title).font(.subheadline.weight(.semibold))
-                        Text(f.detail).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        Text(f.detail).font(.subheadline).foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .accessibilityElement(children: .combine)

@@ -100,7 +100,7 @@ struct DrivingView: View {
                     .minimumScaleFactor(0.7)
                 Text(statusText)
                     .font(.headline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.soft)
                 ProgressView(value: player.progress)
                     .tint(.accentColor)
                     .padding(.horizontal, 40)
@@ -138,7 +138,7 @@ struct DrivingView: View {
 
             Text("Set it up before you drive. It keeps playing with the screen locked, and your car or AirPods controls can pause and skip.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.soft)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
                 .padding(.bottom, 16)

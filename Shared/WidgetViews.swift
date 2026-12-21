@@ -92,7 +92,7 @@ struct BandUpWidgetView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             VStack(alignment: .leading, spacing: 12) {
-                stat(icon: "flame.fill", value: "\(streak)", label: streak == 1 ? "day streak" : "days streak")
+                stat(icon: "flame.fill", value: "\(streak)", label: "day streak")
                 stat(icon: "arrow.up.right", value: snapshot?.weakest ?? "No data yet",
                      label: snapshot?.weakestBand.map { "weakest, band \(String(format: "%.1f", $0))" } ?? "weakest skill")
             }
