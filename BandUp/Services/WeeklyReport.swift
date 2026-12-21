@@ -34,7 +34,7 @@ struct WeeklyReport: Equatable {
         let days = keys.compactMap { data.days[$0] }
 
         func attempts(_ skill: Skill, from: Date, to: Date?) -> [Attempt] {
-            data.attempts.filter { $0.skill == skill && $0.date >= from && (to.map { t in $0.date < t } ?? true) }
+            data.attempts.filter { a in a.skill == skill && a.date >= from && a.date < (to ?? .distantFuture) }
         }
         func accuracy(_ list: [Attempt]) -> Double? {
             let total = list.reduce(0) { $0 + $1.total }
