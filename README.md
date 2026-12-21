@@ -1,29 +1,56 @@
 # BandUp
 
-A personal IELTS Academic trainer for iPhone (iOS 17+), installed with SideStore.
+A personal IELTS Academic coach for iPhone (iOS 17+), installed with SideStore. It tells you what to do today, trains all four skills, tracks weak areas and works offline.
 
 ## Install on the iPhone
-1. Open the latest release on the iPhone: **Releases › BandUp build N › BandUp.ipa**.
-2. Choose **Open in SideStore** (or download it, then add it from SideStore with the **+** button).
-3. SideStore re-signs the app with your Apple ID. Refresh it in SideStore at least once every 7 days.
+1. On the iPhone, open **Releases › latest › BandUp.ipa**.
+2. Open it in SideStore. If SideStore asks about app extensions, **keep** them: that is the widget.
+3. Refresh the app in SideStore at least once every 7 days.
 
-Updates install over the old version, and your progress stays.
+Updates install over the old version and keep your progress. Version 2 imports version 1 progress on first launch and keeps the old file as `progress-version1.json`.
 
 ## What's inside
-- **Today**: a daily session built from your weak spots (Words, Listening or Reading, Speaking, Writing every third day).
-- **Listening**: 4 parts, 40 questions, British / Australian / American / Irish voices, Practice and Test modes, transcript with answer locations, Dictation.
-- **Reading**: 3 passages, 40 questions, all main question types, highlighting, Look Up, add words, evidence for every answer.
-- **Writing**: Task 1 charts and Task 2 essays, timer, word count, no spell-check (like the computer test), one-tap prompt to get marked by Claude.
-- **Speaking**: Part 1, Part 2 (1-minute preparation, 2-minute talk) and Part 3, recording, on-device transcript, feedback prompt for Claude.
-- **Driving mode**: audio-only playlists that keep playing with the screen locked.
-- **Words**: 119 academic and topic words with Arabic meanings, spaced repetition.
-- **Progress**: band estimates, accuracy by question type, mistakes to review, streak and history.
+| Area | Content |
+|---|---|
+| Listening | 3 full tests: 12 recordings, 120 questions (form, notes, multiple choice, matching, map labelling). Audio is iPhone text-to-speech with British, Australian, American, Irish and Indian voices. |
+| Reading | 6 passages, 80 questions (T/F/NG, Y/N/NG, headings, multiple choice, completion). Every answer points to its evidence sentence. |
+| Writing | 8 Task 1 (bar, line, pie, table, 2 processes, 2 maps) and 8 Task 2, each with a model answer. |
+| Speaking | 16 Part 1 topics and 16 cue cards with Part 3 questions. |
+| Words | 233 academic words with Arabic meanings and examples, plus your own. SM-2 spaced repetition and a quick quiz. |
 
-## How it is built
-Every push to `main` runs GitHub Actions on a Mac:
-- `tools/validate_content.py` checks every question (evidence is in the text, answers are valid, numbering 1–40).
-- XcodeGen creates the Xcode project from `project.yml`.
-- An unsigned IPA is built and published as a GitHub release.
-- Simulator screenshots of every screen are saved as a build artifact for design review.
+All material was written for this app in the style of the test. It is not official IELTS material, and band estimates are rough.
 
-Content lives in `BandUp/Resources/Content/*.json`. All practice material is original, written in the style of the IELTS Academic test; it is not official IELTS material.
+## Architecture
+```
+BandUp/
+  App/          entry point, navigation, demo data for screenshots
+  Models/       plain value types: content, progress, plan, rubrics
+  Storage/      SwiftData entities and the ProgressStorage protocol
+  Services/     ProgressStore, Planner, SM2, Grading, WeeklyReport, EssayChecker,
+                Reminders, SpeechPlayer, Recorder, AIClient, Keychain, WidgetBridge
+  ViewModels/   setup, writing, speaking, quiz, feedback, answer sheet
+  Views/        one folder per screen group, shared components
+  Resources/    content JSON and assets
+BandUpWidget/   Home Screen and Lock Screen widget
+Shared/         code used by both the app and the widget
+BandUpTests/    unit tests
+tools/          content sources, builder, validator, screenshots, bundle check
+```
+Views read `ProgressStore` (observable, in memory). It saves changed rows through `ProgressStorage`, so the database can be replaced in tests.
+
+## Build
+On GitHub: every push to `main` runs **Build IPA** (`.github/workflows/build.yml`):
+1. validates all content, then runs the unit tests in a simulator
+2. builds an unsigned Release IPA and checks its name, executable and bundle ids
+3. publishes it as a release, only if both passed
+4. saves screenshots of every screen in light, dark and large text
+
+On a Mac: `brew install xcodegen && xcodegen generate && open BandUp.xcodeproj`, choose your team, run. Tests: ⌘U.
+
+The only entitlement is one app group, which lets the widget read your progress. A free Apple ID supports it.
+
+## Adding content
+Edit the text files in `tools/content_src/`, then run `python3 tools/build_content.py && python3 tools/validate_content.py`. The validator fails on a missing evidence sentence, a broken answer key, wrong numbering or a word-limit error.
+
+## AI feedback (optional)
+Settings › AI feedback accepts an Anthropic key or any OpenAI-compatible service. The key is stored only in the iOS Keychain. Without a key you still get offline checks, a self-rating rubric, model answers and a copy-and-paste marking prompt.
