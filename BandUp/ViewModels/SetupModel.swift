@@ -32,7 +32,8 @@ final class SetupModel {
         requiredBand = settings.requiredBand
         hasDate = settings.setupVersion < 2 ? true : settings.hasExamDate
         examDate = settings.hasExamDate ? settings.examDate : AppSettings().examDate
-        dailyMinutes = settings.sessionMinutes
+        // Version 1 offered 45 minutes, which is no longer a choice.
+        dailyMinutes = settings.sessionMinutes == 45 ? 40 : settings.sessionMinutes
         autoIncrease = settings.autoIncrease
         times = settings.practiceTimes
         hasPTE = settings.pteScore != nil

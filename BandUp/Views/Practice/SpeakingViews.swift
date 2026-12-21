@@ -44,11 +44,23 @@ struct SpeakingPart1View: View {
         .toolbar(.hidden, for: .tabBar)
         .navigationTitle(topic.topic)
         .navigationBarTitleDisplayMode(.inline)
-        .onDisappear { SpeechPlayer.shared.stop() }
+        .onDisappear {
+            SpeechPlayer.shared.stop()
+            model.keepAnswers(progress)
+        }
     }
 
     private func take(_ i: Int) -> Binding<Take?> {
         Binding(get: { model.takes[i] }, set: { model.takes[i] = $0 })
+    }
+}
+
+private extension SpeakingModel {
+    /// Leaving before the end still saves what was recorded. Runs after the recorder has stopped and handed over its last answer.
+    func keepAnswers(_ progress: ProgressStore) {
+        DispatchQueue.main.async {
+            if self.logId == nil && !self.takes.isEmpty { self.finish(progress) }
+        }
     }
 }
 
@@ -80,7 +92,10 @@ struct QuickSpeakingView: View {
                     Text("Give your answer, explain why, then add an example.")
                         .font(.footnote).foregroundStyle(Theme.soft).padding(.horizontal, 4)
                     if model.takes[0] != nil {
-                        Button("Review my answer") { model.finish(progress); showReview = true }.buttonStyle(PrimaryButtonStyle())
+                        Button("Review my answer") { model.finish(progress); showReview = true }
+                            .buttonStyle(PrimaryButtonStyle())
+                            .disabled(model.isRecording)
+                            .opacity(model.isRecording ? 0.5 : 1)
                     } else {
                         Button("Another prompt") { SpeechPlayer.shared.stop(); offset += 1; load() }
                             .buttonStyle(SecondaryButtonStyle())
@@ -96,7 +111,10 @@ struct QuickSpeakingView: View {
         .navigationTitle("Quick prompt")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { if model == nil { load() } }
-        .onDisappear { SpeechPlayer.shared.stop() }
+        .onDisappear {
+            SpeechPlayer.shared.stop()
+            model?.keepAnswers(progress)
+        }
     }
 
     private func load() {
@@ -167,15 +185,17 @@ struct SpeakingPart2View: View {
                     if !notes.isEmpty {
                         Text(notes).font(.subheadline).foregroundStyle(Theme.soft).card()
                     }
-                    AnswerRecorderView(name: "\(card.id)-talk", limit: 120, take: take(0), autoStart: true, examinerLine: "Now, please start speaking.")
-                    if model.takes[0] != nil {
-                        Button("Go to Part 3") { stage = .discussion }.buttonStyle(PrimaryButtonStyle())
+                    AnswerRecorderView(name: "\(card.id)-talk", limit: 120, take: take(0), autoStart: true, examinerLine: "Now, please start speaking.",
+                                       onRecording: { model.isRecording = $0 })
+                    if !model.isRecording {
+                        if model.takes[0] != nil {
+                            Button("Go to Part 3") { stage = .discussion }.buttonStyle(PrimaryButtonStyle())
+                        } else {
+                            Button("Skip to Part 3") { stage = .discussion }.buttonStyle(SecondaryButtonStyle())
+                        }
                     }
                 case .discussion:
-                    HStack {
-                        Text("Part 3 · Question \(discussionIndex + 1) of \(card.discussion.count)").font(.subheadline).foregroundStyle(Theme.soft)
-                        Spacer()
-                    }
+                    Text("Part 3 · Question \(discussionIndex + 1) of \(card.discussion.count)").font(.subheadline).foregroundStyle(Theme.soft)
                     QuestionCard(text: card.discussion[discussionIndex])
                     AnswerRecorderView(name: "\(card.id)-p3-\(discussionIndex + 1)", limit: 75, take: take(discussionIndex + 1),
                                        onRecording: { model.isRecording = $0 })
@@ -204,7 +224,11 @@ struct SpeakingPart2View: View {
             now = t
             if stage == .prep && t >= prepEnds { stage = .talk }
         }
-        .onDisappear { SpeechPlayer.shared.stop() }
+        .keepsScreenOn(stage == .prep)
+        .onDisappear {
+            SpeechPlayer.shared.stop()
+            model.keepAnswers(progress)
+        }
         .onAppear {
             if Screenshot.current == "speaking" { prepEnds = Date().addingTimeInterval(42); stage = .prep; notes = "first shift, car accident\nbreathe, follow the checklist" }
         }
@@ -215,7 +239,7 @@ struct SpeakingPart2View: View {
             HStack {
                 Text("Cue card").font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
                 Spacer()
-                Button { SpeechPlayer.shared.speakNow(card.prompt + ". " + card.closing, voice: "gb-f") } label: {
+                Button { SpeechPlayer.shared.speakNow("\(card.prompt) You should say: \(card.bullets.joined(separator: ", ")), \(card.closing)", voice: "gb-f") } label: {
                     Image(systemName: "speaker.wave.2").frame(width: 44, height: 44)
                 }
                 .accessibilityLabel("Hear the cue card")
@@ -254,10 +278,13 @@ struct QuestionCard: View {
                 Label("Hear the question", systemImage: "speaker.wave.2")
             }
             .font(.subheadline.weight(.medium))
+            .frame(minHeight: 44)
         }
         .card()
     }
 }
+
+final class Presence { var isVisible = false }
 
 struct AnswerRecorderView: View {
     let name: String
@@ -272,6 +299,8 @@ struct AnswerRecorderView: View {
     @State private var clip = ClipPlayer()
     @State private var denied = false
     @State private var errorText: String?
+    /// The start can come late (after the examiner's line or the permission question), when this screen may be gone.
+    @State private var screen = Presence()
 
     var body: some View {
         VStack(spacing: 14) {
@@ -297,6 +326,7 @@ struct AnswerRecorderView: View {
                                   systemImage: clip.playingURL == take.url ? "stop.fill" : "play.fill")
                         }
                         .font(.subheadline.weight(.semibold))
+                        .frame(minHeight: 44)
                         Spacer()
                         Text(TimeInterval(take.seconds).clock).font(.subheadline.monospacedDigit()).foregroundStyle(Theme.soft)
                     }
@@ -313,7 +343,7 @@ struct AnswerRecorderView: View {
                     } else {
                         HStack(spacing: 8) { ProgressView(); Text("Writing out what you said").font(.subheadline).foregroundStyle(Theme.soft) }
                     }
-                    Button("Record again") { self.take = nil; start() }
+                    Button("Record again") { start() }
                         .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
                 }
                 .card()
@@ -338,7 +368,8 @@ struct AnswerRecorderView: View {
                     Button("Open Settings") {
                         if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                     }
-                    .font(.subheadline)
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
                 }
             }
             if let errorText { Text(errorText).font(.footnote).foregroundStyle(Theme.bad) }
@@ -346,17 +377,22 @@ struct AnswerRecorderView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 6)
         .onChange(of: recorder.isRecording) { _, value in onRecording?(value) }
+        .keepsScreenOn(recorder.isRecording)
         .onAppear {
+            screen.isVisible = true
             if autoStart && take == nil && !recorder.isRecording && Screenshot.current == nil {
                 if let line = examinerLine {
                     SpeechPlayer.shared.speakNow(line, voice: "gb-f")
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) { start() }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
+                        if take == nil && !recorder.isRecording { start() }
+                    }
                 } else {
                     start()
                 }
             }
         }
         .onDisappear {
+            screen.isVisible = false
             clip.stop()
             if recorder.isRecording { stop() }
         }
@@ -369,9 +405,11 @@ struct AnswerRecorderView: View {
     }
 
     private func start() {
+        guard screen.isVisible else { return }
         errorText = nil
         clip.stop()
         Recorder.requestPermissions { granted in
+            guard screen.isVisible else { return }
             guard granted else { denied = true; return }
             denied = false
             recorder.onAutoStop = { url in finished(url) }
@@ -400,7 +438,7 @@ struct SpeakingReview: View {
     @Environment(ProgressStore.self) private var progress
     @State private var clip = ClipPlayer()
     @State private var bands: [String: Double] = [:]
-    @State private var savedBands = false
+    @State private var marking = FeedbackModel()
 
     private var log: SpeakingLog? { progress.data.speakingLogs.first { $0.id == logId } }
 
@@ -411,20 +449,18 @@ struct SpeakingReview: View {
                 summary(log)
                 SectionTitle(text: "Your answers")
                 ForEach(Array(log.answers.enumerated()), id: \.offset) { _, a in answer(a) }
-                RubricPicker(criteria: Rubric.speaking, bands: $bands)
-                    .onChange(of: bands) { _, _ in savedBands = false }
-                Button(savedBands ? "Rating saved" : "Save my rating") { saveRating(log) }
-                    .buttonStyle(SecondaryButtonStyle())
-                    .disabled(bands.count < 4 || savedBands)
-                    .opacity(bands.count < 4 ? 0.5 : 1)
-                MarkingCard(hasFeedback: log.feedback != nil,
-                            jsonPrompt: FeedbackPrompt.speakingJSON(title: log.title, answers: log.answers),
-                            copyPrompt: FeedbackPrompt.speaking(title: log.title, answers: log.answers),
-                            criteria: Rubric.speaking.prefix(3).map(\.name)) { feedback in
-                    var updated = log
-                    updated.feedback = feedback
-                    progress.save(updated)
-                    progress.setBand(id: log.id, skill: .speaking, itemId: log.itemId, title: log.title, band: feedback.overall, source: .ai)
+                SelfRating(criteria: Rubric.speaking, bands: $bands, saved: log.selfBands) { saveRating(log) }
+                if log.answers.contains(where: { !($0.transcript ?? "").isEmpty }) {
+                    MarkingCard(hasFeedback: log.feedback != nil,
+                                jsonPrompt: FeedbackPrompt.speakingJSON(title: log.title, answers: log.answers),
+                                copyPrompt: FeedbackPrompt.speaking(title: log.title, answers: log.answers),
+                                criteria: Rubric.speaking.prefix(3).map(\.name),
+                                model: marking) { feedback in
+                        var updated = progress.data.speakingLogs.first { $0.id == log.id } ?? log
+                        updated.feedback = feedback
+                        progress.save(updated)
+                        progress.setBand(id: log.id, skill: .speaking, itemId: log.itemId, title: log.title, band: feedback.overall, source: .ai)
+                    }
                 }
                 BandLogger(skill: .speaking, itemId: log.itemId, title: log.title, id: log.id)
             } else {
@@ -441,7 +477,7 @@ struct SpeakingReview: View {
         let words = spoken.map { $0.transcript ?? "" }.joined(separator: " ")
         let wpm = SpeechMetrics.wordsPerMinute(transcript: words, seconds: spoken.reduce(0) { $0 + $1.seconds })
         return VStack(alignment: .leading, spacing: 12) {
-            HStack {
+            StatRow {
                 StatPill(icon: "clock", value: TimeInterval(seconds).clock, label: "speaking time")
                 StatPill(icon: "speedometer", value: wpm.map { "\($0)" } ?? "–", label: "words a minute")
                 StatPill(icon: "ellipsis.bubble", value: spoken.isEmpty ? "–" : "\(SpeechMetrics.fillerCount(words))", label: "um and uh")
@@ -485,7 +521,6 @@ struct SpeakingReview: View {
         if log.feedback == nil, let band = updated.band {
             progress.setBand(id: log.id, skill: .speaking, itemId: log.itemId, title: log.title, band: band, source: .selfRated)
         }
-        savedBands = true
     }
 }
 

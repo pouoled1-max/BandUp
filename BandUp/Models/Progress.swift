@@ -169,7 +169,7 @@ struct AppSettings: Codable, Equatable {
     var autoIncrease = true
     var newWordsPerDay = 10
     var hasExamDate = false
-    var examDate = Calendar.current.date(byAdding: .month, value: 24, to: Date()) ?? Date()
+    var examDate = Day.calendar.date(byAdding: .month, value: 24, to: Date()) ?? Date()
     var requiredBand = 6.0
     var targetBand = 8.0
     var minimumSkillBand = 7.5

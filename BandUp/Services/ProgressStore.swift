@@ -6,7 +6,7 @@ import SwiftUI
 @Observable
 final class ProgressStore {
     private(set) var data = ProgressData()
-    /// Shown once if the database had to be rebuilt.
+    /// Shown if the database had to be rebuilt or a change couldn't be saved.
     var storageNotice: String?
 
     @ObservationIgnored private let storage: ProgressStorage?
@@ -15,6 +15,9 @@ final class ProgressStore {
     @ObservationIgnored let backupsURL: URL
     /// Demo mode is used for simulator screenshots: nothing is written or scheduled.
     @ObservationIgnored let demo: Bool
+    /// When the app was in the background with nothing playing. Not practice time.
+    @ObservationIgnored private var away: [DateInterval] = []
+    @ObservationIgnored private var leftAt: Date?
 
     init(demo: Bool = false, storage given: ProgressStorage? = nil, documents: URL? = nil) {
         self.demo = demo
@@ -23,24 +26,26 @@ final class ProgressStore {
         backupsURL = docs.appendingPathComponent("Backups", isDirectory: true)
         if demo { storage = nil; return }
 
-        var damaged = false
+        var damaged = false, fallback = false
         if let given {
             storage = given
         } else {
             let opened = SwiftDataStorage.open()
             damaged = opened.wasDamaged
-            storage = opened.storage ?? JSONFileStorage(url: docs.appendingPathComponent("progress-fallback.json"))
+            fallback = opened.storage == nil
+            storage = opened.storage ?? JSONFileStorage(url: docs.appendingPathComponent(ProgressStore.fallbackName))
         }
-        if let saved = storage?.load() {
+        if !fallback, let saved = storage?.load() {
             data = saved
             weeklySnapshot()
-        } else if let old = importVersion1() {
-            data = old
+        } else if let found = newestCopy() {
+            data = found.data
             saveNow()
-        } else if damaged, let backup = newestBackup() {
-            data = backup
-            saveNow()
-            storageNotice = "The progress database was damaged, so BandUp restored your latest weekly backup."
+            if found.file != ProgressStore.fallbackName, damaged || found.file != ProgressStore.version1Name {
+                storageNotice = "BandUp couldn't open its progress database, so it restored your latest saved copy."
+            }
+        } else if damaged {
+            storageNotice = "BandUp couldn't open its progress database and found no backup. If you exported one, restore it in Settings."
         }
     }
 
@@ -59,17 +64,41 @@ final class ProgressStore {
         return d
     }()
 
-    /// Version 1 kept everything in Documents/progress.json. The file is renamed after the import, not deleted.
-    private func importVersion1() -> ProgressData? {
-        let file = documents.appendingPathComponent("progress.json")
-        guard let raw = try? Data(contentsOf: file), let old = try? Self.decoder.decode(ProgressData.self, from: raw) else { return nil }
-        let kept = documents.appendingPathComponent("progress-version1.json")
-        if !FileManager.default.fileExists(atPath: kept.path) { try? FileManager.default.copyItem(at: file, to: kept) }
-        return old
+    /// Version 1 kept everything in this file. It stays where it is after the import.
+    private static let version1Name = "progress.json"
+    private static let fallbackName = "progress-fallback.json"
+
+    /// Used when the database is empty: on the first start of version 2, or after the database was lost.
+    /// Takes the most recently written copy, so an old version 1 file never replaces newer progress.
+    private func newestCopy() -> (data: ProgressData, file: String)? {
+        let fm = FileManager.default
+        var files: [URL] = [documents.appendingPathComponent(Self.version1Name), documents.appendingPathComponent(Self.fallbackName)]
+        let backups: [URL] = (try? fm.contentsOfDirectory(at: backupsURL, includingPropertiesForKeys: nil)) ?? []
+        files += backups.filter { $0.pathExtension == "json" }
+        let dated = files.compactMap { url -> (url: URL, written: Date)? in
+            guard let written = (try? fm.attributesOfItem(atPath: url.path))?[.modificationDate] as? Date else { return nil }
+            return (url, written)
+        }
+        for (url, _) in dated.sorted(by: { $0.written > $1.written }) {
+            guard let raw = try? Data(contentsOf: url), let found = try? Self.decodeCopy(raw) else { continue }
+            if url.lastPathComponent == Self.version1Name {
+                let kept = documents.appendingPathComponent("progress-version1.json")
+                if !fm.fileExists(atPath: kept.path) { try? fm.copyItem(at: url, to: kept) }
+            }
+            return (found, url.lastPathComponent)
+        }
+        return nil
     }
 
-    private func newestBackup() -> ProgressData? {
-        backupFiles().lazy.compactMap { try? Data(contentsOf: $0) }.compactMap { try? Self.decoder.decode(ProgressData.self, from: $0) }.first
+    /// Missing keys get defaults, so any JSON object would decode as empty progress. Every real copy has these two.
+    private struct CopyHeader: Decodable {
+        var version: Int
+        var settings: AppSettings
+    }
+
+    private static func decodeCopy(_ raw: Data) throws -> ProgressData {
+        _ = try decoder.decode(CopyHeader.self, from: raw)
+        return try decoder.decode(ProgressData.self, from: raw)
     }
 
     func update(_ change: (inout ProgressData) -> Void) {
@@ -96,9 +125,13 @@ final class ProgressStore {
         }
     }
 
+    /// Only the weekly copies (BandUp-yyyy-MM-dd.json). The user can keep other files in this folder.
     private func backupFiles() -> [URL] {
         ((try? FileManager.default.contentsOfDirectory(at: backupsURL, includingPropertiesForKeys: nil)) ?? [])
-            .filter { $0.pathExtension == "json" }
+            .filter { url in
+                let name = url.deletingPathExtension().lastPathComponent
+                return url.pathExtension == "json" && name.hasPrefix("BandUp-") && Day.date(String(name.dropFirst(7))) != nil
+            }
             .sorted { $0.lastPathComponent > $1.lastPathComponent }
     }
 
@@ -117,7 +150,7 @@ final class ProgressStore {
     func exportData() -> Data { (try? Self.encoder.encode(data)) ?? Data() }
 
     func importData(_ raw: Data) throws {
-        data = try Self.decoder.decode(ProgressData.self, from: raw)
+        data = try Self.decodeCopy(raw)
         saveNow()
     }
 
@@ -139,7 +172,9 @@ final class ProgressStore {
 
     func refreshReminders() {
         guard !demo else { return }
-        Reminders.reschedule(settings: data.settings, week: data.week, todayCompleted: today.completed, streakSafe: today.keepsStreak, streak: streak)
+        let day = today
+        let done = Set(todayBatches.filter { day.isBatchDone($0) }.map(\.index))
+        Reminders.reschedule(settings: data.settings, week: data.week, todayCompleted: day.completed, streakSafe: day.keepsStreak, streak: streak, doneToday: done)
     }
 
     // MARK: Plan
@@ -177,6 +212,7 @@ final class ProgressStore {
         update { d in
             d.week = week
             var day = d.days[key] ?? DayRecord()
+            let kept = day.keepsStreak
             var doneKinds = day.plan.filter { day.done.contains($0.id) }.map(\.kind)
             let steps = week.day(key)?.steps ?? []
             day.plan = steps
@@ -186,14 +222,37 @@ final class ProgressStore {
                 return step.id
             }
             day.completed = !steps.isEmpty && day.done.count == steps.count
+            // A finished batch can be split up in the new plan. Today still counts for the streak.
+            if kept && !day.keepsStreak { day.completed = true }
             d.days[key] = day
         }
         refreshReminders()
     }
 
-    func addTime(_ seconds: Int) {
-        guard seconds > 0 else { return }
-        update { $0.days[Day.key(Date()), default: DayRecord()].seconds += min(seconds, 3 * 3600) }
+    /// `onScreen`: the seconds were counted by the clock while a screen was open, so time away from the app is taken out.
+    func addTime(_ seconds: Int, onScreen: Bool = true) {
+        let counted = onScreen ? seconds - secondsAway(last: seconds) : seconds
+        guard counted > 0 else { return }
+        update { $0.days[Day.key(Date()), default: DayRecord()].seconds += min(counted, 3 * 3600) }
+    }
+
+    func leftApp(at date: Date = Date()) { if leftAt == nil { leftAt = date } }
+
+    func returnedToApp(at date: Date = Date()) {
+        if let start = leftAt, start < date {
+            away.append(DateInterval(start: start, end: date))
+            if away.count > 50 { away.removeFirst() }
+        }
+        leftAt = nil
+    }
+
+    private func secondsAway(last seconds: Int) -> Int {
+        guard seconds > 0 else { return 0 }
+        let now = Date()
+        let window = DateInterval(start: now.addingTimeInterval(-Double(seconds)), end: now)
+        var gaps = away
+        if let start = leftAt, start < now { gaps.append(DateInterval(start: start, end: now)) }
+        return Int(gaps.reduce(0) { $0 + (window.intersection(with: $1)?.duration ?? 0) })
     }
 
     /// Marks a step of today's plan as done: the exact item if it is planned, otherwise the next open step of that kind.
@@ -202,6 +261,8 @@ final class ProgressStore {
         let before = today.batchesDone
         update { d in
             var day = d.days[key] ?? DayRecord()
+            // Just after midnight the new day may not have its plan yet.
+            if day.plan.isEmpty { day.plan = d.week?.day(key)?.steps ?? [] }
             let open = day.plan.filter { $0.kind == kind && !day.done.contains($0.id) }
             if let step = open.first(where: { itemId != nil && $0.itemId == itemId }) ?? open.first { day.done.append(step.id) }
             if !day.plan.isEmpty, day.plan.allSatisfy({ day.done.contains($0.id) }) { day.completed = true }
@@ -247,7 +308,8 @@ final class ProgressStore {
     func recordAttempt(set: QuestionSet, skill: Skill, mode: PracticeMode, answers: [String: String], seconds: Int) -> Attempt {
         let result = Scorer.score(set: set, answers: answers)
         let attempt = Attempt(id: UUID(), date: Date(), skill: skill, itemId: set.id, itemTitle: set.title, mode: mode,
-                              correct: result.correct, total: result.total, seconds: seconds, byKind: result.byKind,
+                              correct: result.correct, total: result.total,
+                              seconds: mode == .practice ? seconds - secondsAway(last: seconds) : seconds, byKind: result.byKind,
                               answers: answers, topic: set.topicName)
         let missed = result.missed.map {
             Mistake(id: UUID(), date: Date(), skill: skill, itemId: set.id, questionId: $0.question.id,
@@ -296,15 +358,31 @@ final class ProgressStore {
 
     func revisions(_ taskId: String) -> [WritingRevision] { data.revisions.filter { $0.taskId == taskId }.sorted { $0.date > $1.date } }
 
+    // AI marking and transcripts can finish on an older copy, so results that copy doesn't have yet are kept.
+
     func save(_ revision: WritingRevision) {
         update { d in
-            if let i = d.revisions.firstIndex(where: { $0.id == revision.id }) { d.revisions[i] = revision } else { d.revisions.append(revision) }
+            guard let i = d.revisions.firstIndex(where: { $0.id == revision.id }) else { d.revisions.append(revision); return }
+            var new = revision
+            let old = d.revisions[i]
+            if new.selfBands.isEmpty { new.selfBands = old.selfBands }
+            if new.feedback == nil { new.feedback = old.feedback }
+            d.revisions[i] = new
         }
     }
 
     func save(_ log: SpeakingLog) {
         update { d in
-            if let i = d.speakingLogs.firstIndex(where: { $0.id == log.id }) { d.speakingLogs[i] = log } else { d.speakingLogs.append(log) }
+            guard let i = d.speakingLogs.firstIndex(where: { $0.id == log.id }) else { d.speakingLogs.append(log); return }
+            var new = log
+            let old = d.speakingLogs[i]
+            if new.selfBands.isEmpty { new.selfBands = old.selfBands }
+            if new.feedback == nil { new.feedback = old.feedback }
+            for j in new.answers.indices where new.answers[j].transcript == nil {
+                guard let file = new.answers[j].file else { continue }
+                new.answers[j].transcript = old.answers.first { $0.file == file }?.transcript
+            }
+            d.speakingLogs[i] = new
         }
     }
 
@@ -418,10 +496,12 @@ final class ProgressStore {
         }
     }
 
-    /// A wrong quiz answer brings a learned word back today.
+    /// A wrong quiz answer puts the word in today's review, also if it was never studied.
     func bringBack(_ id: String) {
         update { d in
-            if var c = d.cards[id] { c.due = min(c.due, Date()); d.cards[id] = c }
+            var c = d.cards[id] ?? CardState(due: Date())
+            c.due = min(c.due, Date())
+            d.cards[id] = c
         }
     }
 

@@ -2,17 +2,25 @@ import Foundation
 
 /// Calendar helpers. Shared with the widget.
 enum Day {
-    private static let formatter: DateFormatter = {
-        let f = DateFormatter()
-        f.calendar = Calendar(identifier: .gregorian)
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.timeZone = .current
-        f.dateFormat = "yyyy-MM-dd"
-        return f
-    }()
+    /// Always Gregorian, whatever calendar the iPhone shows. Made on each use, so it follows a time zone change.
+    static var calendar: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = .current
+        return c
+    }
 
-    static func key(_ date: Date) -> String { formatter.string(from: date) }
-    static func date(_ key: String) -> Date? { formatter.date(from: key) }
+    /// yyyy-MM-dd
+    static func key(_ date: Date) -> String {
+        let c = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
+    static func date(_ key: String) -> Date? {
+        let parts = key.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3, let date = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])),
+              self.key(date) == key else { return nil }
+        return date
+    }
 
     static func start(byAdding days: Int, to date: Date) -> Date {
         let start = Calendar.current.startOfDay(for: date)

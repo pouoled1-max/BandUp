@@ -5,6 +5,9 @@ import Speech
 /// Records Speaking answers to m4a files in Documents/Recordings (visible in the Files app).
 @Observable
 final class Recorder {
+    /// True while any recorder is running. Playback must leave the audio session alone then.
+    static private(set) var isCapturing = false
+
     private(set) var isRecording = false
     private(set) var elapsed: TimeInterval = 0
     private(set) var lastURL: URL?
@@ -68,6 +71,7 @@ final class Recorder {
         elapsed = 0
         startedAt = Date()
         isRecording = true
+        Self.isCapturing = true
         timer = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
             guard let self, let startedAt = self.startedAt else { return }
             self.elapsed = Date().timeIntervalSince(startedAt)
@@ -86,7 +90,10 @@ final class Recorder {
         r.stop()
         recorder = nil
         isRecording = false
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        Self.isCapturing = false
+        if !SpeechPlayer.shared.isPlaying {
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }
         return r.url
     }
 }
@@ -124,6 +131,9 @@ final class Take: Identifiable {
 /// Plays back a recording.
 @Observable
 final class ClipPlayer {
+    /// The clip that is playing now, so speech doesn't start on top of it.
+    static private(set) weak var active: ClipPlayer?
+
     private(set) var playingURL: URL?
     @ObservationIgnored private var player: AVAudioPlayer?
     @ObservationIgnored private var timer: Timer?
@@ -139,6 +149,7 @@ final class ClipPlayer {
         p.play()
         player = p
         playingURL = url
+        Self.active = self
         timer = Timer.scheduledTimer(withTimeInterval: 0.3, repeats: true) { [weak self] _ in
             guard let self, let p = self.player else { return }
             if !p.isPlaying { self.stop() }
@@ -171,15 +182,18 @@ final class Transcriber {
         }
         recognizer = rec
         let request = SFSpeechURLRecognitionRequest(url: url)
-        request.shouldReportPartialResults = false
+        // Partial results are needed because iOS can start again from an empty text after a pause.
+        request.shouldReportPartialResults = true
         request.addsPunctuation = true
         if rec.supportsOnDeviceRecognition { request.requiresOnDeviceRecognition = true }
         var finished = false
+        var joiner = TranscriptJoiner()
         task = rec.recognitionTask(with: request) { result, error in
             guard !finished else { return }
-            if let result, result.isFinal {
+            if let result { joiner.add(result.bestTranscription.formattedString, endsUtterance: result.speechRecognitionMetadata != nil) }
+            let text = joiner.text
+            if result?.isFinal == true || (error != nil && !text.isEmpty) {
                 finished = true
-                let text = result.bestTranscription.formattedString
                 DispatchQueue.main.async { completion(.success(text)) }
             } else if let error {
                 finished = true
@@ -191,5 +205,48 @@ final class Transcriber {
     func cancel() {
         task?.cancel()
         task = nil
+    }
+}
+
+/// Puts a whole answer together from recognition results.
+/// Some iOS versions keep one growing text, others drop everything said before a pause and start again.
+struct TranscriptJoiner {
+    private var finished: [String] = []
+    private var current = ""
+    private var closed = false
+
+    var text: String { (finished + [current]).filter { !$0.isEmpty }.joined(separator: " ") }
+
+    /// `endsUtterance`: the recognizer marked this result as the end of a stretch of speech.
+    mutating func add(_ raw: String, endsUtterance: Bool) {
+        let new = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !new.isEmpty else { return }
+        if !finished.isEmpty, Self.extends(finished.joined(separator: " "), new) {
+            // The final result can hold the full text after all.
+            finished = []
+        } else if startsAgain(new) {
+            finished.append(current)
+        }
+        current = new
+        closed = endsUtterance
+    }
+
+    private func startsAgain(_ new: String) -> Bool {
+        if closed { return !Self.extends(current, new) }
+        // Without a mark, only a clear break counts: partial results also change a word here and there.
+        let a = Self.words(current), b = Self.words(new)
+        guard a.count >= 4 else { return false }
+        return b.count * 2 <= a.count || !zip(a.prefix(3), b.prefix(3)).contains { $0 == $1 }
+    }
+
+    /// `new` begins with (nearly) all the words of `old`.
+    private static func extends(_ old: String, _ new: String) -> Bool {
+        let a = words(old)
+        let same = zip(a, words(new)).filter { $0 == $1 }.count
+        return Double(same) >= Double(a.count) * 0.8
+    }
+
+    private static func words(_ s: String) -> [String] {
+        s.lowercased().split(whereSeparator: { !$0.isLetter && !$0.isNumber && $0 != "'" }).map(String.init)
     }
 }

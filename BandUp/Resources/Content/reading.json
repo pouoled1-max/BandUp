@@ -565,11 +565,11 @@
    },
    {
     "label": null,
-    "text": "One approach was to build a robot. In the late 1980s and early 1990s, researchers in Denmark and Germany constructed a small mechanical bee that could be moved through the hive to imitate a waggle dance. Because the robot carried no scent from any real flower, any bees that flew in the direction it indicated must have been responding to the dance itself. The results were encouraging: some bees did search in the indicated direction and at roughly the indicated distance. However, the robot recruited far fewer bees than a living dancer, and sceptics remained unconvinced."
+    "text": "One approach was to build a robot. In the late 1980s and early 1990s, researchers in Denmark and Germany constructed a small mechanical bee that could be moved through the hive to imitate a waggle dance. The robot had never visited the food, so its smell could give no clue about where the food was, and any bees that flew in the direction it indicated must have been responding to the dance itself. The results were encouraging: some bees did search in the indicated direction and at roughly the indicated distance. However, the robot recruited far fewer bees than a living dancer, and sceptics remained unconvinced."
    },
    {
     "label": null,
-    "text": "The decisive evidence came from tracking real bees in flight. In 2005, a team of British and German scientists used harmonic radar, a technique in which a tiny transponder weighing a few milligrams is attached to a bee's back, allowing its route to be recorded over hundreds of metres. The researchers captured bees that had followed a dance and moved them a short distance from the hive before releasing them. If the recruits had been relying on smell, they should have searched around the release point. Instead, they flew in the direction and for roughly the distance that the dance had indicated, as though they were still starting from the hive, and then began searching when they reached the expected location."
+    "text": "The decisive evidence came from tracking real bees in flight. In 2005, a team of British and German scientists used harmonic radar, a technique in which a tiny transponder weighing only milligrams is attached to a bee's back, allowing its route to be recorded over hundreds of metres. The researchers captured bees that had followed a dance and moved them a short distance from the hive before releasing them. If the recruits had been relying on smell, they should have searched around the release point. Instead, they flew in the direction and for roughly the distance that the dance had indicated, as though they were still starting from the hive, and then began searching when they reached the expected location."
    },
    {
     "label": null,
@@ -639,7 +639,7 @@
        "NOT GIVEN"
       ],
       "explanation": "The writer describes the transponder's weight but says nothing about whether it affected flight.",
-      "evidence": "a tiny transponder weighing a few milligrams is attached to a bee's back"
+      "evidence": "a tiny transponder weighing only milligrams is attached to a bee's back"
      },
      {
       "id": "r3-q31",
@@ -704,7 +704,7 @@
        },
        {
         "key": "C",
-        "text": "to remove the influence of flower scent"
+        "text": "to make sure that scent could not guide the bees"
        },
        {
         "key": "D",
@@ -714,8 +714,8 @@
       "answers": [
        "C"
       ],
-      "explanation": "'Because the robot carried no scent from any real flower', any response had to come from the dance itself.",
-      "evidence": "Because the robot carried no scent from any real flower"
+      "explanation": "The robot's smell 'could give no clue about where the food was', so any response had to come from the dance itself.",
+      "evidence": "its smell could give no clue about where the food was"
      },
      {
       "id": "r3-q34",
@@ -829,14 +829,14 @@
      {
       "id": "r3-q40",
       "number": 40,
-      "prompt": "The transponder fixed to each bee weighs only a few ______.",
+      "prompt": "The weight of the transponder fixed to each bee is measured in ______.",
       "options": null,
       "answers": [
        "milligrams",
        "mg"
       ],
-      "explanation": "It is 'a tiny transponder weighing a few milligrams'.",
-      "evidence": "a tiny transponder weighing a few milligrams"
+      "explanation": "It is 'a tiny transponder weighing only milligrams'.",
+      "evidence": "a tiny transponder weighing only milligrams"
      }
     ]
    }
@@ -960,12 +960,12 @@
      {
       "id": "r4-q6",
       "number": 6,
-      "prompt": "The falaj in Oman is older than the qanats of Iran.",
+      "prompt": "The falaj channels in Oman are longer than the qanats of Iran.",
       "options": null,
       "answers": [
        "NOT GIVEN"
       ],
-      "explanation": "They share a basic design, but their ages are not compared.",
+      "explanation": "They share a basic design, but their lengths are not compared.",
       "evidence": "falaj in Oman, khettara in Morocco and foggara in Algeria"
      }
     ]

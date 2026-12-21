@@ -37,6 +37,9 @@ final class SpeechPlayer {
     @ObservationIgnored private var playingSince: Date?
     @ObservationIgnored private var playedSeconds: Double = 0
     @ObservationIgnored private var resumeAfterInterruption = false
+    /// A phone call or another app cut the speech off, so the line has to be spoken again.
+    @ObservationIgnored private var needsRestart = false
+    @ObservationIgnored private var silencedAt = Date.distantPast
     /// Silent loop that keeps the app's audio alive during long pauses (screen locked, between questions).
     @ObservationIgnored private var keepAlive: AVAudioPlayer?
 
@@ -65,8 +68,15 @@ final class SpeechPlayer {
 
     func play(from start: Int? = nil) {
         guard !segments.isEmpty else { return }
+        if start == nil {
+            if state == .playing { return }
+            // Test mode plays once.
+            if state == .finished && controlsLocked { return }
+        }
+        resumeAfterInterruption = false
+        ClipPlayer.active?.stop()
         activatePlaybackSession()
-        if state == .paused, start == nil {
+        if state == .paused, start == nil, !needsRestart {
             synth.continueSpeaking()
             startKeepAlive()
             state = .playing
@@ -77,18 +87,20 @@ final class SpeechPlayer {
         let begin = start ?? ((state == .finished) ? 0 : index)
         guard segments.indices.contains(begin) else { return }
 
-        let wasBusy = synth.isSpeaking || synth.isPaused
-        if wasBusy { synth.stopSpeaking(at: .immediate) }
+        needsRestart = false
+        silence()
         generation += 1
         let gen = generation
         index = begin
         state = .playing
         startKeepAlive()
+        accumulate()
         playingSince = Date()
         updateNowPlaying()
 
         let enqueue = { [weak self] in
             guard let self, gen == self.generation else { return }
+            guard self.state == .playing else { self.needsRestart = true; return }
             self.map.removeAll()
             self.queued.removeAll()
             for k in begin..<self.segments.count {
@@ -99,8 +111,9 @@ final class SpeechPlayer {
             }
         }
         // Speaking straight after stopSpeaking can be dropped by the synthesizer; give it a moment.
-        if wasBusy {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: enqueue)
+        let wait = min(0.15, 0.15 - Date().timeIntervalSince(silencedAt))
+        if wait > 0 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + wait, execute: enqueue)
         } else {
             enqueue()
         }
@@ -108,7 +121,7 @@ final class SpeechPlayer {
 
     func pause() {
         guard state == .playing else { return }
-        synth.pauseSpeaking(at: .word)
+        synth.pauseSpeaking(at: .immediate)
         keepAlive?.pause()
         accumulate()
         state = .paused
@@ -129,7 +142,9 @@ final class SpeechPlayer {
 
     func stop() {
         generation += 1
-        synth.stopSpeaking(at: .immediate)
+        resumeAfterInterruption = false
+        needsRestart = false
+        silence()
         keepAlive?.stop()
         accumulate()
         if state != .idle { state = .idle }
@@ -147,13 +162,20 @@ final class SpeechPlayer {
         return s
     }
 
-    /// Speaks one short line right away (questions, word pronunciation). Does not touch the playlist.
+    /// Speaks one short line right away (questions, word pronunciation), at normal speed. Replaces the playlist.
     func speakNow(_ text: String, voice: String = "gb-f") {
+        rate = 1.0
         load([SpeechSegment(text: text, voice: voice, pause: 0, label: text)], title: "BandUp")
         play()
     }
 
     // MARK: Internals
+
+    private func silence() {
+        guard synth.isSpeaking || synth.isPaused else { return }
+        synth.stopSpeaking(at: .immediate)
+        silencedAt = Date()
+    }
 
     private func accumulate() {
         if let since = playingSince {
@@ -182,10 +204,11 @@ final class SpeechPlayer {
     fileprivate func didFinish(_ u: AVSpeechUtterance) {
         guard let k = map[ObjectIdentifier(u)], k == segments.count - 1 else { return }
         accumulate()
-        keepAlive?.stop()
         state = .finished
         updateNowPlaying()
         onFinish?()
+        // The next round may be playing by now. A gap in the audio would let iOS suspend the app behind the lock screen.
+        if state == .finished { keepAlive?.stop() }
     }
 
     private func startKeepAlive() {
@@ -216,6 +239,8 @@ final class SpeechPlayer {
     }
 
     private func activatePlaybackSession() {
+        // Changing the category would cut off a running recording. Its session can play too.
+        guard !Recorder.isCapturing else { return }
         let s = AVAudioSession.sharedInstance()
         try? s.setCategory(.playback, mode: .spokenAudio, options: [])
         try? s.setActive(true)
@@ -238,7 +263,7 @@ final class SpeechPlayer {
     private func setupRemoteCommands() {
         let c = MPRemoteCommandCenter.shared()
         c.playCommand.addTarget { [weak self] _ in
-            guard let self, !self.segments.isEmpty else { return .noActionableNowPlayingItem }
+            guard let self, self.state != .idle else { return .noActionableNowPlayingItem }
             self.play()
             return .success
         }
@@ -248,18 +273,18 @@ final class SpeechPlayer {
             return .success
         }
         c.togglePlayPauseCommand.addTarget { [weak self] _ in
-            guard let self else { return .commandFailed }
+            guard let self, self.state != .idle else { return .noActionableNowPlayingItem }
             if self.isPlaying && self.controlsLocked { return .commandFailed }
             self.toggle()
             return .success
         }
         c.nextTrackCommand.addTarget { [weak self] _ in
-            guard let self, !self.controlsLocked else { return .commandFailed }
+            guard let self, !self.controlsLocked, self.state != .idle else { return .commandFailed }
             self.next()
             return .success
         }
         c.previousTrackCommand.addTarget { [weak self] _ in
-            guard let self, !self.controlsLocked else { return .commandFailed }
+            guard let self, !self.controlsLocked, self.state != .idle else { return .commandFailed }
             self.previous()
             return .success
         }
@@ -276,15 +301,15 @@ final class SpeechPlayer {
                   let type = AVAudioSession.InterruptionType(rawValue: raw) else { return }
             if type == .began {
                 if self.state == .playing {
-                    self.resumeAfterInterruption = true
                     self.pause()
+                    self.resumeAfterInterruption = true
                 }
+                if self.state == .paused { self.needsRestart = true }
             } else {
                 let optRaw = info[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
-                if self.resumeAfterInterruption, AVAudioSession.InterruptionOptions(rawValue: optRaw).contains(.shouldResume) {
-                    self.play()
-                }
+                let resume = self.resumeAfterInterruption && AVAudioSession.InterruptionOptions(rawValue: optRaw).contains(.shouldResume)
                 self.resumeAfterInterruption = false
+                if resume { self.play() }
             }
         }
         center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in

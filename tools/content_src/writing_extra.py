@@ -7,7 +7,7 @@ Overall, the time devoted to social media rose sharply, while television viewing
 
 In 2010, television was clearly dominant at 150 minutes a day, more than three times the figure for social media (45 minutes). Over the following years the two trends moved in opposite directions. Social media use passed television between 2016 and 2019, when it reached 120 minutes, and then grew more slowly to 140 minutes in 2025. By that year, television had dropped to only 72 minutes.
 
-The other two activities took up far less time. Exercise almost doubled, from 20 to 37 minutes, and overtook reading in the second half of the period. Reading fell slightly from 32 minutes to a low of 25 in 2019 before recovering to 28 minutes.""",
+The other two activities took up far less time. Exercise almost doubled, from 20 to 37 minutes, and overtook reading shortly after 2016. Reading fell slightly from 32 minutes to a low of 25 in 2019 before recovering to 28 minutes.""",
 "w1-energy": """The two pie charts compare the sources of electricity used in one country in 2000 and 2025.
 
 Overall, coal lost its position as the main source, while the share of wind and solar power grew dramatically. Natural gas became the largest single source, and the contributions of nuclear and hydroelectric power remained almost unchanged.
@@ -23,7 +23,7 @@ In 2016, the Science Museum received 820,000 visitors, followed by the Art Galle
 
 Four years later, numbers had fallen by more than half at every museum. The Science Museum, for example, dropped to 310,000, and the Maritime Museum to only 90,000.
 
-By 2024, attendance had recovered strongly. Four of the museums passed their 2016 figures, with the Science Museum reaching 910,000. The largest increase was at the Children's Museum, where numbers rose to 590,000, which was almost 50% higher than in 2016 and enough to overtake the History Museum. The latter was the only one still below its earlier level, at 480,000.""",
+By 2024, attendance had recovered strongly. Four of the museums passed their 2016 figures, with the Science Museum reaching 910,000. Compared with 2016, the largest increase was at the Children's Museum, where numbers rose by almost 50% to 590,000, enough to overtake the History Museum. The latter was the only one still below its earlier level, at 480,000.""",
 "w2-alone": """In many parts of the world, the number of people who live by themselves has risen steadily. This essay will examine the main causes of this trend and argue that, although it brings some risks, it is largely a positive development.
 
 There are several reasons why living alone has become more common. The most important is financial independence. As more people, and particularly more women, have careers of their own, fewer need to share a home for economic reasons. In addition, people tend to marry later than previous generations did, so many spend their twenties and thirties in their own flat. Finally, longer life expectancy means that a growing number of older people continue to live at home after losing a husband or wife.
@@ -132,7 +132,7 @@ Finally, the finished bottles are filled and delivered to shops. Once they have 
  "maps": ["village_before", "village_after"],
  "model": """The two maps show how the village of Norbury has developed between 1995 and the present day.
 
-Overall, Norbury has changed from a small farming community into a much larger residential area. Most of the farmland has been built on, new facilities have appeared, and the transport links have improved. The river, the main road and the school are the only features that have stayed the same.
+Overall, Norbury has changed from a small farming community into a much larger residential area. The farmland has been built on, and several new facilities, such as a park and a sports centre, have appeared. The river, the main road and the school are the only features that have stayed the same.
 
 In 1995, there was a large area of farmland in the north-east of the village, and a wood stood in the north-west, beside the river. South of the main road there were only a few houses, next to a school and a small shop.
 
@@ -170,11 +170,11 @@ MAPS = {
 "village_before": {"title": "Norbury in 1995", "height": 84, "compass": True, "markers": [],
   "summary": "River along the west side. A wood in the north-west and farmland in the north-east. A main road runs from west to east through the middle. South of the road, from west to east: houses, a school, a shop and a field.",
   "shapes": [shape("grass", 0, 0, 100, 84), shape("water", 2, 0, 9, 84, "River"), shape("trees", 15, 4, 28, 32, "Wood"), shape("field", 48, 4, 48, 32, "Farmland"),
-             shape("road", 0, 40, 100, 8, "Main road"), shape("building", 15, 54, 20, 14, "Houses"), shape("building", 40, 54, 18, 14, "School"), shape("building", 62, 54, 12, 11, "Shop"), shape("field", 78, 54, 18, 26, "Field")]},
+             shape("road", 0, 40, 100, 8, "Main road"), shape("building", 15, 54, 20, 14, "Houses"), shape("building", 38, 54, 17, 14, "School"), shape("building", 62, 54, 12, 11, "Shop"), shape("field", 78, 54, 18, 26, "Field")]},
 "village_after": {"title": "Norbury today", "height": 84, "compass": True, "markers": [],
   "summary": "River along the west side, now with a footbridge. A park in the north-west with a car park south of it, and a housing estate in the north-east. The main road is unchanged. South of the road, from west to east: flats, the school, a supermarket and a sports centre.",
   "shapes": [shape("grass", 0, 0, 100, 84), shape("water", 2, 0, 9, 84, "River"), shape("path", 0, 14, 15, 5, "Footbridge"), shape("trees", 15, 4, 28, 20, "Park"), shape("paved", 15, 26, 28, 10, "Car park"),
-             shape("building", 48, 4, 48, 32, "Housing estate"), shape("road", 0, 40, 100, 8, "Main road"), shape("building", 15, 54, 20, 18, "Flats"), shape("building", 38, 54, 16, 14, "School"),
+             shape("building", 48, 4, 48, 32, "Housing estate"), shape("road", 0, 40, 100, 8, "Main road"), shape("building", 15, 54, 20, 18, "Flats"), shape("building", 38, 54, 17, 14, "School"),
              shape("building", 57, 54, 20, 18, "Supermarket"), shape("building", 80, 54, 17, 26, "Sports centre")]},
 "lib_now": {"title": "College library now", "height": 78, "compass": True, "markers": [],
   "summary": "Entrance in the middle of the south wall with a reception desk in front of it. Bookshelves fill the whole west side. A reading room is in the north-east, a staff office in the south-east and a newspaper area in the centre.",

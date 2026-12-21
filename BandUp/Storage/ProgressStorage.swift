@@ -78,40 +78,57 @@ final class SwiftDataStorage: ProgressStorage {
     }
 
     /// Opens the database. A damaged file is set aside (never deleted) and a new one is started.
-    static func open() -> (storage: SwiftDataStorage?, wasDamaged: Bool) {
-        if let s = try? SwiftDataStorage(url: defaultURL) { return (s, false) }
-        let folder = defaultURL.deletingLastPathComponent()
+    static func open(_ url: URL = defaultURL) -> (storage: SwiftDataStorage?, wasDamaged: Bool) {
+        if let s = readable(url) { return (s, false) }
+        let folder = url.deletingLastPathComponent()
         let aside = folder.deletingLastPathComponent().appendingPathComponent("Database-damaged-\(Int(Date().timeIntervalSince1970))")
         try? FileManager.default.moveItem(at: folder, to: aside)
-        return (try? SwiftDataStorage(url: defaultURL), true)
+        return (readable(url), true)
     }
+
+    /// Opening can work while reading fails, and that must not look like an empty database.
+    private static func readable(_ url: URL) -> SwiftDataStorage? {
+        do {
+            let s = try SwiftDataStorage(url: url)
+            s.preloaded = try s.read()
+            return s
+        } catch {
+            return nil
+        }
+    }
+
+    private var preloaded: ProgressData?
 
     private enum StateKey: String, CaseIterable { case settings, week, baseline, highlights, lastExport, lastUsedItems }
 
     func load() -> ProgressData? {
-        do {
-            let s = try state.load(context)
-            guard let raw = s[StateKey.settings.rawValue], let settings = Blob.decode(AppSettings.self, raw) else { return nil }
-            var d = ProgressData()
-            d.settings = settings
-            d.week = s[StateKey.week.rawValue].flatMap { Blob.decode(WeekPlan.self, $0) }
-            d.baseline = s[StateKey.baseline.rawValue].flatMap { Blob.decode([String: Double].self, $0) } ?? [:]
-            d.highlights = s[StateKey.highlights.rawValue].flatMap { Blob.decode([String: [[Int]]].self, $0) } ?? [:]
-            d.lastUsedItems = s[StateKey.lastUsedItems.rawValue].flatMap { Blob.decode([String: Date].self, $0) } ?? [:]
-            d.lastExport = s[StateKey.lastExport.rawValue].flatMap { Blob.decode([Date].self, $0)?.first }
-            d.attempts = try attempts.load(context).values.sorted { $0.date < $1.date }
-            d.mistakes = try mistakes.load(context).values.sorted { $0.date < $1.date }
-            d.manualScores = try bands.load(context).values.sorted { $0.date < $1.date }
-            d.drafts = try drafts.load(context)
-            d.revisions = try revisions.load(context).values.sorted { $0.date < $1.date }
-            d.speakingLogs = try speaking.load(context).values.sorted { $0.date < $1.date }
-            d.cards = try cards.load(context)
-            d.customWords = try words.load(context).values.sorted { $0.added < $1.added }
-            d.days = try days.load(context)
+        if let d = preloaded {
+            preloaded = nil
             return d
-        } catch {
-            return nil
         }
+        return try? read()
+    }
+
+    private func read() throws -> ProgressData? {
+        let s = try state.load(context)
+        guard let raw = s[StateKey.settings.rawValue] else { return nil }
+        var d = ProgressData()
+        d.settings = Blob.decode(AppSettings.self, raw) ?? AppSettings()
+        d.week = s[StateKey.week.rawValue].flatMap { Blob.decode(WeekPlan.self, $0) }
+        d.baseline = s[StateKey.baseline.rawValue].flatMap { Blob.decode([String: Double].self, $0) } ?? [:]
+        d.highlights = s[StateKey.highlights.rawValue].flatMap { Blob.decode([String: [[Int]]].self, $0) } ?? [:]
+        d.lastUsedItems = s[StateKey.lastUsedItems.rawValue].flatMap { Blob.decode([String: Date].self, $0) } ?? [:]
+        d.lastExport = s[StateKey.lastExport.rawValue].flatMap { Blob.decode([Date].self, $0)?.first }
+        d.attempts = try attempts.load(context).values.sorted { $0.date < $1.date }
+        d.mistakes = try mistakes.load(context).values.sorted { $0.date < $1.date }
+        d.manualScores = try bands.load(context).values.sorted { $0.date < $1.date }
+        d.drafts = try drafts.load(context)
+        d.revisions = try revisions.load(context).values.sorted { $0.date < $1.date }
+        d.speakingLogs = try speaking.load(context).values.sorted { $0.date < $1.date }
+        d.cards = try cards.load(context)
+        d.customWords = try words.load(context).values.sorted { $0.added < $1.added }
+        d.days = try days.load(context)
+        return d
     }
 
     func save(_ d: ProgressData) throws {

@@ -9,10 +9,13 @@ struct SettingsView: View {
     @Environment(ProgressStore.self) private var progress
 
     @State private var exporting = false
+    @State private var backup: BackupDocument?
     @State private var importing = false
     @State private var importError: String?
     @State private var importDone = false
-    @State private var voicesVersion = 0
+    @State private var pendingBackup: Data?
+    @State private var confirmRestore = false
+    @State private var voiceQuality: [String: String] = [:]
     @State private var showSetup = false
 
     var body: some View {
@@ -49,7 +52,7 @@ struct SettingsView: View {
                 bandPicker("Minimum I need", \.requiredBand)
                 Toggle("Exam date", isOn: planned(\.hasExamDate))
                 if progress.settings.hasExamDate {
-                    DatePicker("Date", selection: planned(\.examDate), displayedComponents: .date)
+                    DatePicker("Date", selection: planned(\.examDate), in: Calendar.current.startOfDay(for: Date())..., displayedComponents: .date)
                 }
                 Button("Do the placement check again") { showSetup = true }
             }
@@ -67,29 +70,33 @@ struct SettingsView: View {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(accent.name)
-                            Text(qualityText(accent.language)).font(.caption).foregroundStyle(Theme.soft)
+                            Text(voiceQuality[accent.language] ?? " ").font(.caption).foregroundStyle(Theme.soft)
                         }
                         Spacer()
                         Button("Test") {
                             SpeechPlayer.shared.speakNow("Good morning. Could you tell me your full name, please?", voice: "\(accent.id)-f")
                         }
                         .buttonStyle(.bordered)
+                        .accessibilityLabel("Test the \(accent.name) voice")
                     }
-                    .id("\(accent.id)-\(voicesVersion)")
                 }
-                Button("I downloaded new voices") {
+                Button("Check for new voices") {
                     VoiceLibrary.shared.reset()
-                    voicesVersion += 1
+                    loadVoiceQuality()
                 }
             } header: {
                 Text("Voices")
             } footer: {
-                Text("For natural Listening audio, download Enhanced or Premium English voices: Settings › Accessibility › Spoken Content › Voices › English (UK, Australia, US, Ireland). BandUp uses the best voice you have.")
+                Text("For natural Listening audio, download Enhanced or Premium English voices: \(VoiceSettings.path) › English (UK, Australia, US, Ireland). BandUp uses the best voice you have.")
             }
 
             Section {
-                Button("Export backup file") { exporting = true }
-                Button("Restore from backup file") { importing = true }
+                Button("Export backup file") {
+                    backup = BackupDocument(data: progress.exportData())
+                    exporting = true
+                }
+                Button("Restore from backup file") { importDone = false; importing = true }
+                if importDone { Label("Backup restored", systemImage: "checkmark.circle.fill").foregroundStyle(Theme.good) }
                 if let last = progress.data.lastExport {
                     LabeledContent("Last export", value: last.formatted(date: .abbreviated, time: .shortened))
                 }
@@ -102,7 +109,7 @@ struct SettingsView: View {
             Section("About") {
                 LabeledContent("Version", value: "\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0") (build \(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"))")
                 LabeledContent("Reading passages", value: "\(content.reading.count)")
-                LabeledContent("Listening parts", value: "\(content.listening.count)")
+                LabeledContent("Listening recordings", value: "\(content.listening.count)")
                 LabeledContent("Writing tasks", value: "\(content.writing.count)")
                 LabeledContent("Speaking sets", value: "\(content.speaking.part1.count + content.speaking.part2.count)")
                 LabeledContent("Words", value: "\(content.vocab.count)")
@@ -111,32 +118,58 @@ struct SettingsView: View {
         }
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
-        .fullScreenCover(isPresented: $showSetup) { SetupView { showSetup = false } }
-        .fileExporter(isPresented: $exporting, document: BackupDocument(data: progress.exportData()),
+        .onAppear(perform: loadVoiceQuality)
+        .fullScreenCover(isPresented: $showSetup) { SetupView(onDone: { showSetup = false }, onCancel: { showSetup = false }) }
+        .fileExporter(isPresented: $exporting, document: backup,
                       contentType: .json, defaultFilename: "BandUp-backup-\(Day.key(Date()))") { result in
-            if case .success = result { progress.markExported() }
+            switch result {
+            case .success: progress.markExported()
+            case .failure(let error): importError = "The backup wasn't exported. \(error.localizedDescription)"
+            }
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
             switch result {
             case .success(let url):
                 let access = url.startAccessingSecurityScopedResource()
                 defer { if access { url.stopAccessingSecurityScopedResource() } }
-                do {
-                    let raw = try Data(contentsOf: url)
-                    try progress.importData(raw)
-                    progress.ensurePlan(content.catalog)
-                    importDone = true
-                } catch {
-                    importError = "This file isn't a BandUp backup."
+                if let raw = try? Data(contentsOf: url), Self.isBackup(raw) {
+                    pendingBackup = raw
+                    confirmRestore = true
+                } else {
+                    importError = "This file isn't a BandUp backup. Choose a file whose name starts with BandUp."
                 }
             case .failure(let error):
                 importError = error.localizedDescription
             }
         }
-        .alert("Backup restored", isPresented: $importDone) { Button("OK", role: .cancel) {} }
-        .alert("Couldn't restore", isPresented: Binding(get: { importError != nil }, set: { if !$0 { importError = nil } })) {
+        .alert("Replace your progress?", isPresented: $confirmRestore, presenting: pendingBackup) { raw in
+            Button("Replace", role: .destructive) { restore(raw) }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
+            Text("Everything in BandUp now is replaced by this backup. You can't undo this.")
+        }
+        .alert("Backup problem", isPresented: Binding(get: { importError != nil }, set: { if !$0 { importError = nil } })) {
             Button("OK", role: .cancel) {}
         } message: { Text(importError ?? "") }
+    }
+
+    /// The decoder accepts missing parts, so check that the file really holds BandUp data.
+    private static func isBackup(_ raw: Data) -> Bool {
+        guard let json = try? JSONSerialization.jsonObject(with: raw) as? [String: Any], json["settings"] is [String: Any] else { return false }
+        return (try? ProgressStore.decoder.decode(ProgressData.self, from: raw)) != nil
+    }
+
+    private func restore(_ raw: Data) {
+        pendingBackup = nil
+        do {
+            try progress.importData(raw)
+            progress.ensurePlan(content.catalog)
+            progress.refreshReminders()
+            WidgetBridge.update(progress: progress, content: content)
+            importDone = true
+        } catch {
+            importError = "This file couldn't be restored. Your progress hasn't changed."
+        }
     }
 
     /// Settings that change the plan rebuild it straight away.
@@ -170,8 +203,12 @@ struct SettingsView: View {
         progress.refreshReminders()
     }
 
+    /// Listing the installed voices is slow, so it runs once and not on every redraw.
+    private func loadVoiceQuality() {
+        for accent in VoiceLibrary.accents.prefix(4) { voiceQuality[accent.language] = qualityText(accent.language) }
+    }
+
     private func qualityText(_ language: String) -> String {
-        _ = voicesVersion
         switch VoiceLibrary.shared.bestQuality(language: language) {
         case .premium?: return "Premium voice installed"
         case .enhanced?: return "Enhanced voice installed"
@@ -203,6 +240,7 @@ struct AISettingsView: View {
     @State private var key = ""
     @State private var hasKey = false
     @State private var test: TestState = .idle
+    @State private var confirmRemove = false
 
     private enum TestState: Equatable { case idle, running, ok, failed(String) }
 
@@ -219,11 +257,11 @@ struct AISettingsView: View {
                     ForEach(AIProvider.allCases) { Text($0.title).tag($0) }
                 }
                 if progress.settings.aiProvider == .openAICompatible {
-                    TextField("https://api.openai.com/v1", text: progress.setting(\.aiBaseURL))
+                    TextField("https://api.openai.com/v1", text: saved(\.aiBaseURL))
                         .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
                         .accessibilityLabel("Service address")
                 }
-                TextField("Model name", text: progress.setting(\.aiModel)).textInputAutocapitalization(.never).autocorrectionDisabled()
+                TextField("Model name", text: saved(\.aiModel)).textInputAutocapitalization(.never).autocorrectionDisabled()
             } footer: {
                 Text("AI feedback is optional. Everything else works offline without it. The service may charge you for each answer it marks.")
             }
@@ -231,10 +269,10 @@ struct AISettingsView: View {
                 if hasKey {
                     LabeledContent("Key", value: "Saved")
                     Button("Test the key") { runTest() }.disabled(test == .running || progress.settings.aiModel.isEmpty)
-                    Button("Remove key", role: .destructive) {
-                        Keychain.delete(account: progress.settings.aiProvider.rawValue)
-                        refresh()
+                    if progress.settings.aiModel.trimmingCharacters(in: .whitespaces).isEmpty {
+                        Text("Enter a model name above to turn on AI feedback.").font(.footnote).foregroundStyle(Theme.soft)
                     }
+                    Button("Remove key", role: .destructive) { confirmRemove = true }
                 } else {
                     SecureField("Paste your API key", text: $key)
                     Button("Save key") {
@@ -260,6 +298,20 @@ struct AISettingsView: View {
         .navigationTitle("AI feedback")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: refresh)
+        .confirmationDialog("Remove the key?", isPresented: $confirmRemove, titleVisibility: .visible) {
+            Button("Remove key", role: .destructive) {
+                Keychain.delete(account: progress.settings.aiProvider.rawValue)
+                refresh()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { Text("You'll need to paste it again to use AI feedback.") }
+    }
+
+    private func saved(_ keyPath: WritableKeyPath<AppSettings, String>) -> Binding<String> {
+        Binding(get: { progress.settings[keyPath: keyPath] }, set: { value in
+            progress.update { $0.settings[keyPath: keyPath] = value }
+            test = .idle
+        })
     }
 
     private func refresh() {

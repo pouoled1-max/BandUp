@@ -18,9 +18,9 @@ final class FeedbackModel {
                 guard !Task.isCancelled else { return }
                 self?.state = .idle
                 onDone(feedback)
-            } catch is CancellationError {
-                self?.state = .idle
             } catch {
+                // A cancelled request ends with a network error. cancel() has already reset the state.
+                guard !Task.isCancelled else { return }
                 self?.state = .failed(error.localizedDescription)
             }
         }

@@ -1,7 +1,7 @@
 P1 sleep | Sleep | How many hours do you usually sleep? ; Do you find it easy to get up early? ; Do you ever sleep during the day? ; What do you do when you can't fall asleep?
 P1 driving | Driving and transport | How do you usually travel around your city? ; Do you enjoy driving? ; What do you do during long journeys? ; How could transport in your city be improved?
 P1 friends | Friends | How often do you see your friends? ; What do you usually do together? ; Do you prefer having many friends or a few close ones? ; Are your friends from childhood still important to you?
-P1 music | Music | What kind of music do you listen to? ; When do you usually listen to music? ; Did you learn a musical instrument at school? ; Has your taste in music changed over the years?
+P1 music | Music | What kind of music do you listen to? ; When do you usually listen to music? ; Have you ever learned to play a musical instrument? ; Has your taste in music changed over the years?
 P1 morning | Daily routine | What is the first thing you do in the morning? ; Which part of the day do you like best? ; Is your routine different at the weekend? ; Would you like to change anything about your routine?
 P1 languages | Learning languages | How long have you been learning English? ; What do you find most difficult about it? ; Do you use English outside your studies? ; Is there another language you would like to learn?
 P1 sport | Sport and exercise | How do you keep fit? ; What sports are popular in your country? ; Do you prefer watching sport or playing it? ; Did you do more exercise when you were younger?

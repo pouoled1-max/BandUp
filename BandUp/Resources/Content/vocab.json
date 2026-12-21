@@ -259,7 +259,7 @@
   "word": "potential",
   "pos": "noun",
   "definition": "the possibility of developing or succeeding in the future",
-  "arabic": "إمكانية",
+  "arabic": "إمكانات، قدرة كامنة",
   "example": "Solar power has enormous potential in sunny countries.",
   "topic": "Academic"
  },
@@ -594,7 +594,7 @@
  {
   "word": "epidemic",
   "pos": "noun",
-  "definition": "a disease that spreads quickly and affects many people",
+  "definition": "a situation in which a disease spreads quickly and affects many people",
   "arabic": "وباء",
   "example": "The city was hit by a flu epidemic last winter.",
   "topic": "Health"
@@ -635,7 +635,7 @@
   "word": "literacy",
   "pos": "noun",
   "definition": "the ability to read and write",
-  "arabic": "القراءة والكتابة، محو الأمية",
+  "arabic": "الإلمام بالقراءة والكتابة",
   "example": "Adult literacy rates have improved in recent decades.",
   "topic": "Education"
  },
@@ -675,7 +675,7 @@
   "word": "rote learning",
   "pos": "noun",
   "definition": "learning by repeating something without understanding it",
-  "arabic": "الحفظ الصمّ، التلقين",
+  "arabic": "الحفظ دون فهم، التلقين",
   "example": "Rote learning is less effective than active practice.",
   "topic": "Education"
  },
@@ -1042,7 +1042,7 @@
  {
   "word": "arbitrary",
   "pos": "adjective",
-  "definition": "decided by chance rather than by a rule or reason",
+  "definition": "not based on a clear rule or reason",
   "arabic": "اعتباطي",
   "example": "The age limit seems rather arbitrary.",
   "topic": "Academic"
@@ -1075,7 +1075,7 @@
   "word": "cease",
   "pos": "verb",
   "definition": "to stop happening or doing something",
-  "arabic": "يتوقّف",
+  "arabic": "يتوقّف عن، يكفّ عن",
   "example": "The factory ceased production in 2018.",
   "topic": "Academic"
  },
@@ -1171,7 +1171,7 @@
   "word": "contribute",
   "pos": "verb",
   "definition": "to help to cause or achieve something",
-  "arabic": "يساهم",
+  "arabic": "يساهم في",
   "example": "Traffic contributes to poor air quality.",
   "topic": "Academic"
  },
@@ -1259,7 +1259,7 @@
   "word": "diminish",
   "pos": "verb",
   "definition": "to become or make smaller or less important",
-  "arabic": "يتضاءل",
+  "arabic": "يتضاءل، يقلّل من",
   "example": "Interest in the subject has diminished over the years.",
   "topic": "Academic"
  },
@@ -1307,7 +1307,7 @@
   "word": "enforce",
   "pos": "verb",
   "definition": "to make people obey a rule or law",
-  "arabic": "يُنفّذ، يطبّق",
+  "arabic": "يفرض تطبيق (القانون)",
   "example": "Speed limits are useless unless they are enforced.",
   "topic": "Society"
  },
@@ -1355,7 +1355,7 @@
   "word": "expand",
   "pos": "verb",
   "definition": "to become or make larger",
-  "arabic": "يتوسّع",
+  "arabic": "يوسّع، يتوسّع",
   "example": "The university plans to expand its science department.",
   "topic": "Academic"
  },
@@ -1707,7 +1707,7 @@
   "word": "restore",
   "pos": "verb",
   "definition": "to bring something back to its earlier condition",
-  "arabic": "يعيد، يرمّم",
+  "arabic": "يرمّم، يعيد إلى حالته السابقة",
   "example": "The old theatre was restored in 2019.",
   "topic": "Culture"
  },
@@ -1779,7 +1779,7 @@
   "word": "supplement",
   "pos": "verb",
   "definition": "to add something in order to improve it",
-  "arabic": "يكمّل، يزوّد",
+  "arabic": "يكمّل، يضيف إلى",
   "example": "Many students supplement their income with part-time work.",
   "topic": "Academic"
  },
@@ -1819,7 +1819,7 @@
   "word": "transform",
   "pos": "verb",
   "definition": "to change something completely",
-  "arabic": "يحوّل",
+  "arabic": "يحوّل، يغيّر جذرياً",
   "example": "Smartphones have transformed the way we travel.",
   "topic": "Technology"
  },

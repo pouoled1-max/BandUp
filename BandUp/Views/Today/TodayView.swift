@@ -6,6 +6,7 @@ struct TodayView: View {
     @Environment(ProgressStore.self) private var progress
     @Environment(AppState.self) private var app
     @State private var breakSet = false
+    @State private var breakDenied = false
     @Environment(\.dynamicTypeSize) private var typeSize
 
     private var batches: [Batch] { progress.todayBatches }
@@ -30,8 +31,12 @@ struct TodayView: View {
             .padding(.horizontal, 16)
             .padding(.bottom, 24)
         }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            Color.clear.frame(height: 0).background(Theme.paper)   // keeps scrolled text out of the status bar
+        }
         .screenBackground()
         .toolbar(.hidden, for: .navigationBar)
+        .onChange(of: doneCount) { _, _ in breakSet = false }
         .onAppear {
             progress.ensurePlan(content.catalog)
             WidgetBridge.update(progress: progress, content: content)
@@ -83,7 +88,11 @@ struct TodayView: View {
                     }
                 }
                 if let next = current.steps.first(where: { !progress.isDone($0) }) {
-                    Button { app.todayPath.append(Route.forStep(next)) } label: {
+                    Button {
+                        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["break"])
+                        breakSet = false
+                        app.todayPath.append(Route.forStep(next))
+                    } label: {
                         Label(current.steps.contains { progress.isDone($0) } ? "Continue" : "Start", systemImage: "play.fill")
                     }
                     .buttonStyle(PrimaryButtonStyle())
@@ -97,7 +106,7 @@ struct TodayView: View {
                     Image(systemName: "checkmark.circle.fill").font(.title).foregroundStyle(Color.accentColor).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Done for today").font(.title2.weight(.semibold))
-                        Text("\(progress.today.seconds / 60) minutes of practice. Rest, or try something extra.")
+                        Text("\((progress.today.seconds / 60).minutesText) of practice. Rest, or try something extra.")
                             .font(.subheadline).foregroundStyle(Theme.soft)
                     }
                 }
@@ -114,24 +123,37 @@ struct TodayView: View {
     }
 
     private var breakRow: some View {
-        HStack {
-            Label("Take a \(Planner.breakMinutes)-minute break first", systemImage: "cup.and.saucer")
-                .font(.subheadline.weight(.medium))
-            Spacer()
-            Button(breakSet ? "Reminder set" : "Remind me") {
-                let c = UNMutableNotificationContent()
-                c.title = "Break's over"
-                c.body = "Your next batch is ready."
-                c.sound = .default
-                UNUserNotificationCenter.current().add(UNNotificationRequest(
-                    identifier: "break", content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: Double(Planner.breakMinutes * 60), repeats: false)))
-                breakSet = true
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Label("Take a \(Planner.breakMinutes)-minute break first", systemImage: "cup.and.saucer")
+                    .font(.subheadline.weight(.medium))
+                Spacer()
+                Button(action: remindAfterBreak) {
+                    Text(breakSet ? "Reminder set" : "Remind me").font(.subheadline.weight(.semibold)).frame(minHeight: 44).contentShape(Rectangle())
+                }
+                .disabled(breakSet)
             }
-            .font(.subheadline.weight(.semibold))
-            .disabled(breakSet)
+            if breakDenied {
+                Text("Notifications are off. Allow them for BandUp in the iPhone Settings app.").font(.footnote).foregroundStyle(Theme.soft)
+            }
         }
-        .padding(12)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 4)
         .background(Color.accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+
+    private func remindAfterBreak() {
+        Reminders.requestPermission { granted in
+            breakDenied = !granted
+            guard granted else { return }
+            let c = UNMutableNotificationContent()
+            c.title = "Break's over"
+            c.body = "Your next batch is ready."
+            c.sound = .default
+            UNUserNotificationCenter.current().add(UNNotificationRequest(
+                identifier: "break", content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: Double(Planner.breakMinutes * 60), repeats: false)))
+            breakSet = true
+        }
     }
 
     // MARK: Quick actions
@@ -180,7 +202,7 @@ struct TodayView: View {
                         Text("This week").font(.headline)
                         Spacer()
                         Text("\(week.done) of \(week.planned) batches").font(.subheadline).foregroundStyle(Theme.soft)
-                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary).accessibilityHidden(true)
                     }
                     ProgressView(value: Double(min(week.done, week.planned)), total: Double(max(1, week.planned))).tint(.accentColor)
                 }
@@ -188,14 +210,14 @@ struct TodayView: View {
             }
             .buttonStyle(.plain)
             Divider()
-            HStack {
+            StatRow {
                 if let weakest = progress.weakestSkill {
                     StatPill(icon: weakest.icon, value: "\(weakest.title) \(Bands.format(progress.estimate(weakest)))", label: "weakest skill")
                 } else {
                     StatPill(icon: "scope", value: "No data yet", label: "weakest skill")
                 }
                 if let days = progress.daysToExam, days >= 0 {
-                    StatPill(icon: "calendar", value: days > 60 ? "\(days / 30) months" : "\(days) days", label: "to the exam")
+                    StatPill(icon: "calendar", value: timeLeft(days), label: days == 0 ? "exam day" : "to the exam")
                 } else {
                     StatPill(icon: "target", value: Bands.format(progress.settings.targetBand), label: "target band")
                 }
@@ -204,12 +226,18 @@ struct TodayView: View {
         .card()
     }
 
+    private func timeLeft(_ days: Int) -> String {
+        if days == 0 { return "Today" }
+        if days > 60 { return "\(days / 30) months" }
+        return days == 1 ? "1 day" : "\(days) days"
+    }
+
     @ViewBuilder
     private var laterCard: some View {
         let later = batches.filter { $0.index != current?.index && !progress.today.isBatchDone($0) }
         if !later.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Later today").font(.headline)
+                Text("Later today").font(.headline).accessibilityAddTraits(.isHeader)
                 ForEach(later) { b in
                     HStack {
                         Text(b.summary).font(.subheadline)
@@ -280,6 +308,7 @@ struct WeekPlanView: View {
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     Image(systemName: record?.isBatchDone(b) == true ? "checkmark.circle.fill" : "circle")
                         .foregroundStyle(record?.isBatchDone(b) == true ? Color.accentColor : Theme.soft)
+                        .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(b.summary).font(.subheadline.weight(.medium))
                         Text(b.steps.map(\.title).joined(separator: ", ")).font(.caption).foregroundStyle(Theme.soft)

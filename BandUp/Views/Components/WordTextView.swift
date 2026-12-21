@@ -33,6 +33,7 @@ struct WordTextView: UIViewRepresentable {
         tv.textContainerInset = scrolls ? UIEdgeInsets(top: 12, left: 18, bottom: 60, right: 18) : .zero
         tv.delegate = context.coordinator
         tv.attributedText = text
+        context.coordinator.shown = text
         tv.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.tapped(_:)))
         tap.delegate = context.coordinator
@@ -42,7 +43,9 @@ struct WordTextView: UIViewRepresentable {
 
     func updateUIView(_ tv: UITextView, context: Context) {
         context.coordinator.parent = self
-        guard !tv.attributedText.isEqual(to: text) else { return }
+        // The text view adjusts its own copy, so compare with what it was given. Setting it again would drop the selection.
+        if let shown = context.coordinator.shown, shown === text || shown.isEqual(to: text) { return }
+        context.coordinator.shown = text
         let offset = tv.contentOffset
         tv.attributedText = text
         tv.selectedRange = NSRange(location: 0, length: 0)
@@ -59,6 +62,7 @@ struct WordTextView: UIViewRepresentable {
 
     final class Coordinator: NSObject, UITextViewDelegate, UIGestureRecognizerDelegate {
         var parent: WordTextView
+        var shown: NSAttributedString?
         init(parent: WordTextView) { self.parent = parent }
 
         func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool { true }
@@ -138,7 +142,6 @@ struct WordSheet: View {
     var hideMeaning = false
     @Environment(ContentStore.self) private var content
     @Environment(ProgressStore.self) private var progress
-    @Environment(\.dismiss) private var dismiss
     @State private var result: ProgressStore.SaveWordResult?
     @State private var lookup: LookupTerm?
 
@@ -147,7 +150,7 @@ struct WordSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(picked.word).font(.system(.title, design: .serif).weight(.bold))
+                    Text(picked.word).font(.system(.title, design: .serif).weight(.bold)).accessibilityAddTraits(.isHeader)
                     Spacer()
                     Button { SpeechPlayer.shared.speakNow(picked.word, voice: "gb-f") } label: {
                         Image(systemName: "speaker.wave.2.fill").font(.title3).frame(width: 44, height: 44)

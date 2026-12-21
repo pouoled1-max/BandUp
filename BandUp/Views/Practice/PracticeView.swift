@@ -46,7 +46,7 @@ struct PracticeView: View {
                     Text(detail).font(.subheadline).foregroundStyle(Theme.soft).multilineTextAlignment(.leading)
                 }
                 Spacer(minLength: 8)
-                Image(systemName: "play.circle.fill").font(.title2).foregroundStyle(Color.accentColor)
+                Image(systemName: "play.circle.fill").font(.title2).foregroundStyle(Color.accentColor).accessibilityHidden(true)
             }
             .contentShape(Rectangle())
             .foregroundStyle(.primary)

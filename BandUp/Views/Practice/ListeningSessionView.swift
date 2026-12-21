@@ -16,6 +16,7 @@ struct ListeningSessionView: View {
     @State private var checkDeadline: Date?
     @State private var now = Date()
     @State private var confirmQuit = false
+    @State private var confirmSubmit = false
 
     private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
@@ -27,8 +28,9 @@ struct ListeningSessionView: View {
             case .results(let attempt):
                 ScrollView {
                     VStack(spacing: 16) {
-                        ResultsView(set: part, attempt: attempt) { dismiss() }
-                        TranscriptView(part: part, answers: attempt.answers)
+                        ResultsView(set: part, attempt: attempt)
+                        EvidenceView(title: "Transcript", groups: part.groups, answers: attempt.answers) { TranscriptRenderer.render(part) }
+                        Button("Done") { dismiss() }.buttonStyle(PrimaryButtonStyle())
                     }
                     .padding(16)
                 }
@@ -48,7 +50,13 @@ struct ListeningSessionView: View {
             Button("Leave without saving", role: .destructive) { player.stop(); dismiss() }
             Button("Stay", role: .cancel) {}
         }
+        .confirmationDialog("Submit now?", isPresented: $confirmSubmit, titleVisibility: .visible) {
+            Button("Submit") { submit() }
+            Button("Keep working", role: .cancel) {}
+        } message: { Text(sheet.emptyText(part)) }
+        .keepsScreenOn(isRunning)
         .onReceive(ticker) { t in
+            guard isRunning else { return }
             now = t
             if let deadline = checkDeadline, t >= deadline, !sheet.submitted { submit() }
         }
@@ -57,6 +65,8 @@ struct ListeningSessionView: View {
     }
 
     private var isRunning: Bool { if case .running = phase { return true } else { return false } }
+    /// Test mode: answers can't go in before the recording ends. If another sound took over the player, don't block them.
+    private var waiting: Bool { sheet.mode == .test && !audioDone && (player.isPlaying || player.state == .paused) }
 
     // MARK: Intro
 
@@ -122,11 +132,13 @@ struct ListeningSessionView: View {
             ScrollView {
                 VStack(spacing: 14) {
                     ForEach(part.groups) { QuestionGroupView(group: $0, sheet: sheet) }
-                    Button(sheet.mode == .test ? "Submit answers" : "Finish") { submit() }
-                        .buttonStyle(PrimaryButtonStyle())
-                        .disabled(sheet.mode == .test && !audioDone)
-                        .opacity(sheet.mode == .test && !audioDone ? 0.5 : 1)
-                    if sheet.mode == .test && !audioDone {
+                    Button(sheet.mode == .test ? "Submit answers" : "Finish") {
+                        if sheet.answeredCount(part) < part.questions.count { confirmSubmit = true } else { submit() }
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .disabled(waiting)
+                    .opacity(waiting ? 0.5 : 1)
+                    if waiting {
                         Text("You can submit when the recording ends.").font(.footnote).foregroundStyle(Theme.soft)
                     }
                 }
@@ -140,6 +152,8 @@ struct ListeningSessionView: View {
     private func submit() {
         guard !sheet.submitted else { return }
         sheet.submitted = true
+        confirmSubmit = false
+        confirmQuit = false
         player.stop()
         checkDeadline = nil
         let seconds = Int(Date().timeIntervalSince(startedAt))
@@ -178,7 +192,7 @@ struct PlayerBar: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(audioDone ? "Recording finished" : (player.current?.label ?? "Ready"))
                         .font(.headline)
-                    Text(locked ? "Test · plays once" : "Line \(min(player.index + 1, player.segments.count)) of \(player.segments.count)")
+                    Text(locked ? (player.state == .paused ? "Test · paused" : "Test · plays once") : "Line \(min(player.index + 1, player.segments.count)) of \(player.segments.count)")
                         .font(.caption).foregroundStyle(Theme.soft)
                 }
                 Spacer()
@@ -196,11 +210,17 @@ struct PlayerBar: View {
                             .font(.system(.subheadline, design: .rounded).weight(.semibold))
                             .padding(.horizontal, 10).padding(.vertical, 6)
                             .background(Color.accentColor.opacity(0.12), in: Capsule())
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
                     }
                     .accessibilityLabel("Speed \(Self.rateLabel(player.rate))")
                 }
             }
-            ProgressView(value: audioDone ? 1 : player.progress).tint(.accentColor)
+            ProgressView(value: audioDone ? 1 : player.progress).tint(.accentColor).accessibilityLabel("Recording")
+            if locked && player.state == .paused {
+                // A call or a disconnected headset pauses the recording. Without this the test couldn't go on.
+                Button { player.play() } label: { Label("Resume", systemImage: "play.fill") }.buttonStyle(SecondaryButtonStyle())
+            }
             if !locked {
                 HStack(spacing: 36) {
                     Button { player.previous() } label: { Image(systemName: "backward.end.fill").frame(width: 44, height: 44) }.accessibilityLabel("Previous line")
@@ -218,28 +238,8 @@ struct PlayerBar: View {
     }
 }
 
-/// Shown only after answering. Marks where each answer was: missed ones stand out.
-struct TranscriptView: View {
-    let part: ListeningPart
-    let answers: [String: String]
-    @State private var picked: PickedWord?
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Transcript").font(.headline)
-            VStack(alignment: .leading, spacing: 4) {
-                Label("You missed this", systemImage: "xmark.square.fill").foregroundStyle(Theme.bad)
-                Label("You caught this", systemImage: "checkmark.square.fill").foregroundStyle(Theme.good)
-            }
-            .font(.footnote.weight(.medium))
-            Text("Tap any word to save it.").font(.footnote).foregroundStyle(Theme.soft)
-            WordTextView(text: rendered, scrolls: false, onTapWord: { picked = $0 })
-        }
-        .card()
-        .sheet(item: $picked) { WordSheet(picked: $0) }
-    }
-
-    private var rendered: NSAttributedString {
+enum TranscriptRenderer {
+    static func render(_ part: ListeningPart) -> NSAttributedString {
         let out = NSMutableAttributedString()
         let body = UIFont.preferredFont(forTextStyle: .body)
         let label = UIFont.preferredFont(forTextStyle: .caption1).withWeight(.semibold)
@@ -252,18 +252,6 @@ struct TranscriptView: View {
             }
             out.append(NSAttributedString(string: line.text + "\n", attributes: [
                 .font: body, .foregroundColor: line.isNarrator ? UIColor(Theme.soft) : UIColor.label, .paragraphStyle: style]))
-        }
-        let ns = out.string as NSString
-        for group in part.groups {
-            for q in group.questions {
-                guard let e = q.evidence, !e.isEmpty else { continue }
-                let r = ns.range(of: e)
-                guard r.location != NSNotFound else { continue }
-                let ok = Grader.isCorrect(answers[q.id] ?? "", question: q, group: group)
-                let color = UIColor(ok ? Theme.good : Theme.bad)
-                out.addAttributes([.backgroundColor: color.withAlphaComponent(ok ? 0.14 : 0.22), .underlineStyle: NSUnderlineStyle.single.rawValue,
-                                   .underlineColor: color], range: r)
-            }
         }
         return out
     }

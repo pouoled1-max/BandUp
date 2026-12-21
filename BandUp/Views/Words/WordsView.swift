@@ -11,7 +11,7 @@ struct WordsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 16) {
-                    HStack {
+                    StatRow {
                         StatPill(icon: "clock.arrow.circlepath", value: "\(due)", label: "to review")
                         StatPill(icon: "sparkles", value: "\(fresh)", label: "new today")
                         StatPill(icon: "checkmark.seal", value: "\(progress.learnedCount)", label: "learned")
@@ -112,6 +112,7 @@ struct WordQuizView: View {
                 else if revealed && isChosen { Image(systemName: "xmark").foregroundStyle(Theme.bad) }
             }
             .padding(.horizontal, 16)
+            .padding(.vertical, 6)
             .frame(minHeight: 52)
             .background(revealed && isAnswer ? Theme.good.opacity(0.14) : (revealed && isChosen ? Theme.bad.opacity(0.14) : Theme.card),
                         in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -120,7 +121,7 @@ struct WordQuizView: View {
         }
         .buttonStyle(.plain)
         .allowsHitTesting(!revealed)
-        .accessibilityValue(revealed && isAnswer ? "Correct answer" : "")
+        .accessibilityValue(!revealed ? "" : (isAnswer ? "Correct answer" : (isChosen ? "Your answer, wrong" : "")))
         .sensoryFeedback(.selection, trigger: isChosen)
     }
 
@@ -128,7 +129,7 @@ struct WordQuizView: View {
     private var result: some View {
         VStack(spacing: 6) {
             Text("\(model.correct)/\(model.questions.count)").font(.system(size: 52, weight: .bold, design: .rounded))
-            Text(model.missed.isEmpty ? "Every word right." : "Words you missed come back in today's review.").font(.subheadline).foregroundStyle(Theme.soft)
+            Text(model.missed.isEmpty ? "Every word right." : "Missed words you are already learning come back in today's review.").font(.subheadline).foregroundStyle(Theme.soft).multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
         .card(padding: 20)
@@ -162,22 +163,27 @@ struct WordReviewView: View {
     @State private var finished = false
     @State private var lookup: String?
     @State private var prepared = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(spacing: 16) {
             if finished || (prepared && queue.isEmpty) {
                 Spacer()
-                Image(systemName: "checkmark.circle.fill").font(.system(size: 64)).foregroundStyle(Color.accentColor)
+                Image(systemName: "checkmark.circle.fill").font(.system(size: 64)).foregroundStyle(Color.accentColor).accessibilityHidden(true)
                 Text("Done").font(.title.weight(.bold))
-                Text("\(reviewed) cards reviewed").foregroundStyle(Theme.soft)
+                Text(reviewedText).foregroundStyle(Theme.soft).multilineTextAlignment(.center).padding(.horizontal, 32)
                 Spacer()
                 Button("Back") { dismiss() }.buttonStyle(PrimaryButtonStyle()).padding(.horizontal, 16)
             } else if let id = queue.first {
                 Text("\(queue.count) left").font(.subheadline).foregroundStyle(Theme.soft).padding(.top, 8)
                 ScrollView { card(for: id).padding(.horizontal, 16) }
+                    .scrollDismissesKeyboard(.interactively)
+                    .id(id)
                 if revealed {
-                    HStack(spacing: 8) { ForEach(SM2.Grade.allCases, id: \.self) { gradeButton($0, id) } }
-                        .padding(.horizontal, 16)
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: typeSize.isAccessibilitySize ? 2 : 4), spacing: 8) {
+                        ForEach(SM2.Grade.allCases, id: \.self) { gradeButton($0, id) }
+                    }
+                    .padding(.horizontal, 16)
                 } else {
                     Button("Show answer") { withAnimation(.easeOut(duration: 0.2)) { revealed = true } }
                         .buttonStyle(PrimaryButtonStyle())
@@ -197,6 +203,14 @@ struct WordReviewView: View {
         }
         .sheet(item: Binding(get: { lookup.map { LookupTerm(term: $0) } }, set: { lookup = $0?.term })) { t in
             DictionaryView(term: t.term).ignoresSafeArea()
+        }
+    }
+
+    private var reviewedText: String {
+        switch reviewed {
+        case 0: return "No words to review right now."
+        case 1: return "1 card reviewed"
+        default: return "\(reviewed) cards reviewed"
         }
     }
 
@@ -225,8 +239,10 @@ struct WordReviewView: View {
             }
             Text(word?.word ?? custom?.word ?? id)
                 .font(.system(.largeTitle, design: .serif).weight(.bold))
-                .minimumScaleFactor(0.6)
                 .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
             if let pos = word?.pos { Text(pos).font(.subheadline.italic()).foregroundStyle(Theme.soft) }
 
             if revealed {
@@ -240,7 +256,7 @@ struct WordReviewView: View {
                     }
                     .fixedSize(horizontal: false, vertical: true)
                     Button { SpeechPlayer.shared.speakNow(w.example, voice: "au-m") } label: {
-                        Label("Hear the example", systemImage: "play.circle")
+                        Label("Hear the example", systemImage: "play.circle").frame(minHeight: 44).contentShape(Rectangle())
                     }
                     .font(.subheadline)
                 } else if let c = custom {
@@ -249,7 +265,9 @@ struct WordReviewView: View {
                     if !c.context.isEmpty {
                         Text("“\(c.context)”").font(.body.italic()).fixedSize(horizontal: false, vertical: true)
                     }
-                    Button { lookup = c.word } label: { Label("Look up meaning", systemImage: "character.book.closed") }
+                    Button { lookup = c.word } label: {
+                        Label("Look up meaning", systemImage: "character.book.closed").frame(minHeight: 44).contentShape(Rectangle())
+                    }
                         .font(.subheadline.weight(.semibold))
                 }
             }
@@ -316,49 +334,74 @@ struct WordListView: View {
         return content.vocab.filter { $0.word.lowercased().contains(q) || $0.definition.lowercased().contains(q) || $0.arabic.contains(q) }
     }
 
+    private var ownWords: [CustomWord] {
+        let q = search.trimmingCharacters(in: .whitespaces).lowercased()
+        guard !q.isEmpty else { return progress.data.customWords }
+        return progress.data.customWords.filter { $0.word.lowercased().contains(q) || ($0.meaning ?? "").lowercased().contains(q) }
+    }
+
     var body: some View {
+        let words = filtered
+        let own = ownWords
+        let groups = Dictionary(grouping: words, by: \.topic)
         List {
-            if !progress.data.customWords.isEmpty && search.isEmpty {
+            if search.isEmpty {
+                Text("Tap a word to hear it.").font(.footnote).foregroundStyle(Theme.soft).listRowBackground(Color.clear)
+            }
+            if !own.isEmpty {
                 Section("My words") {
-                    ForEach(progress.data.customWords) { w in
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(w.word).font(.body.weight(.semibold))
-                            if let m = w.meaning { Text(m).font(.subheadline).foregroundStyle(Theme.soft) }
-                            if !w.context.isEmpty { Text(w.context).font(.caption).foregroundStyle(Theme.soft).lineLimit(2) }
+                    ForEach(own) { w in
+                        Button { SpeechPlayer.shared.speakNow(w.word, voice: "gb-f") } label: {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(w.word).font(.body.weight(.semibold)).foregroundStyle(.primary)
+                                if let m = w.meaning { Text(m).font(.subheadline).foregroundStyle(Theme.soft) }
+                                if !w.context.isEmpty { Text(w.context).font(.caption).foregroundStyle(Theme.soft).lineLimit(2) }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
                         }
-                        .swipeActions {
+                        .buttonStyle(.plain)
+                        .accessibilityHint("Plays the word")
+                        .swipeActions(allowsFullSwipe: false) {
                             Button("Delete", role: .destructive) { progress.removeCustomWord(w) }
                         }
                     }
                 }
             }
-            let topics = Array(Set(filtered.map(\.topic))).sorted()
-            ForEach(topics, id: \.self) { topic in
+            ForEach(groups.keys.sorted(), id: \.self) { topic in
                 Section(topic) {
-                    ForEach(filtered.filter { $0.topic == topic }) { w in
-                        HStack(alignment: .top) {
-                            VStack(alignment: .leading, spacing: 3) {
-                                HStack(spacing: 6) {
-                                    Text(w.word).font(.body.weight(.semibold))
-                                    Text(w.pos).font(.caption.italic()).foregroundStyle(Theme.soft)
-                                }
-                                Text(w.definition).font(.subheadline).foregroundStyle(Theme.soft)
-                                Text(w.arabic).font(.subheadline).foregroundStyle(Theme.soft)
-                            }
-                            Spacer()
-                            status(w.id)
-                        }
-                        .contentShape(Rectangle())
-                        .onTapGesture { SpeechPlayer.shared.speakNow(w.word, voice: "gb-f") }
-                    }
+                    ForEach(groups[topic] ?? []) { row($0) }
                 }
             }
+        }
+        .overlay {
+            if words.isEmpty && own.isEmpty { ContentUnavailableView.search(text: search) }
         }
         .scrollContentBackground(.hidden)
         .screenBackground()
         .searchable(text: $search, prompt: "Search words or meanings")
         .navigationTitle("All words")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func row(_ w: VocabWord) -> some View {
+        Button { SpeechPlayer.shared.speakNow(w.word, voice: "gb-f") } label: {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: 6) {
+                        Text(w.word).font(.body.weight(.semibold)).foregroundStyle(.primary)
+                        Text(w.pos).font(.caption.italic()).foregroundStyle(Theme.soft)
+                    }
+                    Text(w.definition).font(.subheadline).foregroundStyle(Theme.soft)
+                    Text(w.arabic).font(.subheadline).foregroundStyle(Theme.soft)
+                }
+                Spacer()
+                status(w.id)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Plays the word")
     }
 
     @ViewBuilder

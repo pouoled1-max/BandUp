@@ -35,6 +35,17 @@ final class ServiceTests: XCTestCase {
         XCTAssertEqual(r.activeDays, 2)
     }
 
+    func testReportCountsPlannedDaysWithoutPractice() {
+        var d = ProgressData()
+        let step = PlanStep(id: "s", kind: .words, title: "Words", detail: "", minutes: 5, itemId: nil, batch: 0)
+        d.week = WeekPlan(start: "2026-12-20", phase: .foundation, days: ["2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"].map { DayPlan(key: $0, steps: [step]) })
+        d.days["2026-12-20"] = DayRecord(plan: [step], done: ["s"], completed: true)
+        d.days["2026-12-22"] = DayRecord(plan: [step])
+        let r = WeeklyReport.make(data: d, bands: [:], now: Fixture.day("2026-12-22").addingTimeInterval(3600), calendar: Fixture.calendar)
+        XCTAssertEqual(r.batchesDone, 1)
+        XCTAssertEqual(r.batchesPlanned, 3, "The skipped day counts, tomorrow doesn't")
+    }
+
     // MARK: Essay checks
 
     func testEssayCheckerFindsCommonErrors() {
@@ -57,6 +68,19 @@ final class ServiceTests: XCTestCase {
         XCTAssertEqual(SpeechMetrics.wordsPerMinute(transcript: Array(repeating: "word", count: 60).joined(separator: " "), seconds: 30), 120)
         XCTAssertNil(SpeechMetrics.wordsPerMinute(transcript: "hi", seconds: 30))
         XCTAssertEqual(SpeechMetrics.fillerCount("Um, I think, uh, yes. Umbrella."), 2)
+    }
+
+    func testTranscriptKeepsWhatWasSaidBeforeAPause() {
+        func join(_ results: [(String, Bool)]) -> String {
+            var j = TranscriptJoiner()
+            for (text, ends) in results { j.add(text, endsUtterance: ends) }
+            return j.text
+        }
+        XCTAssertEqual(join([("I", false), ("I study", false), ("I study medicine in Riyadh.", false)]), "I study medicine in Riyadh.")
+        XCTAssertEqual(join([("I study medicine in Riyadh.", true), ("I", false), ("I like it.", true)]), "I study medicine in Riyadh. I like it.", "Starts again after a marked end")
+        XCTAssertEqual(join([("I study medicine in Riyadh.", false), ("It", false), ("It is hard.", false), ("", true)]), "I study medicine in Riyadh. It is hard.", "Starts again without a mark, and an empty final result")
+        XCTAssertEqual(join([("I study medicine.", true), ("I study medicine. It is hard.", true)]), "I study medicine. It is hard.", "One growing text")
+        XCTAssertEqual(join([("I study medicine in Riyadh.", true), ("It is hard.", false), ("I study medicine in Riyadh. It is hard.", true)]), "I study medicine in Riyadh. It is hard.", "Full text at the end")
     }
 
     func testTextDiff() {

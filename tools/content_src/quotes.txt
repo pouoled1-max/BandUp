@@ -5,23 +5,23 @@ ar|ومن يتهيّب صعود الجبال يعِش أبد الدهر بين �
 ar|العلم في الصغر كالنقش على الحجر|مثل عربي
 ar|وما نيل المطالب بالتمنّي ولكن تؤخذ الدنيا غِلابا|أحمد شوقي
 ar|لولا المشقة ساد الناس كلّهم|المتنبي
-ar|إذا كانت النفوس كبارًا تعبت في مرادها الأجسام|المتنبي
+ar|وإذا كانت النفوس كبارًا تعبت في مرادها الأجسام|المتنبي
 ar|قطرات الماء تحفر الصخر|مثل عربي
 ar|لا تؤجّل عمل اليوم إلى الغد|مثل عربي
 ar|بقدر الكدّ تُكتسب المعالي، ومن طلب العلا سهر الليالي|بيت من الشعر العربي
 ar|الوقت كالسيف، إن لم تقطعه قطعك|مثل عربي
 ar|من سار على الدرب وصل|مثل عربي
-ar|كل إناءٍ يضيق بما جُعل فيه إلا وعاء العلم فإنه يتّسع|قول مأثور
+ar|كل وعاءٍ يضيق بما جُعل فيه إلا وعاء العلم فإنه يتّسع|قول مأثور
 en|A journey of a thousand miles begins with a single step.|Laozi
 en|Little strokes fell great oaks.|Benjamin Franklin
 en|Practice makes perfect.|English proverb
 en|Constant dripping wears away the stone.|Proverb
 en|Fall seven times, stand up eight.|Japanese proverb
 en|Well begun is half done.|Greek proverb
-en|Slow and steady wins the race.|Aesop
+en|Slow and steady wins the race.|After Aesop
 en|Rome was not built in a day.|Proverb
 en|While we are postponing, life speeds by.|Seneca
 en|Where there is a will, there is a way.|English proverb
 en|Many a little makes a mickle.|Scottish proverb
 en|Fortune favours the prepared mind.|After Louis Pasteur
-en|He who asks a question is a fool for five minutes; he who does not ask remains a fool forever.|Chinese proverb
+en|He who asks a question is a fool for five minutes; he who does not ask remains a fool forever.|Proverb

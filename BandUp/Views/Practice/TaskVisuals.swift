@@ -50,7 +50,7 @@ struct TaskChartView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(spec.title).font(.subheadline.weight(.semibold))
+            Text(spec.title).font(.subheadline.weight(.semibold)).accessibilityAddTraits(.isHeader)
             if let unit = spec.unit { Text(unit).font(.caption).foregroundStyle(Theme.soft) }
             switch spec.type {
             case "line": lineChart
@@ -84,7 +84,8 @@ struct TaskChartView: View {
                         .foregroundStyle(by: .value("Series", s.name))
                     PointMark(x: .value("Category", spec.categories[i]), y: .value("Value", v))
                         .foregroundStyle(by: .value("Series", s.name))
-                        .symbolSize(24)
+                        .symbol(by: .value("Series", s.name))
+                        .symbolSize(36)
                 }
             }
         }

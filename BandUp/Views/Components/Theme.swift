@@ -48,6 +48,19 @@ extension View {
     func screenBackground() -> some View {
         self.background(Theme.paper.ignoresSafeArea())
     }
+
+    /// Stops the screen from locking while you read or listen without touching it.
+    func keepsScreenOn(_ on: Bool) -> some View {
+        self
+            .onChange(of: on, initial: true) { _, value in UIApplication.shared.isIdleTimerDisabled = value }
+            .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+    }
+}
+
+enum Keyboard {
+    @MainActor static func hide() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+    }
 }
 
 struct PrimaryButtonStyle: ButtonStyle {
@@ -81,7 +94,7 @@ struct SectionTitle: View {
     var trailing: String? = nil
     var body: some View {
         HStack {
-            Text(text).font(.title3.weight(.semibold))
+            Text(text).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
             Spacer()
             if let trailing { Text(trailing).font(.subheadline).foregroundStyle(Theme.soft) }
         }
@@ -138,13 +151,40 @@ struct BandCell: View {
     }
 }
 
+/// The four skill bands side by side, or two by two when the text is very large.
+struct BandRow: View {
+    let bands: [Skill: Double]
+    @Environment(\.dynamicTypeSize) private var typeSize
+    var body: some View {
+        if typeSize.isAccessibilitySize {
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 14) { cells }
+        } else {
+            HStack { cells }
+        }
+    }
+
+    private var cells: some View {
+        ForEach(Skill.allCases) { BandCell(label: $0.title, band: bands[$0]) }
+    }
+}
+
+/// Figures side by side, or stacked when the text is very large.
+struct StatRow<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+    @Environment(\.dynamicTypeSize) private var typeSize
+    var body: some View {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout())
+        layout { content() }
+    }
+}
+
 struct StatPill: View {
     let icon: String
     let value: String
     let label: String
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: icon).foregroundStyle(Color.accentColor).font(.system(size: 15, weight: .semibold))
+            Image(systemName: icon).foregroundStyle(Color.accentColor).font(.system(size: 15, weight: .semibold)).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 0) {
                 Text(value).font(.system(.headline, design: .rounded)).lineLimit(1).minimumScaleFactor(0.6)
                 Text(label).font(.caption).foregroundStyle(Theme.soft).lineLimit(1).minimumScaleFactor(0.6)

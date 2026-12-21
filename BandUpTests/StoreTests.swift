@@ -71,12 +71,68 @@ final class StoreTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: folder.appendingPathComponent("progress-version1.json").path))
     }
 
+    private func write(_ d: ProgressData, to name: String, written: Date) throws {
+        let file = folder.appendingPathComponent(name)
+        try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try ProgressStore.encoder.encode(d).write(to: file)
+        try FileManager.default.setAttributes([.modificationDate: written], ofItemAtPath: file.path)
+    }
+
+    func testOldVersion1FileDoesNotReplaceNewerBackup() throws {
+        let newer = sample()
+        var old = newer
+        old.settings.targetBand = 6
+        try write(old, to: "progress.json", written: Date(timeIntervalSinceNow: -30 * 86_400))
+        try write(newer, to: "Backups/BandUp-2026-12-20.json", written: Date(timeIntervalSinceNow: -86_400))
+        let store = ProgressStore(storage: try SwiftDataStorage(url: nil), documents: folder)
+        XCTAssertEqual(store.data, newer)
+        XCTAssertNotNil(store.storageNotice)
+    }
+
+    func testFallbackFileIsPickedUpAgain() throws {
+        let newest = sample()
+        try write(ProgressData(), to: "progress.json", written: Date(timeIntervalSinceNow: -86_400))
+        try write(newest, to: "progress-fallback.json", written: Date())
+        let store = ProgressStore(storage: try SwiftDataStorage(url: nil), documents: folder)
+        XCTAssertEqual(store.data, newest)
+        XCTAssertNil(store.storageNotice)
+    }
+
+    func testDamagedDatabaseIsSetAside() throws {
+        let url = folder.appendingPathComponent("Database/BandUp.store")
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data(repeating: 0x5A, count: 20_000).write(to: url)
+        do {
+            let opened = SwiftDataStorage.open(url)
+            XCTAssertTrue(opened.wasDamaged)
+            try XCTUnwrap(opened.storage).save(sample())
+        }
+        let names = try FileManager.default.contentsOfDirectory(atPath: folder.path)
+        XCTAssertTrue(names.contains { $0.hasPrefix("Database-damaged-") }, "The damaged file is kept")
+        let again = SwiftDataStorage.open(url)
+        XCTAssertFalse(again.wasDamaged)
+        XCTAssertEqual(again.storage?.load()?.settings.targetBand, 8.5)
+    }
+
+    func testWeeklyCopiesLeaveOtherFilesAlone() throws {
+        for day in 10...17 { try write(sample(), to: "Backups/BandUp-2024-01-\(day).json", written: Date(timeIntervalSinceNow: -86_400)) }
+        try write(sample(), to: "Backups/BandUp-backup-2024-01-01.json", written: Date(timeIntervalSinceNow: -86_400))
+        let storage = try SwiftDataStorage(url: nil)
+        try storage.save(sample())
+        _ = ProgressStore(storage: storage, documents: folder)
+        let names = try FileManager.default.contentsOfDirectory(atPath: folder.appendingPathComponent("Backups").path)
+        XCTAssertTrue(names.contains("BandUp-\(Day.key(Date())).json"), "A new weekly copy is due")
+        XCTAssertTrue(names.contains("BandUp-backup-2024-01-01.json"))
+        XCTAssertFalse(names.contains("BandUp-2024-01-10.json"), "The oldest weekly copy goes")
+    }
+
     func testBackupRoundTrip() throws {
         let store = ProgressStore(storage: try SwiftDataStorage(url: nil), documents: folder)
         let d = sample()
         try store.importData(try ProgressStore.encoder.encode(d))
         XCTAssertEqual(try ProgressStore.decoder.decode(ProgressData.self, from: store.exportData()), d)
         XCTAssertThrowsError(try store.importData(Data("nope".utf8)))
+        XCTAssertThrowsError(try store.importData(Data(#"{"name": "another app"}"#.utf8)), "Any other JSON file")
         XCTAssertEqual(store.data, d, "A bad file changes nothing")
     }
 
@@ -107,6 +163,79 @@ final class StoreTests: XCTestCase {
         XCTAssertTrue(store.today.plan.contains { $0.kind == .words && store.isDone($0) })
     }
 
+    func testRebuildKeepsTodaysStreak() throws {
+        let store = ProgressStore(storage: try SwiftDataStorage(url: nil), documents: folder)
+        let words = PlanStep(id: "v1", kind: .words, title: "Words", detail: "", minutes: 5, itemId: nil)
+        store.update { d in
+            d.days[Day.key(Date())] = DayRecord(plan: [words], done: ["v1"], completed: true)
+            d.settings.sessionMinutes = 60
+        }
+        XCTAssertEqual(store.streak, 1)
+        store.rebuildPlan(Fixture.catalog)
+        XCTAssertEqual(store.streak, 1)
+        XCTAssertFalse(store.todayBatches.allSatisfy { store.today.isBatchDone($0) }, "The new plan is still open")
+    }
+
+    func testStepCountsBeforeTheNewDayHasItsPlan() throws {
+        let store = ProgressStore(storage: try SwiftDataStorage(url: nil), documents: folder)
+        store.ensurePlan(Fixture.catalog)
+        store.update { $0.days = [:] }
+        store.complete(.words)
+        XCTAssertTrue(store.today.plan.contains { $0.kind == .words && store.isDone($0) })
+    }
+
+    func testTimeAwayIsNotPractice() throws {
+        let store = ProgressStore(storage: try SwiftDataStorage(url: nil), documents: folder)
+        store.leftApp(at: Date(timeIntervalSinceNow: -900))
+        store.returnedToApp(at: Date(timeIntervalSinceNow: -300))
+        store.addTime(1000)
+        XCTAssertEqual(Double(store.today.seconds), 400, accuracy: 2)
+        store.addTime(1000, onScreen: false)
+        XCTAssertEqual(Double(store.today.seconds), 1400, accuracy: 2)
+    }
+
+    func testLateMarkingKeepsNewerResults() throws {
+        let store = ProgressStore(storage: try SwiftDataStorage(url: nil), documents: folder)
+        let early = SpeakingLog(id: UUID(), date: Date(), itemId: "p1", title: "P", answers: [SpokenAnswer(question: "Q", file: "a.m4a", seconds: 20, transcript: nil)])
+        store.save(early)
+        var ready = early
+        ready.answers[0].transcript = "hello"
+        ready.selfBands = ["Pronunciation": 7]
+        store.save(ready)
+        var marked = early
+        marked.feedback = AIFeedback(overall: 7, criteria: [], strengths: [], corrections: [], priorities: [], improved: nil)
+        store.save(marked)
+        XCTAssertEqual(store.data.speakingLogs.count, 1)
+        XCTAssertEqual(store.data.speakingLogs[0].answers[0].transcript, "hello")
+        XCTAssertEqual(store.data.speakingLogs[0].selfBands, ["Pronunciation": 7])
+        XCTAssertEqual(store.data.speakingLogs[0].feedback?.overall, 7)
+    }
+
+    func testWritingClockStopsWhileThePhoneIsLocked() throws {
+        let store = ProgressStore(storage: try SwiftDataStorage(url: nil), documents: folder)
+        let model = WritingModel(task: try XCTUnwrap(ContentStore().writing.first))
+        model.load(store)
+        let start = Date()
+        for s in 1...4 { model.tick(start.addingTimeInterval(Double(s))) }
+        model.tick(start.addingTimeInterval(3604))
+        XCTAssertEqual(Double(model.used), 4, accuracy: 1)
+        model.tick(start.addingTimeInterval(3605))
+        XCTAssertEqual(Double(model.used), 5, accuracy: 1)
+    }
+
+    func testWidgetLinkKeepsAnActivityOpen() throws {
+        let app = AppState()
+        let link = try XCTUnwrap(URL(string: "bandup://today"))
+        app.tab = .practice
+        app.practicePath = [.reading("r1")]
+        app.open(url: link)
+        XCTAssertEqual(app.tab, .practice)
+        XCTAssertEqual(app.practicePath, [.reading("r1")])
+        app.practicePath = []
+        app.open(url: link)
+        XCTAssertEqual(app.tab, .today)
+    }
+
     func testEstimatesWeighOutsideMarkingMore() throws {
         let store = ProgressStore(storage: try SwiftDataStorage(url: nil), documents: folder)
         store.update { $0.baseline = ["speaking": 6.5] }
@@ -131,6 +260,12 @@ final class StoreTests: XCTestCase {
         XCTAssertEqual(store.saveWord("qanat,", context: "A qanat is a tunnel.", content: content), .added)
         XCTAssertEqual(store.data.customWords.first?.word, "qanat")
         XCTAssertEqual(store.saveWord(" . ", context: "", content: content), .invalid)
+    }
+
+    func testMissedQuizWordJoinsTheReview() throws {
+        let store = ProgressStore(storage: try SwiftDataStorage(url: nil), documents: folder)
+        store.bringBack("analyse")
+        XCTAssertEqual(store.dueCardIds(), ["analyse"])
     }
 
     func testWidgetSnapshot() throws {

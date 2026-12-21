@@ -10,6 +10,7 @@ struct WritingView: View {
     @State private var showChecklist = false
     @State private var confirmClear = false
     @State private var tickedSteps: Set<Int> = []
+    @Environment(\.scenePhase) private var scenePhase
 
     private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
@@ -28,7 +29,11 @@ struct WritingView: View {
             .pickerStyle(.segmented)
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
-            if pane == 0 { taskPane } else { answerPane(text: $model.text) }
+            // Both stay alive, so checking the task doesn't move the cursor.
+            ZStack {
+                taskPane.opacity(pane == 0 ? 1 : 0).allowsHitTesting(pane == 0).accessibilityHidden(pane != 0)
+                answerPane(text: $model.text).opacity(pane == 1 ? 1 : 0).allowsHitTesting(pane == 1).accessibilityHidden(pane != 1)
+            }
         }
         .screenBackground()
         .toolbar(.hidden, for: .tabBar)
@@ -55,6 +60,10 @@ struct WritingView: View {
         .onDisappear {
             model.save(progress)
             model.logTime(progress)
+        }
+        .onChange(of: pane) { _, _ in Keyboard.hide() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { model.save(progress) }
         }
         .onChange(of: model.text) { _, _ in model.changed(progress) }
         .sheet(isPresented: $showChecklist) { checklist }
@@ -119,7 +128,7 @@ struct WritingView: View {
                                 if tickedSteps.contains(i) { tickedSteps.remove(i) } else { tickedSteps.insert(i) }
                             } label: {
                                 HStack(alignment: .firstTextBaseline, spacing: 12) {
-                                    Image(systemName: tickedSteps.contains(i) ? "checkmark.circle.fill" : "circle").foregroundStyle(Color.accentColor)
+                                    Image(systemName: tickedSteps.contains(i) ? "checkmark.circle.fill" : "circle").foregroundStyle(Color.accentColor).accessibilityHidden(true)
                                     Text(item).font(.subheadline).multilineTextAlignment(.leading).foregroundStyle(.primary)
                                     Spacer(minLength: 0)
                                 }
@@ -184,7 +193,7 @@ struct RevisionView: View {
     @Environment(ProgressStore.self) private var progress
     @State private var pane = 0
     @State private var bands: [String: Double] = [:]
-    @State private var savedBands = false
+    @State private var marking = FeedbackModel()
 
     private var revision: WritingRevision? { progress.data.revisions.first { $0.id == revisionId } }
 
@@ -221,30 +230,25 @@ struct RevisionView: View {
     @ViewBuilder
     private func review(_ r: WritingRevision) -> some View {
         if let f = r.feedback { FeedbackResultView(feedback: f) }
-        FindingsCard(findings: EssayChecker.check(r.text, task: task.task))
+        FindingsCard(text: r.text, task: task.task)
         MarkingCard(hasFeedback: r.feedback != nil,
                     jsonPrompt: FeedbackPrompt.writingJSON(task: task, text: r.text, seconds: r.seconds),
                     copyPrompt: FeedbackPrompt.writing(task: task, text: r.text, seconds: r.seconds),
-                    criteria: Rubric.writing(task: task.task).map(\.name)) { feedback in
-            var updated = r
+                    criteria: Rubric.writing(task: task.task).map(\.name),
+                    model: marking) { feedback in
+            var updated = progress.data.revisions.first { $0.id == r.id } ?? r
             updated.feedback = feedback
             progress.save(updated)
             progress.setBand(id: r.id, skill: .writing, itemId: task.id, title: task.title, band: feedback.overall, source: .ai)
         }
-        RubricPicker(criteria: Rubric.writing(task: task.task), bands: $bands)
-            .onChange(of: bands) { _, _ in savedBands = false }
-        Button(savedBands ? "Rating saved" : "Save my rating") {
+        SelfRating(criteria: Rubric.writing(task: task.task), bands: $bands, saved: r.selfBands) {
             var updated = r
             updated.selfBands = bands
             progress.save(updated)
             if r.feedback == nil, let band = updated.band {
                 progress.setBand(id: r.id, skill: .writing, itemId: task.id, title: task.title, band: band, source: .selfRated)
             }
-            savedBands = true
         }
-        .buttonStyle(SecondaryButtonStyle())
-        .disabled(bands.count < 4 || savedBands)
-        .opacity(bands.count < 4 ? 0.5 : 1)
         BandLogger(skill: .writing, itemId: task.id, title: task.title, id: r.id)
         VStack(alignment: .leading, spacing: 10) {
             Text("Check these yourself").font(.headline)
@@ -305,6 +309,7 @@ struct BandLogger: View {
                     saved = true
                 }
                 .buttonStyle(.bordered)
+                .controlSize(.large)
                 .disabled(saved)
             }
         }
@@ -343,7 +348,7 @@ struct RevisionsView: View {
     private func comparison(new: WritingRevision, old: WritingRevision) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Latest against the one before").font(.headline)
-            HStack {
+            StatRow {
                 change("Words", new.words - old.words)
                 change("Minutes", (new.seconds - old.seconds) / 60)
                 if let a = new.band, let b = old.band {

@@ -36,6 +36,7 @@ struct DrivingView: View {
     let request: AppState.AudioRequest
     @Environment(ContentStore.self) private var content
     @Environment(ProgressStore.self) private var progress
+    @Environment(AppState.self) private var app
     @Environment(\.dismiss) private var dismiss
     private var player: SpeechPlayer { SpeechPlayer.shared }
 
@@ -149,6 +150,8 @@ struct DrivingView: View {
             mix = new.mix
             prepare(autoplay: new.autoplay)
         }
+        // Also when a link closes this screen. A new request is already playing its own round.
+        .onDisappear { if app.audio == nil { finishSession() } }
     }
 
     private var statusText: String {
@@ -162,22 +165,20 @@ struct DrivingView: View {
 
     /// Loads a round. When it ends, the next one starts by itself until you stop it.
     private func prepare(autoplay: Bool) {
-        progress.addTime(player.takePlayedSeconds())
+        // The first round drops what other screens played: they count their own time.
+        let played = player.takePlayedSeconds()
+        if loadedMix != nil { progress.addTime(played, onScreen: false) }
         let segments = DrivingPlaylist.build(mix, content: content, progress: progress)
         loadedMix = mix
         player.rate = 1.0
         player.load(segments, title: "BandUp · \(mix.title)")
-        player.onFinish = {
-            progress.addTime(player.takePlayedSeconds())
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                if player.state == .finished { prepare(autoplay: true) }
-            }
-        }
+        // Straight away, because a silent gap can stop the app behind the lock screen.
+        player.onFinish = { prepare(autoplay: true) }
         if autoplay { player.play() }
     }
 
     private func finishSession() {
-        progress.addTime(player.takePlayedSeconds())
+        progress.addTime(player.takePlayedSeconds(), onScreen: false)
         player.stop()
     }
 }

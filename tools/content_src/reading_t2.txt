@@ -13,7 +13,7 @@ In the second half of the twentieth century, the system went into decline. Diese
 3 | The mother well at Gonabad took longer to dig than any other. | NOT GIVEN | The passage says it is the deepest known example, but not how long it took to dig. | The deepest known example, at Gonabad in north-eastern Iran, goes down roughly three hundred metres.
 4 | Muqannis usually began digging the tunnel at the mother well. | FALSE | They started at the lower end and worked back towards the mother well. | who usually started at the lower end and worked their way back towards the mother well
 5 | A share in the water of a qanat could be sold to another person. | TRUE | Shares "could be bought, sold or left to one's children". | they could be bought, sold or left to one's children
-6 | The falaj in Oman is older than the qanats of Iran. | NOT GIVEN | They share a basic design, but their ages are not compared. | falaj in Oman, khettara in Morocco and foggara in Algeria
+6 | The falaj channels in Oman are longer than the qanats of Iran. | NOT GIVEN | They share a basic design, but their lengths are not compared. | falaj in Oman, khettara in Morocco and foggara in Algeria
 @group Sentence Completion | text | 2 | Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.
 7 | If the slope of a tunnel was too shallow, the channel would become full of ______. | mud | The water would hardly move and mud would collect. | the water would hardly move and the channel would fill with mud
 8 | Earth was removed from the tunnel in ______. | leather buckets / buckets | The shafts allowed the earth to be lifted out in leather buckets. | allowed the earth to be lifted out in leather buckets

@@ -86,6 +86,23 @@ final class PlannerTests: XCTestCase {
         XCTAssertTrue(Planner.week(i).days.allSatisfy { !$0.steps.isEmpty })
     }
 
+    func testRemindersFireAtTheSameMomentWithAHijriCalendar() {
+        var hijri = Calendar(identifier: .islamicUmmAlQura)
+        hijri.timeZone = .current
+        let now = Fixture.day("2026-12-22").addingTimeInterval(8 * 3600)
+        func fires(_ calendar: Calendar) -> [Date?] {
+            Reminders.plan(settings: AppSettings(), week: nil, todayCompleted: false, streakSafe: false, streak: 0, now: now, calendar: calendar).map(\.fire.date)
+        }
+        XCTAssertEqual(fires(hijri), fires(Fixture.calendar))
+        XCTAssertEqual(fires(Fixture.calendar).first, Fixture.day("2026-12-22").addingTimeInterval(20 * 3600))
+    }
+
+    func testDayKeys() {
+        XCTAssertEqual(Day.date("2026-12-22").map(Day.key), "2026-12-22")
+        XCTAssertNil(Day.date("2026-13-40"))
+        XCTAssertNil(Day.date("backup-2026-12-22"))
+    }
+
     func testReminders() {
         var s = AppSettings()
         s.practiceTimes = [17 * 60, 20 * 60 + 30]
@@ -99,6 +116,9 @@ final class PlannerTests: XCTestCase {
         XCTAssertFalse(safe.contains { $0.id == "nudge-2026-12-22" })
         let done = Reminders.plan(settings: s, week: week, todayCompleted: true, streakSafe: true, streak: 5, now: now, calendar: Fixture.calendar)
         XCTAssertFalse(done.contains { $0.id.contains("2026-12-22") })
+        let early = Fixture.day("2026-12-22").addingTimeInterval(8 * 3600)
+        let first = Reminders.plan(settings: s, week: week, todayCompleted: false, streakSafe: true, streak: 5, doneToday: [0], now: early, calendar: Fixture.calendar)
+        XCTAssertEqual(first.first?.id, "daily-2026-12-22-1", "Batch 1 was finished early, so only batch 2 gets a reminder")
         s.reminderEnabled = false
         XCTAssertTrue(Reminders.plan(settings: s, week: week, todayCompleted: false, streakSafe: false, streak: 0, now: now).isEmpty)
     }

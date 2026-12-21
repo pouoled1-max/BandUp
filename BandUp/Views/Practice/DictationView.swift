@@ -46,6 +46,11 @@ struct DictationView: View {
                     }
                     .card()
 
+                    if scores.count < 5, progress.today.plan.contains(where: { $0.kind == .dictation && !progress.isDone($0) }) {
+                        Text("Check five sentences to finish this step in your plan.")
+                            .font(.footnote).foregroundStyle(Theme.soft).padding(.horizontal, 4)
+                    }
+
                     if checked {
                         let result = Self.compare(typed: typed, target: line.line.text)
                         VStack(alignment: .leading, spacing: 10) {

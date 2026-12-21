@@ -36,13 +36,13 @@ us-m Man: No problem at all. Thank you so much for your help.
 N1: That is the end of part one.
 @group Form Completion | text | 2 | Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.
 1 | Name: Daniel ______ | Hewson | He corrects the officer's spelling: H-E-W-S-O-N. | No, it's H, E, W, S, O, N.
-2 | Departure time of train: ______ | 9.40 / 9:40 / nine forty / 940 / 09:40 / 9 40 | He wanted the 9.10 but missed it. | so it was the nine forty
+2 | Departure time of train: ______ | 9.40 / 9:40 / nine forty / 940 / 09:40 / 09.40 / 9 40 / 9.40 am / 9:40 am / 9.40am / 9:40am | He wanted the 9.10 but missed it. | so it was the nine forty
 3 | Travelling from Oxford to ______ | Bristol | He was going to Bristol. | I was going to Bristol.
 4 | Carriage: ______ | F | His reservation was in B, but he moved to F because it was quieter. | so I moved along to carriage F
 5 | Position of bag: under the ______ | seat | Usually he uses the shelf, but the bag was heavy. | I pushed it under the seat
 6 | Bag: medium backpack, colour ______ | dark green / green | "It's dark green." | It's dark green.
 7 | Special feature: a red ______ on the zip | ribbon | His daughter tied it there so he could spot the bag. | there's a small red ribbon tied to the zip
-8 | Most valuable item inside: ______ | camera / a camera | The laptop was in his other bag, so the camera is the important item. | the important thing, which is my camera
+8 | Most valuable item inside: ______ | camera | The laptop was in his other bag, so the camera is the important item. | the important thing, which is my camera
 9 | Value of item: £ ______ | 350 / three hundred and fifty | £420 is the normal price. The form needs what he paid. | We just need what you paid, so three hundred and fifty.
 10 | Must bring: his ______ | passport | A train ticket is not enough. | we'll need to see your passport or another photo document
 
@@ -102,7 +102,7 @@ au-m Ben: Yes. The sleep laboratory would give the best data, but it costs too m
 in-f Priya: So we've decided on a sleep diary. People fill it in each morning, and we can have as many people as we like.
 gb-m Supervisor: That's sensible, although you do need to be aware of its weakness.
 in-f Priya: You mean that people won't bother to fill it in?
-gb-m Supervisor: Not so much that. Most do, if you remind them. The difficulty is that people are not very good at judging how long they've slept. They usually think it's less than it really is.
+gb-m Supervisor: Not so much that. Most do, if you remind them. The difficulty is that people are not very good at judging how long they've slept. They usually think it's more than it really is.
 au-m Ben: So we should mention that when we discuss the results.
 gb-m Supervisor: Exactly. And who are you going to ask? You've written first-year students.
 in-f Priya: We did think about comparing first years with final years, but we've changed our minds. We'd like to look at first years only, and compare people living in halls with people in private flats.
@@ -167,7 +167,7 @@ ie-f Lecturer: The next step is the most important one. The seeds are dried slow
 ie-f Lecturer: Once they're dry, the seeds are sealed in containers, usually made of glass or foil, and stored at about minus twenty degrees. In these conditions, many kinds of seed can survive for decades, and some for centuries.
 ie-f Lecturer: But a seed bank isn't a museum. Every ten years or so, a few seeds are taken out and planted to test them. If fewer than about three quarters of them grow, the whole collection has to be replaced with fresh seeds.
 ie-f Lecturer: Now, the best known seed bank is probably the Svalbard Global Seed Vault, which opened in two thousand and eight. It's on a Norwegian island, deep inside a mountain. The location was chosen because the ground there is permanently frozen, so the seeds should stay cold even if the electricity fails.
-ie-f Lecturer: Svalbard works a little like a safety deposit box. Countries send copies of their seeds, but they remain the owner of them. Nobody else is allowed to open the boxes.
+ie-f Lecturer: Svalbard works a little like a safety deposit box. Countries send copies of their seeds, but the seeds still belong to them. Nobody else is allowed to open the boxes.
 ie-f Lecturer: The first country to ask for seeds back, or rather the first organisation, was a research centre from Syria. It had lost access to its own collection because of the war. In two thousand and fifteen it withdrew seeds from Svalbard, planted them in Lebanon and Morocco, and later returned new copies to the vault.
 ie-f Lecturer: There are limits, of course. Some seeds can't be dried at all. Many tropical trees, and also crops such as cocoa and avocado, have seeds that die when they lose water. For these plants, scientists have to keep living collections, in gardens or in laboratories.
 ie-f Lecturer: And there's a deeper criticism. A seed in a freezer has stopped evolving, while the world outside keeps changing. That's why most experts say that seed banks should support the protection of natural habitats, and never replace it.

@@ -3,6 +3,7 @@ import Charts
 
 struct ProgressTabView: View {
     @Environment(ProgressStore.self) private var progress
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         ScrollView {
@@ -54,7 +55,7 @@ struct ProgressTabView: View {
                 }
             }
             .accessibilityElement(children: .combine)
-            HStack { ForEach(Skill.allCases) { BandCell(label: $0.title, band: progress.estimate($0)) } }
+            BandRow(bands: progress.bands)
             Divider()
             VStack(alignment: .leading, spacing: 8) {
                 goal("Minimum of \(Bands.format(settings.requiredBand)) overall", met: overall.map { $0 >= settings.requiredBand })
@@ -69,7 +70,7 @@ struct ProgressTabView: View {
 
     private func goal(_ text: String, met: Bool?) -> some View {
         HStack(spacing: 10) {
-            Image(systemName: met == true ? "checkmark.circle.fill" : "circle").foregroundStyle(met == true ? Theme.good : Theme.soft)
+            Image(systemName: met == true ? "checkmark.circle.fill" : "circle").foregroundStyle(met == true ? Theme.good : Theme.soft).accessibilityHidden(true)
             Text(text).font(.subheadline)
             Spacer()
             Text(met == nil ? "No data yet" : (met! ? "Reached" : "Not yet")).font(.subheadline).foregroundStyle(Theme.soft)
@@ -84,7 +85,7 @@ struct ProgressTabView: View {
                 Text("Band over time").font(.headline)
                 Text("The dashed line is your minimum for each skill.").font(.footnote).foregroundStyle(Theme.soft)
             }
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 16), GridItem(.flexible())], spacing: 18) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16), count: typeSize.isAccessibilitySize ? 1 : 2), spacing: 18) {
                 ForEach(Skill.allCases) { TrendChart(skill: $0, points: progress.bandHistory($0).suffix(20), goal: progress.settings.minimumSkillBand) }
             }
         }
@@ -93,7 +94,7 @@ struct ProgressTabView: View {
 
     private var activityCard: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack {
+            StatRow {
                 StatPill(icon: "flame.fill", value: "\(progress.streak)", label: "day streak")
                 StatPill(icon: "checkmark.square", value: "\(progress.totalBatches)", label: "batches")
                 StatPill(icon: "clock", value: progress.totalMinutes.minutesText, label: "practised")
@@ -202,7 +203,7 @@ struct WeeklyReportView: View {
                     }
                 }
                 .card(padding: 18)
-                HStack {
+                StatRow {
                     StatPill(icon: "checkmark.square", value: r.batchesPlanned == 0 ? "\(r.batchesDone)" : "\(r.batchesDone) of \(r.batchesPlanned)", label: "batches")
                     StatPill(icon: "clock", value: r.minutes.minutesText, label: "practised")
                     StatPill(icon: "calendar", value: "\(r.activeDays) of 7", label: "active days")
@@ -221,7 +222,7 @@ struct WeeklyReportView: View {
                             if let a = line.accuracy {
                                 VStack(alignment: .trailing, spacing: 2) {
                                     Text("\(Int((a * 100).rounded()))%").font(.system(.headline, design: .rounded))
-                                    if let before = line.previousAccuracy { Text("\(change(a, before)) on last week").font(.footnote).foregroundStyle(Theme.soft) }
+                                    if let before = line.previousAccuracy { Text(change(a, before)).font(.footnote).foregroundStyle(Theme.soft).multilineTextAlignment(.trailing) }
                                 }
                             }
                         }
@@ -247,7 +248,8 @@ struct WeeklyReportView: View {
 
     private func change(_ now: Double, _ before: Double) -> String {
         let d = Int(((now - before) * 100).rounded())
-        return d == 0 ? "Same" : (d > 0 ? "+\(d)" : "\(d)")
+        if d == 0 { return "Same as last week" }
+        return "\(d > 0 ? "Up" : "Down") \(abs(d)) \(abs(d) == 1 ? "point" : "points") on last week"
     }
 }
 
@@ -261,6 +263,7 @@ struct Heatmap: View {
         let today = cal.startOfDay(for: Date())
         let weekday = (cal.component(.weekday, from: today) - cal.firstWeekday + 7) % 7
         let start = cal.date(byAdding: .day, value: -(weeks - 1) * 7 - weekday, to: today) ?? today
+        let finished = days.filter { $0.key >= Day.key(start) && $0.value.keepsStreak }.count
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 4) {
                 ForEach(0..<weeks, id: \.self) { w in
@@ -284,7 +287,7 @@ struct Heatmap: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Activity in the last ten weeks")
-        .accessibilityValue("\(days.values.filter(\.keepsStreak).count) days with a finished batch")
+        .accessibilityValue("\(finished == 1 ? "1 day" : "\(finished) days") with a finished batch")
     }
 
     private func color(_ rec: DayRecord?, future: Bool) -> Color {
@@ -332,6 +335,8 @@ struct MistakesView: View {
                                         Text(found.set.title).font(.caption).foregroundStyle(Theme.soft).lineLimit(1)
                                         Spacer()
                                         Tag(text: m.kind)
+                                        Image(systemName: open.contains(m.id) ? "chevron.up" : "chevron.down")
+                                            .font(.footnote.weight(.semibold)).foregroundStyle(Theme.soft).accessibilityHidden(true)
                                     }
                                     Text("\(found.question.number). \(found.question.prompt)")
                                         .font(.subheadline.weight(.medium))
@@ -339,8 +344,10 @@ struct MistakesView: View {
                                         .fixedSize(horizontal: false, vertical: true)
                                 }
                                 .foregroundStyle(.primary)
+                                .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
+                            .accessibilityValue(open.contains(m.id) ? "Expanded" : "Collapsed")
                             if open.contains(m.id) {
                                 let opts = found.group.options(for: found.question)
                                 if found.group.style == .choice && !opts.isEmpty {
@@ -348,8 +355,6 @@ struct MistakesView: View {
                                         ForEach(opts, id: \.key) { Text($0.label).font(.caption).foregroundStyle(Theme.soft) }
                                     }
                                 }
-                                Text("You answered: \(Grader.displayGiven(m.yourAnswer, question: found.question, group: found.group))")
-                                    .font(.subheadline)
                                 FeedbackView(question: found.question, group: found.group, given: m.yourAnswer, correct: false)
                                 Button("Got it") { withAnimation { progress.setReviewed(m) } }
                                     .buttonStyle(SecondaryButtonStyle())
@@ -394,6 +399,7 @@ struct HistoryView: View {
     }
 
     var body: some View {
+        let entries = self.entries
         List {
             if entries.isEmpty {
                 Text("Nothing yet. Everything you finish is listed here.").foregroundStyle(Theme.soft)
@@ -402,13 +408,16 @@ struct HistoryView: View {
                 HStack(spacing: 12) {
                     IconBadge(systemName: e.skill.icon)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(e.title).font(.subheadline.weight(.medium)).lineLimit(1)
+                        Text(e.title).font(.subheadline.weight(.medium)).lineLimit(2)
                         Text("\(e.date.formatted(date: .abbreviated, time: .shortened)) · \(e.detail)")
                             .font(.caption).foregroundStyle(Theme.soft)
                     }
                     Spacer()
                     Text(e.score).font(.system(.subheadline, design: .rounded).weight(.semibold))
                 }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(e.skill.title), \(e.title)")
+                .accessibilityValue("\(e.score), \(e.detail), \(e.date.formatted(date: .abbreviated, time: .shortened))")
             }
         }
         .scrollContentBackground(.hidden)

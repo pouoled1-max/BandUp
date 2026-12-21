@@ -12,6 +12,9 @@ final class WritingModel {
     private var startedAt = Date()
     private var countedSeconds = 0
     private var lastSaved = Date.distantPast
+    /// When the screen was left. The clock stands still until it opens again.
+    @ObservationIgnored private var leftAt: Date?
+    @ObservationIgnored private var pendingSave: DispatchWorkItem?
 
     init(task: WritingTask) { self.task = task }
 
@@ -20,7 +23,7 @@ final class WritingModel {
     var words: Int { WordCount.count(text) }
 
     func load(_ progress: ProgressStore) {
-        guard !loaded else { return }
+        guard !loaded else { resume(); return }
         loaded = true
         if let d = progress.draft(task.id) {
             text = d.text
@@ -30,10 +33,31 @@ final class WritingModel {
         now = Date()
     }
 
-    func tick(_ date: Date) { now = date }
+    private func resume() {
+        guard let leftAt else { return }
+        startedAt += Date().timeIntervalSince(leftAt)
+        self.leftAt = nil
+        now = Date()
+    }
 
+    func tick(_ date: Date) {
+        guard leftAt == nil else { return }
+        // Ticks stop while the app is in the background. That isn't writing time.
+        let gap = date.timeIntervalSince(now)
+        if gap > 5 { startedAt += gap }
+        now = date
+    }
+
+    /// Saves at most every three seconds while typing, and once more just after the last key.
     func changed(_ progress: ProgressStore) {
-        if Date().timeIntervalSince(lastSaved) > 3 { save(progress) }
+        pendingSave?.cancel()
+        if Date().timeIntervalSince(lastSaved) > 3 { save(progress); return }
+        let work = DispatchWorkItem { [weak self, weak progress] in
+            guard let self, let progress else { return }
+            self.save(progress)
+        }
+        pendingSave = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1, execute: work)
     }
 
     func save(_ progress: ProgressStore) {
@@ -43,16 +67,19 @@ final class WritingModel {
         progress.saveDraft(task.id, text: text, seconds: used)
     }
 
-    /// Adds the time since the last call to today's practice time.
+    /// Called when the screen is left. Adds the time since the last call to today's practice time.
     func logTime(_ progress: ProgressStore) {
-        let seconds = max(0, Int(Date().timeIntervalSince(startedAt)))
-        progress.addTime(seconds - countedSeconds)
+        tick(Date())
+        let end = leftAt ?? now
+        let seconds = max(0, Int(end.timeIntervalSince(startedAt)))
+        progress.addTime(seconds - countedSeconds, onScreen: false)
         countedSeconds = seconds
+        leftAt = end
     }
 
     /// Stores this version. The draft stays open, so the next version can start from it.
     func finish(_ progress: ProgressStore) -> UUID {
-        now = Date()
+        tick(Date())
         save(progress)
         logTime(progress)
         let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -69,6 +96,7 @@ final class WritingModel {
         text = ""
         baseSeconds = 0
         countedSeconds = 0
+        leftAt = nil
         startedAt = Date()
         now = Date()
         progress.clearDraft(task.id)

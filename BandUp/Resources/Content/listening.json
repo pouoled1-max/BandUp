@@ -182,7 +182,7 @@
    {
     "speaker": "Receptionist",
     "voice": "gb-m",
-    "text": "Lovely, I'll put that down. You'll get an email confirming everything later today.",
+    "text": "Lovely, I'll put that down. You'll get a text message confirming everything later today.",
     "pause": null
    },
    {
@@ -1091,7 +1091,7 @@
    {
     "speaker": "Lecturer",
     "voice": "gb-m",
-    "text": "Third, there's the shape of the city itself. Tall buildings close together trap heat between them, and they also block the wind, which would otherwise carry warm air away.",
+    "text": "Third, there's the shape of the city itself. Tall buildings standing close together trap heat between them, and they also block the wind, which would otherwise carry warm air away.",
     "pause": null
    },
    {
@@ -1179,9 +1179,10 @@
       "prompt": "Fewer plants means less cooling through ______.",
       "options": null,
       "answers": [
-       "evaporation"
+       "evaporation",
+       "evapotranspiration"
       ],
-      "explanation": "'Cooling through evaporation.' Evapotranspiration is the scientific term, but the notes need one simple word.",
+      "explanation": "'Cooling through evaporation.' Evapotranspiration, the scientific term for the whole process, is also accepted.",
       "evidence": "cooling through evaporation"
      },
      {
@@ -1212,9 +1213,10 @@
       "prompt": "Effect: higher demand for ______ on hot days.",
       "options": null,
       "answers": [
-       "electricity"
+       "electricity",
+       "energy"
       ],
-      "explanation": "'The demand for electricity rises sharply.'",
+      "explanation": "The effect is on energy: 'the demand for electricity rises sharply'.",
       "evidence": "the demand for electricity rises sharply"
      },
      {
@@ -1517,7 +1519,12 @@
        "nine forty",
        "940",
        "09:40",
-       "9 40"
+       "09.40",
+       "9 40",
+       "9.40 am",
+       "9:40 am",
+       "9.40am",
+       "9:40am"
       ],
       "explanation": "He wanted the 9.10 but missed it.",
       "evidence": "so it was the nine forty"
@@ -1584,8 +1591,7 @@
       "prompt": "Most valuable item inside: ______",
       "options": null,
       "answers": [
-       "camera",
-       "a camera"
+       "camera"
       ],
       "explanation": "The laptop was in his other bag, so the camera is the important item.",
       "evidence": "the important thing, which is my camera"
@@ -2154,7 +2160,7 @@
    {
     "speaker": "Supervisor",
     "voice": "gb-m",
-    "text": "Not so much that. Most do, if you remind them. The difficulty is that people are not very good at judging how long they've slept. They usually think it's less than it really is.",
+    "text": "Not so much that. Most do, if you remind them. The difficulty is that people are not very good at judging how long they've slept. They usually think it's more than it really is.",
     "pause": null
    },
    {
@@ -2588,7 +2594,7 @@
    {
     "speaker": "Lecturer",
     "voice": "ie-f",
-    "text": "Svalbard works a little like a safety deposit box. Countries send copies of their seeds, but they remain the owner of them. Nobody else is allowed to open the boxes.",
+    "text": "Svalbard works a little like a safety deposit box. Countries send copies of their seeds, but the seeds still belong to them. Nobody else is allowed to open the boxes.",
     "pause": null
    },
    {
@@ -3244,7 +3250,7 @@
    {
     "speaker": "Marcus",
     "voice": "gb-m",
-    "text": "We are. Last year we recycled a lot of plastic, but we'd rather not have it at all. So this year, food will be served on plates that you return afterwards. You pay a pound when you get your food, and you get it back with the plate.",
+    "text": "We are. Last year we recycled a lot of plastic, but we'd rather not have it at all. So this year, food will be served on plates that you return afterwards. You pay a pound when you get your food, and you get it back when you return the plate.",
     "pause": null
    },
    {
@@ -3814,7 +3820,7 @@
    {
     "speaker": "Omar",
     "voice": "us-m",
-    "text": "I'm not sure we should write that separately. Could we each do our own list first, and then see where we agree?",
+    "text": "I'm not sure we'll have the same ideas for that. Could we each do our own list first, and then see where we agree?",
     "pause": null
    },
    {

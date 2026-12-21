@@ -32,6 +32,7 @@ struct WeeklyReport: Equatable {
         let previousStart = calendar.date(byAdding: .day, value: -7, to: start) ?? start
         let keys = (0..<7).map { Day.key(calendar.date(byAdding: .day, value: $0, to: start) ?? start) }
         let days = keys.compactMap { data.days[$0] }
+        let missedDays = keys.filter { data.days[$0] == nil }
 
         func attempts(_ skill: Skill, from: Date, to: Date?) -> [Attempt] {
             data.attempts.filter { a in a.skill == skill && a.date >= from && a.date < (to ?? .distantFuture) }
@@ -71,6 +72,8 @@ struct WeeklyReport: Equatable {
             done += day.batchesDone
             planned += max(day.batchesDone, Batch.split(day.plan).count)
         }
+        // Days when the app wasn't opened were planned too.
+        for key in missedDays { planned += data.week?.day(key)?.batches.count ?? 0 }
         let due = data.cards.values.filter { $0.due <= now }.count
 
         return WeeklyReport(

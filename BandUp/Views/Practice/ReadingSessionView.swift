@@ -16,6 +16,8 @@ struct ReadingSessionView: View {
     @State private var confirmSubmit = false
     @State private var confirmQuit = false
     @State private var picked: PickedWord?
+    @State private var passageText = NSAttributedString()
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     private var limit: TimeInterval { TimeInterval(passage.minutes * 60) }
@@ -28,8 +30,14 @@ struct ReadingSessionView: View {
             case .running: running
             case .results(let attempt):
                 ScrollView {
-                    ResultsView(set: passage, attempt: attempt) { dismiss() }
-                        .padding(16)
+                    VStack(spacing: 16) {
+                        ResultsView(set: passage, attempt: attempt)
+                        EvidenceView(title: "Passage", groups: passage.groups, answers: attempt.answers) {
+                            PassageRenderer.render(passage, highlights: [])
+                        }
+                        Button("Done") { dismiss() }.buttonStyle(PrimaryButtonStyle())
+                    }
+                    .padding(16)
                 }
                 .screenBackground()
             }
@@ -48,13 +56,16 @@ struct ReadingSessionView: View {
             Button("Submit") { submit() }
             Button("Keep working", role: .cancel) {}
         } message: {
-            Text("\(passage.questions.count - sheet.answeredCount(passage)) questions are still empty.")
+            Text(sheet.emptyText(passage))
         }
         .confirmationDialog("Leave this passage?", isPresented: $confirmQuit, titleVisibility: .visible) {
             Button("Leave without saving", role: .destructive) { dismiss() }
             Button("Stay", role: .cancel) {}
         }
         .sheet(item: $picked) { WordSheet(picked: $0, hideMeaning: sheet.mode == .test && isRunning) }
+        .keepsScreenOn(isRunning)
+        .onChange(of: pane) { _, _ in Keyboard.hide() }
+        .onChange(of: typeSize) { _, _ in renderPassage() }
         .onAppear(perform: screenshotSetup)
     }
 
@@ -67,13 +78,23 @@ struct ReadingSessionView: View {
                 Button("Quit") { confirmQuit = true }
             }
             ToolbarItem(placement: .principal) {
-                Text(sheet.mode == .test ? max(0, limit - elapsed).clock : elapsed.clock)
-                    .font(.system(.headline, design: .rounded).monospacedDigit())
-                    .foregroundStyle(sheet.mode == .test && limit - elapsed < 120 ? Theme.bad : .primary)
+                if sheet.mode == .test {
+                    Text(max(0, limit - elapsed).clock)
+                        .font(.system(.headline, design: .rounded).monospacedDigit())
+                        .foregroundStyle(limit - elapsed < 120 ? Theme.bad : .primary)
+                        .accessibilityLabel("Time left")
+                        .accessibilityValue(max(0, limit - elapsed).clock)
+                } else {
+                    Text("Practice").font(.headline)
+                }
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
-                    Button("Clear my highlights", systemImage: "eraser") { progress.clearHighlights(passage.id) }
+                    Button("Clear my highlights", systemImage: "eraser", role: .destructive) {
+                        progress.clearHighlights(passage.id)
+                        renderPassage()
+                    }
+                    .disabled(progress.highlights(passage.id).isEmpty)
                 } label: { Image(systemName: "ellipsis.circle") }
                     .accessibilityLabel("Options")
             }
@@ -112,7 +133,13 @@ struct ReadingSessionView: View {
         startedAt = Date()
         now = Date()
         pane = 0
+        renderPassage()
         phase = .running
+    }
+
+    /// Built once and kept: the clock redraws this screen every second.
+    private func renderPassage() {
+        passageText = PassageRenderer.render(passage, highlights: progress.highlights(passage.id))
     }
 
     // MARK: Running
@@ -128,18 +155,19 @@ struct ReadingSessionView: View {
             .padding(.vertical, 8)
 
             ZStack {
-                WordTextView(text: PassageRenderer.render(passage, highlights: progress.highlights(passage.id)),
+                WordTextView(text: passageText,
                              scrolls: true,
-                             onHighlight: { progress.addHighlight($0, passageId: passage.id) },
+                             onHighlight: { progress.addHighlight($0, passageId: passage.id); renderPassage() },
                              onTapWord: { picked = $0 })
                 .opacity(pane == 0 ? 1 : 0)
                 .allowsHitTesting(pane == 0)
+                .accessibilityHidden(pane != 0)
 
                 ScrollView {
                     VStack(spacing: 14) {
                         ForEach(passage.groups) { QuestionGroupView(group: $0, sheet: sheet) }
                         Button(sheet.mode == .test ? "Submit answers" : "Finish") {
-                            if sheet.mode == .test && sheet.answeredCount(passage) < passage.questions.count {
+                            if sheet.answeredCount(passage) < passage.questions.count {
                                 confirmSubmit = true
                             } else {
                                 submit()
@@ -153,6 +181,7 @@ struct ReadingSessionView: View {
                 .scrollDismissesKeyboard(.interactively)
                 .opacity(pane == 1 ? 1 : 0)
                 .allowsHitTesting(pane == 1)
+                .accessibilityHidden(pane != 1)
             }
         }
         .screenBackground()
@@ -161,6 +190,9 @@ struct ReadingSessionView: View {
     private func submit() {
         guard !sheet.submitted else { return }
         sheet.submitted = true
+        confirmSubmit = false
+        confirmQuit = false
+        Keyboard.hide()
         let seconds = Int(Date().timeIntervalSince(startedAt))
         let attempt = progress.recordAttempt(set: passage, skill: .reading, mode: sheet.mode, answers: sheet.answers, seconds: seconds)
         phase = .results(attempt)
@@ -197,7 +229,7 @@ struct ModePicker: View {
                             Text(mode.detail).font(.subheadline).foregroundStyle(Theme.soft).multilineTextAlignment(.leading)
                         }
                         Spacer()
-                        Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                        Image(systemName: "chevron.right").foregroundStyle(.tertiary).accessibilityHidden(true)
                     }
                     .foregroundStyle(.primary)
                     .card()
@@ -249,5 +281,12 @@ enum PassageRenderer {
             out.addAttribute(.backgroundColor, value: UIColor.systemYellow.withAlphaComponent(0.35), range: r)
         }
         return out
+    }
+}
+
+extension AnswerSheet {
+    func emptyText(_ set: QuestionSet) -> String {
+        let empty = set.questions.count - answeredCount(set)
+        return empty == 1 ? "1 question is still empty." : "\(empty) questions are still empty."
     }
 }

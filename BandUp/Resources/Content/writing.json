@@ -110,7 +110,7 @@
     }
    ]
   },
-  "model": "The line graph illustrates how much time per day adults aged 18 to 34 in one city spent on social media, television, reading and exercise from 2010 to 2025.\n\nOverall, the time devoted to social media rose sharply, while television viewing fell by about half. As a result, social media overtook television as the most popular activity. Exercise increased steadily, whereas reading changed very little.\n\nIn 2010, television was clearly dominant at 150 minutes a day, more than three times the figure for social media (45 minutes). Over the following years the two trends moved in opposite directions. Social media use passed television between 2016 and 2019, when it reached 120 minutes, and then grew more slowly to 140 minutes in 2025. By that year, television had dropped to only 72 minutes.\n\nThe other two activities took up far less time. Exercise almost doubled, from 20 to 37 minutes, and overtook reading in the second half of the period. Reading fell slightly from 32 minutes to a low of 25 in 2019 before recovering to 28 minutes."
+  "model": "The line graph illustrates how much time per day adults aged 18 to 34 in one city spent on social media, television, reading and exercise from 2010 to 2025.\n\nOverall, the time devoted to social media rose sharply, while television viewing fell by about half. As a result, social media overtook television as the most popular activity. Exercise increased steadily, whereas reading changed very little.\n\nIn 2010, television was clearly dominant at 150 minutes a day, more than three times the figure for social media (45 minutes). Over the following years the two trends moved in opposite directions. Social media use passed television between 2016 and 2019, when it reached 120 minutes, and then grew more slowly to 140 minutes in 2025. By that year, television had dropped to only 72 minutes.\n\nThe other two activities took up far less time. Exercise almost doubled, from 20 to 37 minutes, and overtook reading shortly after 2016. Reading fell slightly from 32 minutes to a low of 25 in 2019 before recovering to 28 minutes."
  },
  {
   "id": "w1-energy",
@@ -202,7 +202,7 @@
     }
    ]
   },
-  "model": "The table gives information about annual visitor numbers at five museums in one city in 2016, 2020 and 2024.\n\nOverall, all five museums attracted far fewer visitors in 2020 than in the other two years, but most had more than recovered by 2024. The Science Museum was the most popular in every year, while the Maritime Museum was the least visited.\n\nIn 2016, the Science Museum received 820,000 visitors, followed by the Art Gallery with 640,000 and the History Museum with 510,000. The Children's Museum had 400,000 visitors, and the Maritime Museum just 230,000.\n\nFour years later, numbers had fallen by more than half at every museum. The Science Museum, for example, dropped to 310,000, and the Maritime Museum to only 90,000.\n\nBy 2024, attendance had recovered strongly. Four of the museums passed their 2016 figures, with the Science Museum reaching 910,000. The largest increase was at the Children's Museum, where numbers rose to 590,000, which was almost 50% higher than in 2016 and enough to overtake the History Museum. The latter was the only one still below its earlier level, at 480,000."
+  "model": "The table gives information about annual visitor numbers at five museums in one city in 2016, 2020 and 2024.\n\nOverall, all five museums attracted far fewer visitors in 2020 than in the other two years, but most had more than recovered by 2024. The Science Museum was the most popular in every year, while the Maritime Museum was the least visited.\n\nIn 2016, the Science Museum received 820,000 visitors, followed by the Art Gallery with 640,000 and the History Museum with 510,000. The Children's Museum had 400,000 visitors, and the Maritime Museum just 230,000.\n\nFour years later, numbers had fallen by more than half at every museum. The Science Museum, for example, dropped to 310,000, and the Maritime Museum to only 90,000.\n\nBy 2024, attendance had recovered strongly. Four of the museums passed their 2016 figures, with the Science Museum reaching 910,000. Compared with 2016, the largest increase was at the Children's Museum, where numbers rose by almost 50% to 590,000, enough to overtake the History Museum. The latter was the only one still below its earlier level, at 480,000."
  },
  {
   "id": "w2-arts",
@@ -210,7 +210,7 @@
   "topic": "Funding the arts",
   "prompt": "Some people believe that governments should spend money on the arts, such as music and theatre. Others think this money should be spent on public services such as healthcare and education.\n\nDiscuss both views and give your own opinion.",
   "chart": null,
-  "model": "Whether public money should support the arts or be directed entirely towards essential services is a question that divides opinion. While I understand why many people see hospitals and schools as the obvious priority, I believe that a modest arts budget is justified.\n\nThose who oppose arts funding argue that governments have limited resources, and that these should be spent where the need is most urgent. When patients wait months for treatment or classrooms are overcrowded, paying for an orchestra or a theatre can appear irresponsible. Supporters of this view also point out that popular forms of entertainment, such as films and concerts, survive commercially without state help, so taxpayers should not have to subsidise them.\n\nOn the other hand, there are strong reasons to support the arts with public money. Firstly, many valuable art forms would not survive on ticket sales alone. Traditional music, local theatre and small museums often attract modest audiences, yet they preserve a nation's cultural identity for future generations. Secondly, the arts bring economic benefits that are easy to overlook: festivals and galleries attract tourists, create jobs and help to regenerate run-down areas. Finally, access to culture should not depend on income. Subsidies allow schools to take children to performances and keep museum entry free or cheap, so that everyone, not only the wealthy, can enjoy them.\n\nIn my view, the choice is not as stark as it is often presented. Arts spending usually makes up a very small fraction of a national budget, so cutting it would do little to improve hospitals or schools, while it would seriously damage cultural life. Governments should therefore prioritise essential services but continue to provide targeted support for the arts, particularly where it widens access."
+  "model": "Whether public money should support the arts or be directed entirely towards essential services is a question that divides opinion. While I understand why many people see hospitals and schools as the obvious priority, I believe that a modest arts budget is justified.\n\nThose who oppose arts funding argue that governments have limited resources, and that these should be spent where the need is most urgent. When patients wait months for treatment or classrooms are overcrowded, paying for an orchestra or a theatre can appear irresponsible. Supporters of this view also point out that popular forms of entertainment, such as films and concerts, survive commercially without state help, so taxpayers should not have to subsidise them.\n\nOn the other hand, there are strong reasons to support the arts with public money. Firstly, many valuable art forms would not survive on ticket sales alone. Traditional music, local theatre and small museums often attract modest audiences, yet they preserve a nation's cultural identity for future generations. Secondly, the arts bring economic benefits that are easy to overlook: festivals and galleries attract tourists, create jobs and help to regenerate run-down areas. Finally, access to culture should not depend on income. Subsidies allow schools to take children to performances and keep museum entry free or cheap, so that everyone, not only the wealthy, can enjoy them.\n\nIn my view, the choice is not as stark as it is often made out to be. Arts spending usually makes up a very small fraction of a national budget, so cutting it would do little to improve hospitals or schools, while it would seriously damage cultural life.\n\nIn conclusion, governments should give priority to essential services but continue to provide targeted support for the arts, particularly where it widens access."
  },
  {
   "id": "w2-alone",
@@ -423,9 +423,9 @@
      },
      {
       "kind": "building",
-      "x": 40,
+      "x": 38,
       "y": 54,
-      "w": 18,
+      "w": 17,
       "h": 14,
       "label": "School"
      },
@@ -522,7 +522,7 @@
       "kind": "building",
       "x": 38,
       "y": 54,
-      "w": 16,
+      "w": 17,
       "h": 14,
       "label": "School"
      },
@@ -545,7 +545,7 @@
     ]
    }
   ],
-  "model": "The two maps show how the village of Norbury has developed between 1995 and the present day.\n\nOverall, Norbury has changed from a small farming community into a much larger residential area. Most of the farmland has been built on, new facilities have appeared, and the transport links have improved. The river, the main road and the school are the only features that have stayed the same.\n\nIn 1995, there was a large area of farmland in the north-east of the village, and a wood stood in the north-west, beside the river. South of the main road there were only a few houses, next to a school and a small shop.\n\nSince then, the farmland has been replaced by a housing estate, and the wood has been cleared to make way for a park with a car park to the south of it. The shop has been converted into a supermarket, which occupies a larger site. In addition, the field in the south-east corner is now a sports centre, while the houses beside the school have been knocked down and replaced by blocks of flats. A footbridge has also been built across the river to the west."
+  "model": "The two maps show how the village of Norbury has developed between 1995 and the present day.\n\nOverall, Norbury has changed from a small farming community into a much larger residential area. The farmland has been built on, and several new facilities, such as a park and a sports centre, have appeared. The river, the main road and the school are the only features that have stayed the same.\n\nIn 1995, there was a large area of farmland in the north-east of the village, and a wood stood in the north-west, beside the river. South of the main road there were only a few houses, next to a school and a small shop.\n\nSince then, the farmland has been replaced by a housing estate, and the wood has been cleared to make way for a park with a car park to the south of it. The shop has been converted into a supermarket, which occupies a larger site. In addition, the field in the south-east corner is now a sports centre, while the houses beside the school have been knocked down and replaced by blocks of flats. A footbridge has also been built across the river to the west."
  },
  {
   "id": "w1-campus",

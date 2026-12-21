@@ -74,7 +74,7 @@ gb-m Marcus: Well, the music stage is back, as always. The big change is that we
 gb-f Presenter: Very wise. And what about tickets?
 gb-m Marcus: Entry used to be free, but costs have gone up, so we now charge five pounds for adults. Children under twelve still get in for nothing. If you buy online before Friday, it's four pounds instead of five.
 gb-f Presenter: I hear you're trying to cut down on rubbish.
-gb-m Marcus: We are. Last year we recycled a lot of plastic, but we'd rather not have it at all. So this year, food will be served on plates that you return afterwards. You pay a pound when you get your food, and you get it back with the plate.
+gb-m Marcus: We are. Last year we recycled a lot of plastic, but we'd rather not have it at all. So this year, food will be served on plates that you return afterwards. You pay a pound when you get your food, and you get it back when you return the plate.
 gb-f Presenter: And how should people get there?
 gb-m Marcus: Please don't drive if you can help it. The car park only has eighty spaces, and those are mostly for disabled visitors. The railway station is a long walk away, but there'll be a free bus from the town hall every fifteen minutes.
 N15: Before you hear the rest of the interview, you have some time to look at the map and questions sixteen to twenty.
@@ -148,7 +148,7 @@ us-m Omar: Fine, I'll email them to him tonight. What about the financial result
 gb-f Hannah: Has the owner given us any figures?
 us-m Omar: Not yet. She has to ask her accountant. So we'll have to leave that section until later.
 gb-f Hannah: That's all right. We've got three weeks. And the last section, the recommendations?
-us-m Omar: I'm not sure we should write that separately. Could we each do our own list first, and then see where we agree?
+us-m Omar: I'm not sure we'll have the same ideas for that. Could we each do our own list first, and then see where we agree?
 gb-f Hannah: Yes, let's do that. We'll compare our ideas next Thursday.
 N1: That is the end of part three.
 @group Multiple Choice | choice | | Choose the correct letter, A, B or C.

@@ -2,13 +2,15 @@ import SwiftUI
 
 struct SetupView: View {
     var onDone: () -> Void
+    /// Set when setup is opened again from Settings, so it can be closed without changing anything.
+    var onCancel: (() -> Void)? = nil
     @Environment(ProgressStore.self) private var progress
     @Environment(ContentStore.self) private var content
     @State private var model: SetupModel?
 
     var body: some View {
         Group {
-            if let model { SetupFlow(model: model, onDone: onDone) } else { Color.clear }
+            if let model { SetupFlow(model: model, onDone: onDone, onCancel: onCancel) } else { Color.clear }
         }
         .onAppear {
             guard model == nil else { return }
@@ -28,6 +30,7 @@ struct SetupView: View {
 private struct SetupFlow: View {
     @Bindable var model: SetupModel
     var onDone: () -> Void
+    var onCancel: (() -> Void)?
     @Environment(ProgressStore.self) private var progress
     @Environment(ContentStore.self) private var content
 
@@ -48,15 +51,21 @@ private struct SetupFlow: View {
 
     private var header: some View {
         HStack(spacing: 12) {
-            Button { SpeechPlayer.shared.stop(); model.back() } label: {
-                Image(systemName: "chevron.left").font(.headline).frame(width: 44, height: 44)
+            if model.stage != .goal {
+                Button { SpeechPlayer.shared.stop(); model.back() } label: {
+                    Image(systemName: "chevron.left").font(.headline).frame(width: 44, height: 44)
+                }
+                .accessibilityLabel("Back")
+            } else if let onCancel {
+                Button(action: onCancel) { Image(systemName: "xmark").font(.headline).frame(width: 44, height: 44) }
+                    .accessibilityLabel("Close")
+            } else {
+                Color.clear.frame(width: 44, height: 44)
             }
-            .accessibilityLabel("Back")
-            .opacity(model.stage == .goal ? 0 : 1)
-            .disabled(model.stage == .goal)
             ProgressView(value: Double(model.stage.rawValue + 1), total: Double(SetupModel.Stage.allCases.count))
                 .tint(.accentColor)
                 .accessibilityLabel("Setup progress")
+                .accessibilityValue("Step \(model.stage.rawValue + 1) of \(SetupModel.Stage.allCases.count)")
             Color.clear.frame(width: 44, height: 44)
         }
         .padding(.horizontal, 8)
@@ -116,12 +125,16 @@ private struct SetupFlow: View {
 
     private var canContinue: Bool {
         switch model.stage {
-        case .listening: return !model.listening.answers.isEmpty
-        case .reading: return !model.reading.answers.isEmpty
+        case .listening: return answered(model.listening)
+        case .reading: return answered(model.reading)
         case .writing: return !model.writingBands.isEmpty
         case .speaking: return !model.speakingBands.isEmpty
         default: return true
         }
+    }
+
+    private func answered(_ sheet: AnswerSheet) -> Bool {
+        sheet.answers.values.contains { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
     }
 
     private func advance() {
@@ -200,7 +213,7 @@ private struct SetupTimesPage: View {
     var body: some View {
         PageTitle(title: "Plan your day", detail: "Practice comes in batches of 30 to 40 minutes, with a break between them.")
         VStack(alignment: .leading, spacing: 14) {
-            Text("Time each day").font(.headline)
+            Text("Minutes each day").font(.headline)
             MinutesPicker(minutes: $model.dailyMinutes)
             Text(DailyTime.describe(model.dailyMinutes)).font(.subheadline).foregroundStyle(Theme.soft)
             Divider()
@@ -222,9 +235,14 @@ private struct SetupTimesPage: View {
 
 struct MinutesPicker: View {
     @Binding var minutes: Int
+    /// Keeps a value from an older version selectable.
+    private var choices: [Int] {
+        let usual = [15, 30, 40, 60, 90]
+        return usual.contains(minutes) ? usual : (usual + [minutes]).sorted()
+    }
     var body: some View {
         Picker("Minutes each day", selection: $minutes) {
-            ForEach([15, 30, 40, 60, 90], id: \.self) { Text("\($0)").tag($0) }
+            ForEach(choices, id: \.self) { Text("\($0)").tag($0) }
         }
         .pickerStyle(.segmented)
     }
@@ -234,7 +252,8 @@ enum DailyTime {
     static func describe(_ minutes: Int) -> String {
         let lengths = Planner.batchLengths(dailyMinutes: minutes)
         if lengths.count == 1 { return minutes < 30 ? "One short batch of \(lengths[0]) minutes." : "One batch of \(lengths[0]) minutes." }
-        return "\(lengths.count) batches of \(lengths[0]) minutes, with a \(Planner.breakMinutes)-minute break between them."
+        let rest = lengths.count == 2 ? "a \(Planner.breakMinutes)-minute break" : "\(Planner.breakMinutes)-minute breaks"
+        return "\(lengths.count) batches of \(lengths[0]) minutes, with \(rest) between them."
     }
 }
 
@@ -260,23 +279,37 @@ private struct SetupResultPage: View {
                   : "This is a rough starting point. It gets more accurate as you practise.")
         VStack(alignment: .leading, spacing: 14) {
             Text("Starting bands").font(.headline)
-            HStack { ForEach(Skill.allCases) { BandCell(label: $0.title, band: bands[$0]) } }
+            BandRow(bands: bands)
         }
         .card()
         VStack(alignment: .leading, spacing: 10) {
             Text("Your plan").font(.headline)
             Label(DailyTime.describe(model.dailyMinutes), systemImage: "clock")
             Label("Every skill each week, with more time for your weakest", systemImage: "chart.bar")
-            Label("A reminder at \(model.times.map(Self.clock).joined(separator: " and "))", systemImage: "bell")
+            Label("A reminder at \(reminderTimes)", systemImage: "bell")
         }
         .font(.subheadline)
         .card()
-        Text("For natural Listening voices, download Enhanced or Premium English voices on your iPhone: Settings › Accessibility › Spoken Content › Voices › English.")
+        Text("For natural Listening voices, download Enhanced or Premium English voices on your iPhone: \(VoiceSettings.path) › English.")
             .font(.footnote).foregroundStyle(Theme.soft).padding(.horizontal, 4)
+    }
+
+    private var reminderTimes: String {
+        let times = model.times.sorted().map(Self.clock)
+        guard times.count > 1, let last = times.last else { return times.first ?? "" }
+        return times.dropLast().joined(separator: ", ") + " and " + last
     }
 
     static func clock(_ minutes: Int) -> String {
         (Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: Date()) ?? Date()).formatted(date: .omitted, time: .shortened)
+    }
+}
+
+enum VoiceSettings {
+    /// Apple renamed the page in iOS 26.
+    static var path: String {
+        if #available(iOS 26.0, *) { return "Settings › Accessibility › Read & Speak › Voices" }
+        return "Settings › Accessibility › Spoken Content › Voices"
     }
 }
 
@@ -287,22 +320,31 @@ private struct PlacementListening: View {
     let sheet: AnswerSheet
     private var player: SpeechPlayer { SpeechPlayer.shared }
     @State private var played = false
+    /// A call or a disconnected headset pauses the message.
+    private var paused: Bool { played && player.state == .paused }
+    private var playTitle: String {
+        if !played { return "Play message" }
+        if paused { return "Resume" }
+        return player.isPlaying ? "Playing" : "Played"
+    }
 
     var body: some View {
         PageTitle(title: "Listening check", detail: "Read the questions first. The message lasts about a minute and plays once.")
         VStack(alignment: .leading, spacing: 12) {
             Text(part.context).font(.subheadline).foregroundStyle(Theme.soft)
             Button {
+                if !played {
+                    player.rate = 1
+                    player.load(part.lines.map { SpeechSegment(text: $0.text, voice: $0.voice, pause: 0.5, label: $0.speaker ?? "") }, title: "Listening check", locked: true)
+                }
                 played = true
-                player.rate = 1
-                player.load(part.lines.map { SpeechSegment(text: $0.text, voice: $0.voice, pause: 0.5, label: $0.speaker ?? "") }, title: "Listening check", locked: true)
                 player.play()
             } label: {
-                Label(played ? (player.isPlaying ? "Playing" : "Played") : "Play message", systemImage: played ? "speaker.wave.2.fill" : "play.fill")
+                Label(playTitle, systemImage: played && !paused ? "speaker.wave.2.fill" : "play.fill")
             }
             .buttonStyle(PrimaryButtonStyle())
-            .disabled(played)
-            .opacity(played ? 0.6 : 1)
+            .disabled(played && !paused)
+            .opacity(played && !paused ? 0.6 : 1)
         }
         .card()
         ForEach(part.groups) { QuestionGroupView(group: $0, sheet: sheet) }
@@ -342,6 +384,8 @@ private struct PlacementWriting: View {
         .card()
         if WordCount.count(model.essay) >= 20 || Screenshot.current != nil {
             RubricPicker(criteria: Rubric.writing(task: 2), bands: $model.writingBands)
+        } else {
+            Text("The rating appears after your first 20 words.").font(.footnote).foregroundStyle(Theme.soft).padding(.horizontal, 4)
         }
     }
 }

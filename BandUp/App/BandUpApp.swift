@@ -1,5 +1,7 @@
 import SwiftUI
+import Combine
 import Observation
+import UIKit
 
 @main
 struct BandUpApp: App {
@@ -16,6 +18,7 @@ struct BandUpApp: App {
         _content = State(initialValue: content)
         _progress = State(initialValue: store)
         VoiceLibrary.warmUp()
+        Reminders.showWhileOpen()
     }
 
     var body: some Scene {
@@ -30,17 +33,25 @@ struct BandUpApp: App {
                 .onChange(of: scenePhase) { _, phase in
                     switch phase {
                     case .active:
-                        progress.ensurePlan(content.catalog)
-                        progress.refreshReminders()
-                        WidgetBridge.update(progress: progress, content: content)
+                        progress.returnedToApp()
+                        refreshDay()
                     case .background:
+                        if !SpeechPlayer.shared.isPlaying && !Recorder.isCapturing { progress.leftApp() }
                         progress.saveNow()
                         WidgetBridge.update(progress: progress, content: content)
                     default:
                         break
                     }
                 }
+                // Midnight or a new time zone while the app is open.
+                .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in refreshDay() }
         }
+    }
+
+    private func refreshDay() {
+        progress.ensurePlan(content.catalog)
+        progress.refreshReminders()
+        WidgetBridge.update(progress: progress, content: content)
     }
 }
 
@@ -67,6 +78,15 @@ final class AppState {
         var autoplay: Bool
     }
 
+    private var openPath: [Route] {
+        switch tab {
+        case .today: return todayPath
+        case .practice: return practicePath
+        case .words: return wordsPath
+        case .progress: return progressPath
+        }
+    }
+
     /// Opens a screen on top of the current tab.
     func push(_ route: Route) {
         switch tab {
@@ -84,7 +104,9 @@ final class AppState {
 
     func open(_ shortcut: Shortcut) {
         switch shortcut {
-        case .today: audio = nil; tab = .today; todayPath = []
+        case .today:
+            // Tapping the widget is also a way back into the app, so a test or an audio round in progress stays open.
+            if audio == nil && openPath.isEmpty { tab = .today }
         case .listen: audio = AudioRequest(mix: .listening, autoplay: true)
         case .speak: audio = AudioRequest(mix: .speaking, autoplay: true)
         case .words: audio = nil; tab = .words; wordsPath = [.wordReview]

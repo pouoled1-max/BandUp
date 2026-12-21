@@ -58,7 +58,13 @@ enum Grader {
         case .text:
             if let limit = group.wordLimit, countedWords(trimmed) > limit { return false }
             let given = normalize(trimmed)
-            return question.answers.contains { normalize($0) == given }
+            return question.answers.contains { key in
+                if normalize(key) == given { return true }
+                // Phone and card numbers: any spacing is fine.
+                let digits = key.filter(\.isNumber)
+                return digits.count >= 7 && key.allSatisfy { $0.isNumber || $0 == " " } && trimmed.filter(\.isNumber) == digits
+                    && trimmed.allSatisfy { $0.isNumber || " -()+".contains($0) }
+            }
         }
     }
 

@@ -9,11 +9,11 @@ alter|verb|to change, or to make something change|يغيّر، يعدّل|Techno
 ambiguous|adjective|having more than one possible meaning|غامض، ملتبس|The instructions were ambiguous, so students answered in different ways.|Academic
 anticipate|verb|to expect something and prepare for it|يتوقّع|Planners did not anticipate such a rapid rise in population.|Academic
 apparent|adjective|easy to see or understand|واضح، ظاهر|It soon became apparent that the plan would not work.|Academic
-arbitrary|adjective|decided by chance rather than by a rule or reason|اعتباطي|The age limit seems rather arbitrary.|Academic
+arbitrary|adjective|not based on a clear rule or reason|اعتباطي|The age limit seems rather arbitrary.|Academic
 attribute|verb|to say that something is caused by a particular thing|يعزو إلى|Experts attribute the improvement to better teaching.|Academic
 beneficial|adjective|having a good effect|مفيد|Regular breaks are beneficial for concentration.|Academic
 bias|noun|an unfair preference for or against something|تحيّز|The survey was criticised for its bias towards older people.|Academic
-cease|verb|to stop happening or doing something|يتوقّف|The factory ceased production in 2018.|Academic
+cease|verb|to stop happening or doing something|يتوقّف عن، يكفّ عن|The factory ceased production in 2018.|Academic
 coherent|adjective|clear, logical and easy to follow|مترابط، متماسك|A coherent essay has one main idea in each paragraph.|Academic
 coincide|verb|to happen at the same time as something else|يتزامن|The festival coincides with the school holidays.|Academic
 compensate|verb|to reduce the bad effect of something, or to pay for damage|يعوّض|Extra practice can compensate for a late start.|Academic
@@ -25,7 +25,7 @@ confirm|verb|to show that something is definitely true|يؤكّد|Later studies 
 consequence|noun|a result of an action or situation|نتيجة، عاقبة|Poor sleep can have serious consequences for health.|Academic
 considerable|adjective|large enough to be important|كبير، ملحوظ|The new law has caused considerable debate.|Academic
 contradict|verb|to say or show the opposite of something|يناقض|The two witnesses contradicted each other.|Academic
-contribute|verb|to help to cause or achieve something|يساهم|Traffic contributes to poor air quality.|Academic
+contribute|verb|to help to cause or achieve something|يساهم في|Traffic contributes to poor air quality.|Academic
 controversial|adjective|causing public disagreement|مثير للجدل|Charging students for parking was a controversial decision.|Academic
 conventional|adjective|traditional or ordinary|تقليدي|Solar power is now cheaper than many conventional sources.|Academic
 convey|verb|to communicate an idea or feeling|ينقل، يعبّر عن|A good chart conveys information quickly.|Academic
@@ -36,19 +36,19 @@ deficiency|noun|a lack of something that is needed|نقص|A deficiency of vitami
 demonstrate|verb|to show something clearly|يُظهر، يبرهن|The experiment demonstrated the importance of timing.|Academic
 deteriorate|verb|to become worse|يتدهور|The patient's condition deteriorated during the night.|Health
 devote|verb|to give time or energy to something|يكرّس|She devotes an hour a day to reading.|Academic
-diminish|verb|to become or make smaller or less important|يتضاءل|Interest in the subject has diminished over the years.|Academic
+diminish|verb|to become or make smaller or less important|يتضاءل، يقلّل من|Interest in the subject has diminished over the years.|Academic
 discrepancy|noun|a difference between things that should be the same|تباين، تعارض|There was a discrepancy between the two sets of figures.|Academic
 diverse|adjective|including many different types|متنوّع|London has a very diverse population.|Society
 dominant|adjective|stronger or more common than others|مهيمن، سائد|English is the dominant language in scientific publishing.|Academic
 eliminate|verb|to remove something completely|يقضي على، يزيل|Vaccination eliminated the disease in most countries.|Health
 encounter|verb|to meet or experience something, often a problem|يواجه|New students often encounter difficulties with academic writing.|Academic
-enforce|verb|to make people obey a rule or law|يُنفّذ، يطبّق|Speed limits are useless unless they are enforced.|Society
+enforce|verb|to make people obey a rule or law|يفرض تطبيق (القانون)|Speed limits are useless unless they are enforced.|Society
 ensure|verb|to make certain that something happens|يضمن|Regular checks ensure that the equipment is safe.|Academic
 equivalent|adjective|equal in value, amount or meaning|مكافئ، معادل|One mile is equivalent to about 1.6 kilometres.|Academic
 evaluate|verb|to judge how good or useful something is|يقيّم|Students are asked to evaluate their own progress.|Academic
 exceed|verb|to be greater than a number or limit|يتجاوز|Sales exceeded two million for the first time in 2021.|Task 1
 exclude|verb|to deliberately not include something|يستبعد|The figures exclude people under the age of sixteen.|Academic
-expand|verb|to become or make larger|يتوسّع|The university plans to expand its science department.|Academic
+expand|verb|to become or make larger|يوسّع، يتوسّع|The university plans to expand its science department.|Academic
 explicit|adjective|said or shown very clearly|صريح، واضح|The teacher gave explicit instructions about the word limit.|Academic
 exploit|verb|to use something well, or to use someone unfairly|يستغلّ|The region has begun to exploit its wind resources.|Academic
 feasible|adjective|possible to do|قابل للتنفيذ|Building a tunnel is feasible but very expensive.|Academic
@@ -92,7 +92,7 @@ promote|verb|to encourage or support the growth of something|يعزّز، يشج
 random|adjective|happening or chosen without a plan or pattern|عشوائي|The names were chosen in random order.|Academic
 relevant|adjective|directly connected with the subject|ذو صلة|Include only examples that are relevant to the question.|Academic
 reluctant|adjective|not willing to do something|متردّد، غير راغب|Older drivers are often reluctant to use public transport.|Academic
-restore|verb|to bring something back to its earlier condition|يعيد، يرمّم|The old theatre was restored in 2019.|Culture
+restore|verb|to bring something back to its earlier condition|يرمّم، يعيد إلى حالته السابقة|The old theatre was restored in 2019.|Culture
 retain|verb|to keep or continue to have something|يحتفظ بـ|People retain more when they review often.|Academic
 rigorous|adjective|careful, thorough and exact|صارم، دقيق|New medicines go through rigorous testing.|Academic
 simultaneously|adverb|at the same time|في آنٍ واحد|It is difficult to listen and write simultaneously.|Academic
@@ -101,12 +101,12 @@ steadily|adverb|gradually and without stopping|بشكل مطّرد|The number of
 strive|verb|to try very hard to achieve something|يسعى جاهداً|The hospital strives to improve its emergency service.|Academic
 substantial|adjective|large in amount or importance|كبير، جوهري|There was a substantial increase in rents.|Task 1
 subsequent|adjective|coming after something else|لاحق|The error was corrected in subsequent editions.|Academic
-supplement|verb|to add something in order to improve it|يكمّل، يزوّد|Many students supplement their income with part-time work.|Academic
+supplement|verb|to add something in order to improve it|يكمّل، يضيف إلى|Many students supplement their income with part-time work.|Academic
 susceptible|adjective|easily affected by something|عرضة لـ|Young children are more susceptible to infection.|Health
 tackle|verb|to try to deal with a difficult problem|يعالج، يتصدّى لـ|Cities must tackle air pollution more seriously.|Society
 tendency|noun|a way in which something is likely to behave|ميل، نزعة|There is a tendency to blame technology for every problem.|Academic
 threshold|noun|the level at which something starts to happen or change|عتبة، حدّ|Income below a certain threshold is not taxed.|Academic
-transform|verb|to change something completely|يحوّل|Smartphones have transformed the way we travel.|Technology
+transform|verb|to change something completely|يحوّل، يغيّر جذرياً|Smartphones have transformed the way we travel.|Technology
 undergo|verb|to experience a change or a medical treatment|يخضع لـ|The city centre has undergone rapid development.|Academic
 undermine|verb|to make something gradually weaker|يقوّض|Too much criticism can undermine a student's confidence.|Academic
 underlying|adjective|real and important, but not easy to notice|كامن، أساسي|Poverty is often the underlying cause of poor health.|Academic

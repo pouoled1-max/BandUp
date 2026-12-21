@@ -4,6 +4,16 @@ import UserNotifications
 /// Local notifications only (they work with SideStore, server push does not).
 /// Schedules the next 14 days, so reminders keep coming even if the app is not opened.
 enum Reminders {
+    /// Shows reminders as a banner while the app is open too, such as the end of a break.
+    private final class Presenter: NSObject, UNUserNotificationCenterDelegate {
+        func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                    withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+            completionHandler([.banner, .sound])
+        }
+    }
+    private static let presenter = Presenter()
+    static func showWhileOpen() { UNUserNotificationCenter.current().delegate = presenter }
+
     private static let prefixes = ["daily-", "nudge-"]
 
     struct Planned: Equatable {
@@ -19,15 +29,17 @@ enum Reminders {
         }
     }
 
-    /// Pure, so it can be tested.
-    static func plan(settings: AppSettings, week: WeekPlan?, todayCompleted: Bool, streakSafe: Bool, streak: Int,
-                     now: Date = Date(), calendar cal: Calendar = .current) -> [Planned] {
+    /// Pure, so it can be tested. `doneToday` holds the numbers of the batches already finished today.
+    static func plan(settings: AppSettings, week: WeekPlan?, todayCompleted: Bool, streakSafe: Bool, streak: Int, doneToday: Set<Int> = [],
+                     now: Date = Date(), calendar cal: Calendar = Day.calendar) -> [Planned] {
         guard settings.reminderEnabled else { return [] }
         let base = settings.practiceTimes.sorted()
         var out: [Planned] = []
 
         func at(_ day: Date, _ minutes: Int) -> DateComponents {
             var c = cal.dateComponents([.year, .month, .day], from: day)
+            // Without its calendar, the year 2026 could be read as a Hijri year.
+            c.calendar = cal
             c.hour = minutes / 60
             c.minute = minutes % 60
             return c
@@ -42,6 +54,7 @@ enum Reminders {
             var times = base
             while times.count < batches.count, let last = times.last, last + 90 <= 23 * 60 { times.append(last + 90) }
             for (i, minutes) in times.enumerated() {
+                if offset == 0, batches.indices.contains(i), doneToday.contains(batches[i].index) { continue }
                 let comps = at(day, minutes)
                 guard let fire = cal.date(from: comps), fire > now else { continue }
                 let title: String, body: String
@@ -68,18 +81,26 @@ enum Reminders {
         return Array(out.prefix(60))   // iOS keeps at most 64
     }
 
-    static func reschedule(settings: AppSettings, week: WeekPlan?, todayCompleted: Bool, streakSafe: Bool, streak: Int) {
-        let planned = plan(settings: settings, week: week, todayCompleted: todayCompleted, streakSafe: streakSafe, streak: streak)
+    /// Counts the calls. Two changes in quick succession must not mix their reminders, so only the last one is carried out.
+    private static var latest = 0
+
+    static func reschedule(settings: AppSettings, week: WeekPlan?, todayCompleted: Bool, streakSafe: Bool, streak: Int, doneToday: Set<Int>) {
+        let planned = plan(settings: settings, week: week, todayCompleted: todayCompleted, streakSafe: streakSafe, streak: streak, doneToday: doneToday)
+        latest += 1
+        let call = latest
         let center = UNUserNotificationCenter.current()
         center.getPendingNotificationRequests { pending in
             let ours = pending.map(\.identifier).filter { id in prefixes.contains { id.hasPrefix($0) } }
-            center.removePendingNotificationRequests(withIdentifiers: ours)
-            for p in planned {
-                let c = UNMutableNotificationContent()
-                c.title = p.title
-                c.body = p.body
-                c.sound = .default
-                center.add(UNNotificationRequest(identifier: p.id, content: c, trigger: UNCalendarNotificationTrigger(dateMatching: p.fire, repeats: false)))
+            DispatchQueue.main.async {
+                guard call == latest else { return }
+                center.removePendingNotificationRequests(withIdentifiers: ours)
+                for p in planned {
+                    let c = UNMutableNotificationContent()
+                    c.title = p.title
+                    c.body = p.body
+                    c.sound = .default
+                    center.add(UNNotificationRequest(identifier: p.id, content: c, trigger: UNCalendarNotificationTrigger(dateMatching: p.fire, repeats: false)))
+                }
             }
         }
     }

@@ -7,9 +7,10 @@ struct MarkingCard: View {
     let jsonPrompt: String
     let copyPrompt: String
     let criteria: [String]
+    /// Owned by the screen, so switching panes doesn't lose a request that is running.
+    let model: FeedbackModel
     let onFeedback: (AIFeedback) -> Void
     @Environment(ProgressStore.self) private var progress
-    @State private var model = FeedbackModel()
     @State private var copied = false
     @State private var config: AIConfig?
 
@@ -25,7 +26,7 @@ struct MarkingCard: View {
                         ProgressView()
                         Text("Marking your answer. This can take a minute.").font(.subheadline)
                         Spacer()
-                        Button("Cancel") { model.cancel() }.font(.subheadline.weight(.semibold))
+                        Button("Cancel") { model.cancel() }.font(.subheadline.weight(.semibold)).frame(minHeight: 44)
                     }
                     .frame(minHeight: 44)
                 case .failed(let message):
@@ -52,7 +53,6 @@ struct MarkingCard: View {
         }
         .card()
         .onAppear { config = progress.demo ? nil : AIConfig.current(progress.settings) }
-        .onDisappear { model.cancel() }
     }
 
     private func button(_ title: String, _ config: AIConfig) -> some View {
@@ -134,14 +134,15 @@ struct FeedbackResultView: View {
 }
 
 struct FindingsCard: View {
-    let findings: [EssayChecker.Finding]
+    let text: String
+    let task: Int
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Quick check").font(.headline)
                 Text("Works offline. It finds common problems, not every mistake.").font(.subheadline).foregroundStyle(Theme.soft)
             }
-            ForEach(findings) { f in
+            ForEach(EssayChecker.check(text, task: task)) { f in
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     Image(systemName: icon(f.level)).foregroundStyle(color(f.level)).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {

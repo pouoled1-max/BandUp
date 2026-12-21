@@ -32,6 +32,13 @@ final class ScoringTests: XCTestCase {
         XCTAssertTrue(correct("9:40", ["9.40", "9:40"]))
     }
 
+    func testPhoneNumbersAcceptAnySpacing() {
+        XCTAssertTrue(correct("07943 51 62 80", ["07943 516 280"], limit: 1))
+        XCTAssertTrue(correct("07943-516-280", ["07943 516 280"], limit: 1))
+        XCTAssertFalse(correct("07943 516 281", ["07943 516 280"], limit: 1))
+        XCTAssertFalse(correct("07943 516 28", ["07943 516 280"], limit: 1))
+    }
+
     func testChoiceUsesKeys() {
         let options = ["A", "B", "C"].map { Option(key: $0, text: "Text \($0)") }
         let q = Fixture.question("q", ["B"], options: options)
