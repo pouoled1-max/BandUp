@@ -32,9 +32,8 @@ jobs:
 
       - name: Generate Xcode project
         run: |
-          brew install xcodegen ldid
           xcodebuild -version
-          xcodegen generate
+          bash tools/generate_project.sh
 
       - name: Unit tests
         run: |
@@ -70,8 +69,10 @@ jobs:
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/BandUp.app Payload/
           # The app group (shared with the widget) is the only entitlement. SideStore reads it from here when it signs.
-          ldid -SBandUpWidget/BandUpWidget.entitlements Payload/BandUp.app/PlugIns/BandUpWidget.appex/BandUpWidget
-          ldid -SBandUp/BandUp.entitlements Payload/BandUp.app/BandUp
+          # "-" is an ad-hoc signature: no certificate or account.
+          codesign -f -s - --entitlements BandUpWidget/BandUpWidget.entitlements Payload/BandUp.app/PlugIns/BandUpWidget.appex
+          codesign -f -s - --entitlements BandUp/BandUp.entitlements Payload/BandUp.app
+          codesign -d --entitlements - Payload/BandUp.app
           python3 tools/check_app.py Payload/BandUp.app
           zip -qry BandUp.ipa Payload
           ls -lh BandUp.ipa
@@ -93,9 +94,7 @@ jobs:
           xcode-version: latest-stable
 
       - name: Generate project
-        run: |
-          brew install xcodegen
-          xcodegen generate
+        run: bash tools/generate_project.sh
 
       - name: Build for simulator
         run: |
