@@ -46,7 +46,11 @@ enum Planner {
         var shares = Dictionary(uniqueKeysWithValues: Skill.allCases.map { ($0, 0) })
         let known = bands.values
         let average = known.isEmpty ? 6.5 : known.reduce(0, +) / Double(known.count)
-        func weight(_ s: Skill) -> Double { max(0.5, target - (bands[s] ?? average) + 0.5) }
+        // Squared, so a skill that is far from the target clearly gets the most practice.
+        func weight(_ s: Skill) -> Double {
+            let gap = max(0.5, target - (bands[s] ?? average) + 0.5)
+            return gap * gap
+        }
         let ranked = Skill.allCases.sorted {
             let a = weight($0), b = weight($1)
             return a == b ? $0.rawValue < $1.rawValue : a > b

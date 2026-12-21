@@ -42,7 +42,7 @@ jobs:
             -project BandUp.xcodeproj -scheme BandUp \
             -destination "platform=iOS Simulator,id=$UDID" \
             -derivedDataPath testbuild \
-            CODE_SIGNING_ALLOWED=NO 2>&1 | tee test.log | grep -E "error:|Test Suite '.*' (passed|failed)|Executed|\*\* TEST" || true
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee test.log | grep -E "error:|Test Suite '.*' (passed|failed)|Executed|passed \([1-9][0-9]*\.|\*\* TEST" || true
           grep -q "\*\* TEST SUCCEEDED \*\*" test.log
 
       - name: Show test errors

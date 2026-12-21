@@ -14,6 +14,7 @@ final class StoreTests: XCTestCase {
     private func sample() -> ProgressData {
         var d = ProgressData()
         d.settings.targetBand = 8.5
+        d.settings.examDate = Date(timeIntervalSince1970: 1_900_000_000)   // backups keep whole seconds
         d.settings.practiceTimes = [600, 1200]
         d.attempts = [Attempt(id: UUID(), date: Date(timeIntervalSince1970: 1_000_000), skill: .reading, itemId: "r1", itemTitle: "T", mode: .test, correct: 9, total: 13,
                               seconds: 900, byKind: ["K": KindScore(correct: 9, total: 13)], answers: ["q": "TRUE"], topic: "History")]

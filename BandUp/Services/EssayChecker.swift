@@ -82,7 +82,7 @@ enum EssayChecker {
         }
 
         // Style
-        let contractions = matches(#"\b\w+'(t|re|ve|ll|m|d)\b"#, in: lower)
+        let contractions = matches(#"\b(\w+'(t|re|ve|ll|m|d)|(it|that|there|he|she|what|let|who)'s)\b"#, in: lower)
         if !contractions.isEmpty {
             out.append(Finding(level: .fix, title: "Contractions", detail: "Write the full form in an essay: " + list(contractions)))
         }
